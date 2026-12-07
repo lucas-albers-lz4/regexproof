@@ -44,3 +44,21 @@ shorthand classes are accepted with the expected ASCII membership. A
 narrow Go lowering is the next candidate for design and exactness tests.
 For ECMA internal anchors and Go per-alternative anchors, retain the current
 rejection until the compiler can preserve the position and branch semantics.
+
+## Corpus screening
+
+| Candidate | Evidence and disposition |
+|---|---|
+| ali-oss | Exact-pin probe found 132 ECMA sites and a public bucket-name validator. Keep as a candidate for the admission gate. Its independent proof timed out. |
+| Atmos | Prior exact-pin probe found 508 sites and a reviewed Go boundary. Keep as a candidate for the admission gate. Its decision is still a draft. |
+| SmolLM | Prior source review recommended no-go because the examined regexes handled internal logic or optional data hygiene. |
+| Bahmni apps | Prior source review recommended no-go for this workflow after reviewing dynamic search patterns and template placeholders. |
+
+Visulima already contributed to 30-r4 and cannot serve as an independent
+scout. Pass Culture was admitted but failed the Python inventory limit at
+its frozen pin. Neither is an addition to the next manifest.
+
+The screened GO non-rules list yielded no independent shell candidate.
+JARVIS has ledger-to-probe pin drift, and the other Python candidates still
+need boundary screening. A new shell or Python cohort is pending an eligible
+pinned candidate.
