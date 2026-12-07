@@ -1,0 +1,19 @@
+{
+  "cohort_id": "2026-12-07-calibration-30-r2",
+  "failures": [
+    {
+      "pin": "ced24fa12d650e2aa6ea44a4e0a7f52bec548409",
+      "reason": "inventory skipped 7 oversized file(s)",
+      "repo_id": "flavordrake/mobissh",
+      "status": "failed",
+      "url": "https://github.com/flavordrake/mobissh"
+    },
+    {
+      "pin": "4bbe6925652c03b02329c5fb15d34df96faf994c",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "tyxak/remotepower",
+      "status": "failed",
+      "url": "https://github.com/tyxak/remotepower"
+    }
+  ]
+}

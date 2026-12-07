@@ -145,7 +145,7 @@ explicitly `insufficient_data`.
 
 ## Current calibration state (2026-10-31)
 
-The newest complete bundle is
+The preceding 20-repository bundle is
 `properties/calibration/2026-09-12-calibration-20-r2/`: 20 pinned repositories,
 zero failures, with a saturation report. All four observed families remain
 productive under the strict trailing-two rule: ECMA 0.9259, Go 1.0000,
@@ -172,18 +172,41 @@ Compiler novelty remains productive in all four families; the product result
 is still below its first denominator checkpoint. Both arms therefore remain
 visible without treating compiler coverage as accepted security value.
 
-Next actions:
+## December 7 calibration at 30 repositories
 
-1. Prepare a new 30-repository manifest by retaining the exact 20-r2 cohort
-   pins and adding ten eligible, independent repositories across the measured
-   families. Freeze its digest before checkout or observation work.
-2. Work another bounded conversion wave on the frozen cohort, adding only
-   human-adopted contracts with ground-truth and disposition evidence to the
-   independent product coverage manifest. Do not count the global ledger or
-   synthesized/agent-derived rows toward its denominator.
-3. Run the next calibration only after all exact-pin checkouts are ready;
-   publish the observation, failure, saturation, conversion-checkpoint, and
-   close-out artifacts together.
+The [30-r4 close-out](../properties/calibration/2026-12-07-calibration-30-r4/closeout.md)
+retains the 20-r2 manifest prefix exactly. All 30 checkouts matched their pins
+and the run inventoried 16,501 sites with zero failures. All four families
+remain above the stop threshold. The final two per-repository novelty rates
+were 89.1% and 74.6% for ECMA, 100% and 95.8% for Go, 67.7% and 81.8% for
+POSIX shell, and 99.1% and 83.3% for Python. This run supplied no independent
+reject-bucket observations. The site novelty rates alone decide continuation.
+
+The added slots use existing GO or triage-trial decisions at their probed pins.
+Selection was manual, checked for distinct repositories and GitHub fork status.
+A zero score on an addition denotes an unscored operator selection. Site counts
+in the manifest come from admission evidence. Measurement uses the pinned
+checkout. Three provisional manifests and their failure logs remain under
+`properties/calibration/2026-12-07-calibration-30{,-r2,-r3}/`. Only failed
+slots were replaced. The fourth revision uses an additional Go slot after
+four shell candidates failed inventory. The final allocation still adds at
+least two repositories in each family. Re-extraction at the same original pins
+changed three shell counts by +4, +5 and +1 sites, respectively, for mycelium,
+claude-code-plugins and aidevops. Rates use a single fresh extraction throughout.
+
+The human-only checkpoint has 12 questions. It incorporates five existing
+forge-cli and five existing aidevops questions at matching pins, alongside
+two previously reported Doberman questions. Registry entries supply the
+independent coverage identities. Mycelium and claude-code-plugins conversion
+waves have different pins. The two historical SAT dispositions remain
+private-first and neither has an independently verified replay in this bundle.
+The [OpenMed conversion wave](../properties/generated/openmed_conversion_wave.md)
+adds a separately counted, agent-adopted invariant to the global ledger.
+
+Before expanding again, measure the new compiler rejection categories on the
+pinned inventories. That evidence will show what compiler work the additional
+pattern variety actually buys. Continue conversion independently on adopted
+contracts. Thirty is the completed calibration size, not a saturation target.
 
 The mine job is active intake, not processing. Current run status and the
 working tree's as-of date belong in [`MINE-SETUP.md`](MINE-SETUP.md); do not

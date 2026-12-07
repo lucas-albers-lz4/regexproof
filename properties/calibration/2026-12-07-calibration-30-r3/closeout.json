@@ -1,0 +1,96 @@
+{
+  "cohort_id": "2026-12-07-calibration-30-r3",
+  "continue_to_20": true,
+  "continue_to_30": "pending_20_repo_run",
+  "conversion_checkpoint": {
+    "cohort_id": "2026-12-07-calibration-30-r3",
+    "counts": {
+      "accepted": 0,
+      "asked": 12,
+      "filed": 2,
+      "ground_truthed": 2,
+      "private_first": 2,
+      "sat": 2
+    },
+    "disposition_breakdown": {
+      "private_first": 2,
+      "wont_file": 10
+    },
+    "ground_truth_replay": {
+      "reported_rows": 2,
+      "status": "unavailable",
+      "verified_rows": 0
+    },
+    "manifest_digest": "dc4ddc84937a8c5a4ac14e85ac06471ff1ddf3641df03cc62146e95d81f6c833",
+    "product_coverage_digest": "dc4a6648a2efa5cb9d7317a3fda0a0514cd3150584c4c588890beda4dcd1099c",
+    "reconciliation": {
+      "filed_disposition_breakdown": {
+        "private_first": 2
+      },
+      "ground_truth_status_breakdown": {
+        "reproduced": 2
+      },
+      "result_breakdown": {
+        "sat": 2,
+        "unsat": 10
+      }
+    },
+    "report_sha256": "70f0495a05c36d8c430cecc0d935d437caf436a692ff5892014b7b68fddfca0d"
+  },
+  "conversion_checkpoint_supplied": true,
+  "decision": "inconclusive",
+  "failures": [
+    {
+      "pin": "ef9baeb3743426c58853e58fbad820e69e459144",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "markpasternak/canvas-drop",
+      "status": "failed",
+      "url": "https://github.com/markpasternak/canvas-drop"
+    },
+    {
+      "pin": "cafc3dcc92557192204c0479450731a3e7528388",
+      "reason": "source code string cannot contain null bytes",
+      "repo_id": "ag-michael/Inboxscanner",
+      "status": "failed",
+      "url": "https://github.com/ag-michael/Inboxscanner"
+    }
+  ],
+  "families": {
+    "ecma": {
+      "expected_repo_count": 8,
+      "missing_repo_ids": [],
+      "repo_count": 8,
+      "status": "observed_but_closeout_blocked"
+    },
+    "go_re": {
+      "expected_repo_count": 7,
+      "missing_repo_ids": [],
+      "repo_count": 7,
+      "status": "observed_but_closeout_blocked"
+    },
+    "posix-shell": {
+      "expected_repo_count": 7,
+      "missing_repo_ids": [
+        "markpasternak/canvas-drop"
+      ],
+      "repo_count": 6,
+      "status": "incomplete"
+    },
+    "py_re": {
+      "expected_repo_count": 8,
+      "missing_repo_ids": [
+        "ag-michael/Inboxscanner"
+      ],
+      "repo_count": 7,
+      "status": "incomplete"
+    }
+  },
+  "ground_truth_replay": {
+    "reported_rows": 2,
+    "status": "unavailable",
+    "verified_rows": 0
+  },
+  "manifest_digest": "dc4ddc84937a8c5a4ac14e85ac06471ff1ddf3641df03cc62146e95d81f6c833",
+  "reason": "incomplete calibration; rerun skipped repositories at their pins",
+  "schema_version": "1"
+}
