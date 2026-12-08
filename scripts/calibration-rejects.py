@@ -169,7 +169,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", required=True, type=Path)
     parser.add_argument("--prefix-manifest", required=True, type=Path)
-    parser.add_argument("--conversion-report", required=True, type=Path)
+    parser.add_argument("--conversion-report", type=Path, help="optional checkpoint report bound to this cohort")
     parser.add_argument("--checkout-root", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--jobs", default=6, type=int)
@@ -182,6 +182,11 @@ def main() -> int:
     from regexproof.mine.calibration import load_manifest
 
     inventory = validate_artifact(_strict_load(args.inventory))
+    conversion_report = _strict_load(args.conversion_report) if args.conversion_report else None
+    if conversion_report is not None:
+        for key in ("cohort_id", "manifest_digest"):
+            if not isinstance(conversion_report, dict) or conversion_report.get(key) != inventory[key]:
+                raise CalibrationError(f"conversion report {key} does not match the frozen inventory")
     observations = inventory["observations"]
     repositories = inventory["cohort"]["repos"]
     prefix = load_manifest(args.prefix_manifest)["repos"]
@@ -224,7 +229,7 @@ def main() -> int:
     for observation in observations:
         observation["new_reject_buckets"] = buckets[observation["repo_id"]]
     saturation = build_report(saturation_envelope(inventory))
-    closeout = build_closeout(inventory, conversion_report=_strict_load(args.conversion_report))
+    closeout = build_closeout(inventory, conversion_report=conversion_report)
     for name, data in (("saturation-report", saturation), ("closeout", closeout)):
         (args.output_dir / f"{name}.json").write_text(dumps(data), encoding="utf-8")
     return 0
