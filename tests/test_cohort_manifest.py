@@ -13,6 +13,7 @@ from regexproof.mine.cohort_manifest import (
     CohortManifestError,
     build_manifest,
     dumps_manifest,
+    extend_manifest_from_paths,
     load_candidates,
 )
 
@@ -182,3 +183,23 @@ def test_cli_replaces_output_atomically_and_preserves_valid_manifest(tmp_path: P
     manifest = json.loads(output.read_text(encoding="utf-8"))
     assert manifest["cohort_id"] == "cli"
     assert not list(tmp_path.glob(".manifest.json.*.tmp"))
+
+
+
+def test_extension_preserves_the_ordered_prefix(tmp_path):
+    prefix = build_manifest(
+        _input(_candidate("first", score=2), _candidate("second")), "baseline", 2
+    )
+    prefix_path = tmp_path / "prefix.json"
+    prefix_path.write_text(dumps_manifest(prefix))
+    candidates_path = tmp_path / "candidates.json"
+    candidates_path.write_text(json.dumps(_input(
+        _candidate("FIRST", score=999, pin="b" * 40),
+        _candidate("new", score=10),
+        _candidate("spare"),
+    )))
+    extended = extend_manifest_from_paths(candidates_path, prefix_path, "expanded", 3)
+    assert extended["repos"][:2] == prefix["repos"]
+    assert [row["repo_id"] for row in extended["repos"]] == ["first", "second", "new"]
+    with pytest.raises(CohortManifestError, match="leave room"):
+        extend_manifest_from_paths(candidates_path, prefix_path, "expanded", 2)

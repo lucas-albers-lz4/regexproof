@@ -223,6 +223,7 @@ class DialectSpec:
     space_chars: str = " \t\n\r\f\v"
     trailing_dollar_nl: bool = False
     allow_ascii_word_boundary: bool = True
+    allow_ascii_complemented_classes: bool = False
     # Optional callables — set by dialect modules
     strip_fn: Any = None  # (pattern) -> str
     local_reject_fn: Any = None  # (pattern) -> str|None reason
@@ -313,6 +314,7 @@ def compile_dialect_template(
             call_kind=call_kind,
             allow_ascii_word_boundary=spec.allow_ascii_word_boundary,
             space_codes=space_codes_from_chars(spec.space_chars),
+            allow_ascii_complemented_classes=spec.allow_ascii_complemented_classes,
         )
         # C1 (issue #426): template dialects lower over an ASCII-exact
         # word/digit/space closure — mirror_exact True for the ascii domain.

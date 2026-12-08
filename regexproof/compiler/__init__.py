@@ -78,7 +78,11 @@ def _compile_dialect(
         from regexproof.compiler.re2 import compile_re2
 
         return compile_re2(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_ascii_complemented_classes=domain == "ascii",
         )
     if dialect == "pcre":
         from regexproof.compiler.pcre import compile_pcre

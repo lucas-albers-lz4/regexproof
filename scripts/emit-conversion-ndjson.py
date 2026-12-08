@@ -26,6 +26,7 @@ from regexproof.harness.core import REGISTRY, run_one  # noqa: E402
 GEN = ROOT / "properties" / "generated"
 SHAPE = {
     "OM-openmed-checksum-digit-image": 4,
+    "OM-openmed-iban-separator-image": 4,
     "OW-packages-hostname-no-semicolon": 1,
     "OW-packages-hostname-no-space": 1,
     "OW-packages-banip-expiry-no-semicolon": 1,
@@ -66,13 +67,16 @@ SHAPE = {
     "PY-doberman-disk-wipe-token": 2,
 }
 
-# One reclassified property keeps its existing solver subclaim but belongs to a
-# dedicated wave/bucket in the conversion ledger. Per-property, not per-family:
-# a later forge-cli wave must not inherit this assignment silently.
+# Per-property overrides preserve distinct wave/bucket identities when the
+# emitter regenerates all properties in a family.
 ROW_CONTEXT_OVERRIDES = {
     "FC-forge-cli-sensitive-env-helper-redacts": (
         "forge-cli_helper_image",
         "helper-image",
+    ),
+    "OM-openmed-iban-separator-image": (
+        "openmed_w2",
+        "iban-separator-normalization",
     ),
 }
 

@@ -79,6 +79,12 @@ Positive Python `\s` and classes containing it include the CPython Unicode
 whitespace set by default, including U+001C–U+001F. Negated Unicode classes
 still use a BMP-bounded complement and carry inexact mirror metadata.
 
+Go can lower `\D`, `\S`, and `\W` inside positive character classes on
+the ASCII input domain. This path uses the original Go pattern for native
+syntax validation and complements the Go shorthand over U+0000–U+007F.
+Folded classes and expressions with unsupported escape or POSIX class
+syntax remain outside this admission path.
+
 **verified-finding: VF-006** — Unicode-aware Python classes vs ASCII Z3
 mirrors can yield false safety (`\b`) or false findings (`\d`). Declare
 `input_domain` and use `--require-domain` when proving ASCII-only boundaries.

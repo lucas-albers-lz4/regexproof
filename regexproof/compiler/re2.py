@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
+from dataclasses import replace
 from pathlib import Path
-
 
 from regexproof.compiler.base import (
     CompileResult,
@@ -24,6 +25,12 @@ DEFAULT_MAX_LENGTH = 256
 HELPER_TIMEOUT_S = 30
 RE2_TERMINATORS = frozenset(["\n"])
 _RE2_SPACE_CHARS = " \t\n\f\r"
+# The shared parser treats unrecognized escapes as literals and does not lower
+# POSIX character classes. Admit new positive complemented classes only when
+# the source uses the escape forms the parser handles.
+_ASCII_CLASS_SOURCE = re.compile(
+    r"(?:[^\\]|\\(?:[dDwWsSntr\\.^$*+?()[\]{}|]|x[0-9a-fA-F]{2}))*"
+)
 
 
 def _helper_bin() -> Path:
@@ -109,6 +116,7 @@ def compile_re2(
     call_kind: str = "search",
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
+    allow_ascii_complemented_classes: bool = False,
 ) -> CompileResult:
     """Compile a Go-RE2 pattern to a Z3 mirror.
 
@@ -145,8 +153,34 @@ def compile_re2(
         fold_fn=re2_fold_closure,
         case_fold_fn=re2_fold_closure,
     )
-    return compile_dialect_template(
+    result = compile_dialect_template(
         pattern, flags, call_kind, spec=spec, max_length=max_length
+    )
+    if (
+        result.unencodable_reason != "negated-shorthand"
+        or not allow_ascii_complemented_classes
+        or flags
+        or not pattern.isascii()
+        or "[:" in pattern
+        or _ASCII_CLASS_SOURCE.fullmatch(pattern) is None
+    ):
+        return result
+
+    # The ordinary path validates after syntax stripping. New admissions
+    # also require the original source to compile under native Go semantics.
+    def validate_original(_stripped: str, _flags: str) -> dict:
+        return parse_with_helper(pattern)
+
+    return compile_dialect_template(
+        pattern,
+        flags,
+        call_kind,
+        spec=replace(
+            spec,
+            allow_ascii_complemented_classes=True,
+            helper_gate_fn=validate_original,
+        ),
+        max_length=max_length,
     )
 
 
