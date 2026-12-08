@@ -183,7 +183,8 @@ TRAPS = [
     ("re2", r"^[a-z]$", "i", "fullmatch", ["A"], ["\u0130"], "re2-fold-i"),
     ("re2", r".", "", "fullmatch", ["a", "\r"], ["\n"], "dot-terminator"),
     ("pcre", r"abc$", "", "fullmatch", ["abc", "abc\n"], ["abc\nx"], "dollar-nl"),
-    ("py_re", r"abc$", "", "fullmatch", ["abc", "abc\n"], ["ab"], "dollar-nl"),
+    ("py_re", r"abc$", "", "match", ["abc", "abc\n"], ["ab"], "dollar-nl"),
+    ("py_re", r"abc$", "", "fullmatch", ["abc"], ["abc\n", "ab"], "dollar-fullmatch"),
     ("py_re", r"\Z", "", "search", [], [], "z-eos"),  # may unencodable or end
 ]
 for row in TRAPS:
