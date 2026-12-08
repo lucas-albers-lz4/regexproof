@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "admission": "go",
+    "dialect_family": "py_re",
+    "excluded_unrendered_templates": [
+      "templates/adapter_plugin/{{cookiecutter.adapter_name}}/test_{{cookiecutter.adapter_name}}.py",
+      "templates/adapter_plugin/{{cookiecutter.adapter_name}}/{{cookiecutter.adapter_name}}.py",
+      "templates/quality_gate_plugin/{{cookiecutter.gate_name}}/test_{{cookiecutter.gate_name}}.py",
+      "templates/quality_gate_plugin/{{cookiecutter.gate_name}}/{{cookiecutter.gate_name}}.py"
+    ],
+    "observed_normalizer": "src/bernstein/core/persistence/sync.py:113",
+    "official_cohort_member": false,
+    "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+    "repo_id": "sipyourdrink-ltd/bernstein",
+    "sites": 1026
+  },
+  "frozen_cohort_id": "2026-12-08-calibration-40",
+  "frozen_identity_mismatches": 0,
+  "frozen_manifest_digest": "792f666d952c35fee3ac3551fb1c47835776d526158462650e3e631a076c3b0c",
+  "frozen_observations_sha256": "fcdf5882674220a4d0fe012bed74b06eb9f7826549547e59aaf0319a5f7cc2da",
+  "frozen_ordered_identities_reconciled": 23712,
+  "frozen_repositories_reconciled": 40,
+  "scope": "Python Cookiecutter source preflight"
+}
