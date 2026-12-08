@@ -15,9 +15,9 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 | planned inventory stubs | 386 |
 | classification rows (usage/intent/triage kinds) | 14,103 |
 | mutation guards (hygiene) | 644 |
-| properties asked (non-planned product kinds) | 43 |
-| properties asked distinct `(site, question_id)` | 43 |
-| properties UNSAT (holds in declared domain) | 34 |
+| properties asked (non-planned product kinds) | 44 |
+| properties asked distinct `(site, question_id)` | 44 |
+| properties UNSAT (holds in declared domain) | 35 |
 | properties SAT | 8 |
 | properties SAT distinct `(site, question_id)` | 8 |
 | SAT unique sites | 6 |
@@ -39,7 +39,7 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 |---|---|
 | encodable / extracted | 0.6155 |
 | properties asked / encodable | 0.0002 |
-| SAT / properties asked | 0.1860 |
+| SAT / properties asked | 0.1818 |
 | ground-truthed / SAT | 1.0000 |
 | pipeline accepted (incl. own-code) / SAT GT | 0.1250 |
 | pipeline accepted / extracted | 3.00e-06 |
@@ -52,10 +52,10 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 
 Unit: distinct `(corpus, canonical_site)` with an adopted boundary contract;
 a finding is a site with at least one ground-truthed SAT property.
-- contracted boundary sites: **38** (per-10k threshold: 50)
+- contracted boundary sites: **39** (per-10k threshold: 50)
 - ground-truthed finding sites: **6**
-- reported yield: **raw count 6; Clopper-Pearson exact 95% interval: proportion [0.060230, 0.312534]; raw-count scale [2.2887, 11.8763]**
-- findings per site (Wilson score 95%): **0.1579**; interval [0.074439, 0.304168]
+- reported yield: **raw count 6; Clopper-Pearson exact 95% interval: proportion [0.058624, 0.305280]; raw-count scale [2.2863, 11.9059]**
+- findings per site (Wilson score 95%): **0.1538**; interval [0.072475, 0.297295]
 
 ## Time-to-acceptance (#551)
 
@@ -74,7 +74,7 @@ dated non-accepting closures are censored at `resolved_at` or a known
 
 ## Security-tool split (scanner product kinds)
 
-Asked in tools: 10. Asked elsewhere: 33. SAT in tools: 4. SAT elsewhere: 4.
+Asked in tools: 10. Asked elsewhere: 34. SAT in tools: 4. SAT elsewhere: 4.
 
 ## Upstream (curated)
 
@@ -96,6 +96,7 @@ Source: [`docs/conversion-upstream.jsonl`](../../docs/conversion-upstream.jsonl)
 | Doberman-Core | true | 2 | 0 | 2 | 2 | 2 |
 | dogfood_shell | false | 2 | 2 | 0 | 0 | 0 |
 | openmed | false | 2 | 2 | 0 | 0 | 0 |
+| pass-culture-pass-culture-main | false | 1 | 1 | 0 | 0 | 0 |
 
 ## Per-wave conversion hops (#554)
 
@@ -119,6 +120,7 @@ asked → SAT → GT → filed → accepted per `(wave_id, idiom_bucket)`.
 | openwrt_packages_w1 | validator-charsets-and-captures | 5 | 1 | 1 | **0** | 0 | **0.0000** |
 | openwrt_packages_w2 | image-and-ddns-json | 5 | 1 | 1 | **0** | 0 | **0.0000** |
 | openwrt_packages_w3 | ddns-query-and-escape-image | 4 | 1 | 1 | **0** | 0 | **0.0000** |
+| pass_culture_phone_w1 | ecma-phone-separator-normalization | 1 | 0 | 0 | **0** | 0 | **n/a** |
 
 ## Starvation & queue pressure (#554)
 
@@ -155,6 +157,7 @@ Share of asked properties per shape, per wave (conversion rows).
 | openwrt_packages_w1 | validator-charsets-and-captures | 5 | shape 1: 0.6000, shape 3: 0.4000 |
 | openwrt_packages_w2 | image-and-ddns-json | 5 | shape 1: 0.4000, shape 3: 0.4000, shape 4: 0.2000 |
 | openwrt_packages_w3 | ddns-query-and-escape-image | 4 | shape 1: 0.2500, shape 3: 0.5000, shape 4: 0.2500 |
+| pass_culture_phone_w1 | ecma-phone-separator-normalization | 1 | shape 4: 1.0000 |
 
 ## Denominator notes
 
