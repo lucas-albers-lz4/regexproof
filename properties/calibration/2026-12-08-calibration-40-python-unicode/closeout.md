@@ -32,3 +32,17 @@ python scripts/calibration-python-inexact.py \
   properties/calibration/2026-12-08-calibration-40/canonical-observations.json \
   --checkout-root /path/to/pinned-checkouts
 ```
+
+## Terminal-anchor parity
+
+Synthetic CPython comparisons covered full match, prefix match and search for
+terminal dollar and strict end anchors, with both ordinary and newline-bearing
+input. Search and prefix match retain Python's final-LF rule for dollar.
+Full match and strict end preserve their end-of-input requirement.
+
+The same 1,981 frozen site identities reconciled again. Rejecting inline
+multiline mode moved six previously admitted sites into the rejection count,
+including four mirrors previously marked exact. The snapshot now records
+760 exact, 590 inexact and 631 rejected sites. The corrected terminal anchor
+language is independent of these classification changes.
+[Same-pin measurement](terminal-anchor-after.json)
