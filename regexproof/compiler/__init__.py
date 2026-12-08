@@ -83,6 +83,7 @@ def _compile_dialect(
             call_kind=call_kind,
             max_length=max_length,
             allow_ascii_complemented_classes=domain == "ascii",
+            allow_ascii_prefix_alternative=domain == "ascii",
         )
     if dialect == "pcre":
         from regexproof.compiler.pcre import compile_pcre

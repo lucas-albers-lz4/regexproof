@@ -28,6 +28,13 @@ Anchors `^` / `$` in the pattern are stripped into metadata and combined with
 `call_kind` — do **not** equate “has `^`” with full-string membership when the
 call is `search` or `match`.
 
+Go ASCII search supports the unflagged start-or-delimiter form
+`(?:^|L)S$` when `L` is one literal and `S` is a supported anchor-free
+suffix. The mirror is the union of `S` and `ASCII*·L·S`. Go's final
+`$` requires the actual end of input. This lowering validates the original
+pattern natively and reports a search-shaped mirror with no global start
+anchor. General per-alternative anchors continue to be rejected.
+
 ## What carries over 1:1 (membership questions)
 
 | Feature | Z3 encoding |

@@ -9,11 +9,15 @@ import subprocess
 from dataclasses import replace
 from pathlib import Path
 
+from z3 import Concat, Range, Re, Star, Union
+
+from regexproof.compiler import simple_parse as sp
 from regexproof.compiler.base import (
     CompileResult,
     DialectSpec,
     Unencodable,
     compile_dialect_template,
+    composite_meta,
     helper_gate_missing,
 )
 from regexproof.compiler.fold import re2_fold_closure
@@ -26,10 +30,14 @@ HELPER_TIMEOUT_S = 30
 RE2_TERMINATORS = frozenset(["\n"])
 _RE2_SPACE_CHARS = " \t\n\f\r"
 # The shared parser treats unrecognized escapes as literals and does not lower
-# POSIX character classes. Admit new positive complemented classes only when
-# the source uses the escape forms the parser handles.
+# POSIX character classes. Limit the ASCII special cases to the escape forms
+# the parser handles.
 _ASCII_CLASS_SOURCE = re.compile(
     r"(?:[^\\]|\\(?:[dDwWsSntr\\.^$*+?()[\]{}|]|x[0-9a-fA-F]{2}))*"
+)
+
+_START_OR_LITERAL = re.compile(
+    r"\(\?:\^\|([^\\.^$*+?()\[\]{}|]|\\[\\.^$*+?()\[\]{}|])\)"
 )
 
 
@@ -110,6 +118,59 @@ def _raise_from_gate(gate: dict) -> None:
     raise Unencodable("parse-error")
 
 
+def _compile_prefix_alternative(
+    result: CompileResult, spec: DialectSpec, max_length: int
+) -> CompileResult:
+    """Lower unflagged ASCII search for a start-or-delimiter suffix."""
+    pattern = result.pattern
+    prefix = _START_OR_LITERAL.match(pattern)
+    if prefix is None or not pattern.endswith("$"):
+        return result
+    suffix = pattern[prefix.end() : -1]
+    try:
+        body = sp.parse_pattern(suffix)
+    except Unencodable:
+        return result
+    items = body.items if isinstance(body, sp.Seq) else (body,)
+    if not items or not all(
+        isinstance(item, (sp.Lit, sp.Cls))
+        or (isinstance(item, sp.Repeat) and isinstance(item.item, sp.Cls))
+        for item in items
+    ):
+        return result
+
+    # The baseline helper validates stripped syntax. Check the original Go
+    # expression before admitting a previously rejected pattern.
+    gate = parse_with_helper(pattern)
+    if gate.get("ok") is not True:
+        try:
+            _raise_from_gate(gate)
+        except Unencodable as exc:
+            return replace(result, unencodable_reason=exc.reason)
+        return result
+
+    compiled = compile_dialect_template(suffix, "", "fullmatch", spec=spec, max_length=max_length)
+    if compiled.mirror_exact is not True or not compiled.fullmatch_shaped:
+        return result
+
+    # Go's unflagged $ is strict EOF. The start arm requires the whole
+    # input to match S, while the delimiter arm admits an ASCII prefix.
+    delimiter = prefix.group(1)[-1]
+    preceded = Concat(Star(Range(chr(0), chr(127))), Re(delimiter), compiled.mirror)
+    return replace(
+        result,
+        mirror=Union(compiled.mirror, preceded),
+        unencodable_reason=None,
+        meta=composite_meta(
+            leading_caret=False,
+            trailing_dollar=True,
+            word_boundary_wrap=False,
+            wrap_kind="search",
+            mirror_exact=True,
+        ),
+    )
+
+
 def compile_re2(
     pattern: str,
     flags: str = "",
@@ -117,6 +178,7 @@ def compile_re2(
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
     allow_ascii_complemented_classes: bool = False,
+    allow_ascii_prefix_alternative: bool = False,
 ) -> CompileResult:
     """Compile a Go-RE2 pattern to a Z3 mirror.
 
@@ -157,13 +219,19 @@ def compile_re2(
         pattern, flags, call_kind, spec=spec, max_length=max_length
     )
     if (
-        result.unencodable_reason != "negated-shorthand"
-        or not allow_ascii_complemented_classes
+        result.unencodable_reason not in {"negated-shorthand", "per-alternative-anchor"}
         or flags
         or not pattern.isascii()
         or "[:" in pattern
         or _ASCII_CLASS_SOURCE.fullmatch(pattern) is None
     ):
+        return result
+
+    if result.unencodable_reason == "per-alternative-anchor":
+        if allow_ascii_prefix_alternative and call_kind == "search":
+            return _compile_prefix_alternative(result, spec, max_length)
+        return result
+    if not allow_ascii_complemented_classes:
         return result
 
     # The ordinary path validates after syntax stripping. New admissions
