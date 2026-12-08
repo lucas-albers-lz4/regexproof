@@ -91,17 +91,26 @@ Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
 | `[^…]` negated class | ASCII/BMP **range complement** (not `Star(Complement)` — [TRAPS #1](TRAPS.md#1-complement-is-language-complement-not-char-class-negation)) | same | same |
 | Scoped `(?i:…)` | via `sre` flag bits when modeled | **reject** `inline-flag` (JS has no scoped flags) | encode via `Folded` + dialect `case_fold` |
 
+Python's scoped ASCII flag changes shorthand categories and folding.
+Wildcard and complemented-class bounds use the declared input domain.
+For ASCII input that domain is U+0000–U+007F, including NUL.
+A scoped Unicode case-fold override within ASCII input retains inexact
+metadata pending full native fold parity.
+
 Positive Python `\s` and classes containing it include the CPython Unicode
 whitespace set by default, including U+001C–U+001F. Negated Unicode classes
 still use a BMP-bounded complement and carry inexact mirror metadata.
 
-Positive CPython Unicode `\d` uses contiguous decimal-digit ranges when
-the whole `fullmatch` body consists of supported positive atoms that fit
-the solver alphabet. The compiler records U+2FFFF as that alphabet's
+Positive CPython Unicode `\d` uses contiguous decimal-digit ranges
+when the pattern body consists of supported positive atoms that fit
+the solver alphabet. This applies to genuine `fullmatch` and to
+`search` or `match` with explicit top-level start and end anchors.
+For these anchored calls, `$` also permits a final LF and `\Z` requires
+strict end of input. The compiler records U+2FFFF as the solver alphabet's
 upper limit. Native replay must check representability before converting
 outside input to a Z3 string. CPython minor and Unicode database versions
-participate in the mirror cache key. Search wrappers, assertions,
-complements and case folding retain the previous approximation gates.
+participate in the mirror cache key. Calls with unrestricted text padding,
+internal assertions, complements and case folding retain their approximation gates.
 
 Go can lower `\D`, `\S`, and `\W` inside positive character classes on
 the ASCII input domain. This path uses the original Go pattern for native

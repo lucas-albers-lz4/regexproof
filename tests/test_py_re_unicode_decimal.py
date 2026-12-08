@@ -51,10 +51,35 @@ def test_unicode_decimal_fullmatch_composition_parity(pattern, samples):
         assert z3.is_true(observed) == bool(re.fullmatch(pattern, sample))
 
 
+@pytest.mark.parametrize("call_kind", ["search", "match"])
+@pytest.mark.parametrize(("start", "end"), [(r"^", "$"), (r"\A", r"\Z")])
+def test_top_level_anchored_unicode_decimal_matches_cpython(call_kind, start, end):
+    pattern = start + r"[\dX]{1,2}" + end
+    native = getattr(re, call_kind)
+    cr = compiler.compile_pattern(pattern, "", "py_re", call_kind)
+    assert cr.mirror_exact is True
+    assert cr.leading_caret is True and cr.trailing_dollar is True
+    assert cr.meta["unicode_decimal_alphabet_max"] == 0x2FFFF
+    for sample in ("", "X", "3", "\u0661", "\U0001d7dc\u096d", "X\n", "3\n",
+                   "3\n\n", "3\r\n", "\x003", "\n3", "33x", "333"):
+        observed = z3.simplify(z3.InRe(z3.StringVal(sample), cr.mirror))
+        assert z3.is_true(observed) or z3.is_false(observed)
+        assert z3.is_true(observed) == bool(native(pattern, sample))
+
+
 @pytest.mark.parametrize(
     ("pattern", "flags", "call_kind"),
     [
         (r"\d", "", "search"),
+        (r"^\d", "", "search"),
+        (r"\d$", "", "search"),
+        (r"\d$", "", "match"),
+        (r"^\d$", "", "exec"),
+        (r"^\d$", "", "substitution"),
+        (r"^\d.$", "", "search"),
+        (r"^\d[^x-z]$", "", "search"),
+        (r"^\d\U00030000$", "", "search"),
+        (r"^\d$", "i", "search"),
         (r"\d", "", "match"),
         (r"\d", "", "substitution"),
         (r"\d", "", "exec"),
