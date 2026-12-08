@@ -36,7 +36,12 @@ registered file extensions before parsing. Shell visits its own suffix,
 shebang, and `init.d` surface. Classifying shell candidates before the
 full-file size check prevents unrelated files from blocking shell inventory.
 Oversized shell source still fails the repository observation. Python source
-decoding follows CPython's encoding declarations and UTF-8 BOM handling. The default dogfood snapshot mode is unchanged.
+decoding follows CPython's encoding declarations and UTF-8 BOM handling.
+The Python-only scan omits unrendered Cookiecutter paths. The nearest
+enclosing `cookiecutter.json` must declare every Cookiecutter variable
+referenced in the path below that root. Ordinary Python files in the same
+directory still count, and syntax errors or oversized Python source block
+the repository observation. Default dogfood snapshot mode is unchanged.
 
 The command emits these committed artifacts:
 

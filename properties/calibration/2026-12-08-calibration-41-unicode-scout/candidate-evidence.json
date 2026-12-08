@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein",
+      "score": 0,
+      "sites": 1144,
+      "url": "https://github.com/sipyourdrink-ltd/bernstein"
+    }
+  ]
+}

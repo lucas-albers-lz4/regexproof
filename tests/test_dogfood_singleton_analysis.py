@@ -350,3 +350,43 @@ def test_python_inventory_respects_bom_and_source_encoding(tmp_path):
     (tmp_path / "latin.py").write_bytes(b'# coding: latin-1\nimport re\nre.compile("caf\xe9")\n')
     scan = dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
     assert [row["pattern"] for row in scan.records] == ["bom", "café"]
+
+
+
+def test_skips_configured_cookiecutter_template_paths_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(dsa, "MAX_FILE_BYTES", 160)
+    template = tmp_path / "plugin"
+    template.mkdir()
+    (template / "cookiecutter.json").write_text('{"project": "demo"}', encoding="utf-8")
+    unrendered = template / "{{ cookiecutter.project }}"
+    unrendered.mkdir()
+    (unrendered / "impl.py").write_text("{{ cookiecutter.project }}\n" * 20, encoding="utf-8")
+    (template / "source.py").write_text('import re\nre.compile("real")\n', encoding="utf-8")
+    (template / "oversized.py").write_text("# actual source\n" * 20, encoding="utf-8")
+
+    result = dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+
+    assert [(row["file"], row["pattern"]) for row in result.records] == [
+        ("plugin/source.py", "real")
+    ]
+    assert result.scanned_files == 1
+    assert result.oversized_files == 1
+
+
+@pytest.mark.parametrize("config", [None, "{broken", '{"different": "demo"}'])
+def test_unverified_cookiecutter_paths_preserve_syntax_failures(tmp_path, config):
+    if config is not None:
+        (tmp_path / "cookiecutter.json").write_text(config, encoding="utf-8")
+    invalid = tmp_path / "{{cookiecutter.project}}.py"
+    invalid.write_text("def invalid syntax:\n", encoding="utf-8")
+
+    with pytest.raises(SyntaxError):
+        dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+
+
+def test_configured_template_root_does_not_hide_other_syntax_failures(tmp_path):
+    (tmp_path / "cookiecutter.json").write_text('{"project": "demo"}', encoding="utf-8")
+    (tmp_path / "ordinary.py").write_text("def invalid syntax:\n", encoding="utf-8")
+
+    with pytest.raises(SyntaxError):
+        dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})

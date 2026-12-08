@@ -1,0 +1,164 @@
+{
+  "canonicalization_version": "dogfood-singleton-analysis-v1",
+  "cohort_id": "2026-12-08-calibration-41-unicode-scout",
+  "cohort_totals": {
+    "dialect_family_count": 4,
+    "new_reject_buckets": [],
+    "novel_sites": 21824,
+    "properties_accepted": 0,
+    "properties_asked": 0,
+    "properties_filed": 0,
+    "properties_ground_truthed": 0,
+    "properties_sat": 0,
+    "repo_count": 41,
+    "sites": 24738
+  },
+  "compiler_stop": false,
+  "families": {
+    "ecma": {
+      "compiler_stop": false,
+      "repo_count": 11,
+      "repo_ids": [
+        "json-editor/json-editor",
+        "magiclabs/magic-js",
+        "grcengineering/gigachad-grc",
+        "xibosignage/xibo-cms",
+        "profbernardoj/everclaw-community-branches",
+        "greydragon888/real-router",
+        "visulima/visulima",
+        "SveltyCMS/SveltyCMS",
+        "WangWilly/OctopusBeak",
+        "lintendo/Axhub-Make",
+        "pass-culture/pass-culture-main"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 2216,
+          "novelty_rate": "0.727511490479",
+          "repo_id": "lintendo/Axhub-Make",
+          "sites": 3046
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 1834,
+          "novelty_rate": "0.972428419936",
+          "repo_id": "pass-culture/pass-culture-main",
+          "sites": 1886
+        }
+      ],
+      "trailing_two_novelty_rate": "0.821167883212"
+    },
+    "go_re": {
+      "compiler_stop": false,
+      "repo_count": 10,
+      "repo_ids": [
+        "h0tak88r/AutoAR",
+        "chainguard-dev/malcontent",
+        "open-horizon/anax",
+        "snyk/snyk-ls",
+        "Mininglamp-OSS/octo-server",
+        "stateset/stateset-icommerce",
+        "kubilitics/kubilitics",
+        "praetorian-inc/titus",
+        "l3montree-dev/devguard",
+        "mole-ids/mole"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 47,
+          "novelty_rate": "1",
+          "repo_id": "l3montree-dev/devguard",
+          "sites": 47
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 14,
+          "novelty_rate": "1",
+          "repo_id": "mole-ids/mole",
+          "sites": 14
+        }
+      ],
+      "trailing_two_novelty_rate": "1"
+    },
+    "posix-shell": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "mycelium0/mycelium",
+        "melodic-software/claude-code-plugins",
+        "marcusquinn/aidevops",
+        "Leviticus-Triage/llm-honeypot-intelligence",
+        "prakashgbid/caia",
+        "deslicer/mcp-for-splunk",
+        "Bike4Mind/bike4mind",
+        "openwrt/packages"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 46,
+          "novelty_rate": "0.80701754386",
+          "repo_id": "Bike4Mind/bike4mind",
+          "sites": 57
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 605,
+          "novelty_rate": "0.837950138504",
+          "repo_id": "openwrt/packages",
+          "sites": 722
+        }
+      ],
+      "trailing_two_novelty_rate": "0.83568677792"
+    },
+    "py_re": {
+      "compiler_stop": false,
+      "repo_count": 12,
+      "repo_ids": [
+        "netspooky/inhale",
+        "TracecatHQ/tracecat",
+        "Agenticstiger/forge-cli",
+        "airbnb/binaryalert",
+        "panther-labs/panther-analysis",
+        "fu351/Doberman-Core",
+        "MahdiHedhli/vedetta",
+        "maziyarpanahi/openmed",
+        "BakeLens/crust",
+        "ajohnsonnow/vet-rate-org",
+        "Rizzy1857/SentryShield",
+        "sipyourdrink-ltd/bernstein"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 6,
+          "novelty_rate": "1",
+          "repo_id": "Rizzy1857/SentryShield",
+          "sites": 6
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 904,
+          "novelty_rate": "0.881091617934",
+          "repo_id": "sipyourdrink-ltd/bernstein",
+          "sites": 1026
+        }
+      ],
+      "trailing_two_novelty_rate": "0.881782945736"
+    }
+  },
+  "manifest_digest": "647ab03104a4e75424d446eb0d1ab2b9beb0f56f66013accd08abec417052bd5",
+  "product_denominator": 0,
+  "product_denominator_met": false,
+  "schema_version": "1",
+  "target_denominator": 0,
+  "target_denominator_met": false,
+  "thresholds": {
+    "compiler_novelty_rate_strictly_below": "0.03",
+    "product_denominator": 50,
+    "target_denominator": 100,
+    "trailing_repos": 2
+  }
+}

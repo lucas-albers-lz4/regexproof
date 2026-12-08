@@ -222,8 +222,7 @@ def scaffold(req: ScaffoldRequest) -> ScaffoldResult:
     if compiled.mirror_exact is not True:
         raise SystemExit(
             "newgate: pattern mirror is approximate (mirror_exact=False); "
-            "v1 refuses Unicode-default shorthand like \\w/\\d/\\s without "
-            "re.ASCII — pass flags 'a' or use an explicit charset class"
+            "v1 requires an exact mirror for the source flags and call kind"
         )
     try:
         mirror_expr = mirror_to_py(compiled.mirror)

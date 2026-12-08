@@ -1,0 +1,96 @@
+"""CPython parity for positive Unicode decimal atoms in genuine fullmatches."""
+
+from __future__ import annotations
+
+import re
+import sys
+
+import pytest
+import z3
+
+import regexproof.compiler as compiler
+
+
+def test_unicode_decimal_character_language_matches_cpython():
+    cr = compiler.compile_pattern(r"\d", dialect="py_re", call_kind="fullmatch")
+    assert cr.mirror_exact is True
+    assert cr.meta["unicode_decimal_alphabet_max"] == 0x2FFFF
+
+    alphabet = "".join(map(chr, range(sys.maxunicode + 1)))
+    ranges = []
+    for digit in re.finditer(r"\d", alphabet):
+        code = digit.start()
+        if ranges and ranges[-1][1] + 1 == code:
+            ranges[-1][1] = code
+        else:
+            ranges.append([code, code])
+    assert ranges and ranges[-1][1] <= cr.meta["unicode_decimal_alphabet_max"]
+
+    char = z3.String("decimal_char")
+    code = z3.StrToCode(char)
+    expected = z3.Or(*[z3.And(code >= low, code <= high) for low, high in ranges])
+    solver = z3.Solver()
+    solver.set(timeout=10000)
+    solver.add(z3.Xor(z3.InRe(char, cr.mirror), expected))
+    assert solver.check() == z3.unsat
+
+
+@pytest.mark.parametrize(
+    ("pattern", "samples"),
+    [
+        (r"(\d{2})-[\dX]", ["\u0662\u0663-\U0001d7dc", "01-X", "1-X", "12-\u2165", "12-\u00b2"]),
+        (r"(?:\d\s|\d{2})", ["\U00011068\u3000", "\u0966\u096d", "\u0660\x1c", "\u2165\u3000", "\x00"]),
+    ],
+)
+def test_unicode_decimal_fullmatch_composition_parity(pattern, samples):
+    cr = compiler.compile_pattern(pattern, dialect="py_re", call_kind="fullmatch")
+    assert cr.mirror_exact is True
+    for sample in samples:
+        observed = z3.simplify(z3.InRe(z3.StringVal(sample), cr.mirror))
+        assert z3.is_true(observed) or z3.is_false(observed)
+        assert z3.is_true(observed) == bool(re.fullmatch(pattern, sample))
+
+
+@pytest.mark.parametrize(
+    ("pattern", "flags", "call_kind"),
+    [
+        (r"\d", "", "search"),
+        (r"\d", "", "match"),
+        (r"\d", "", "substitution"),
+        (r"\d", "", "exec"),
+        (r"\d(?:x|$)", "", "search"),
+        (r"\d(?:x|$)", "", "fullmatch"),
+        (r"\d$", "", "fullmatch"),
+        (r"\d.", "", "fullmatch"),
+        (r"\d[^x-z]", "", "fullmatch"),
+        (r"\d\w", "", "fullmatch"),
+        (r"\d(?a:x)", "", "fullmatch"),
+        (r"\dx", "i", "fullmatch"),
+        (r"\d\U00030000", "", "fullmatch"),
+        (r"\d[\U0002FFFF-\U00030000]", "", "fullmatch"),
+    ],
+)
+def test_unicode_decimal_composites_outside_exact_scope(pattern, flags, call_kind):
+    cr = compiler.compile_pattern(pattern, flags, "py_re", call_kind)
+    assert cr.mirror_exact is False
+    assert "unicode-decimal" in cr.meta["inexact_reasons"]
+    assert "unicode_decimal_alphabet_max" not in cr.meta
+
+
+def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch):
+    kwargs = {"dialect": "py_re", "call_kind": "fullmatch", "cache_dir": tmp_path}
+    original_stats = {}
+    original = compiler.compile_pattern(r"\d", cache_stats=original_stats, **kwargs)
+    assert original.mirror_exact is True
+    assert original_stats == {"misses": 1}
+
+    hit_stats = {}
+    cached = compiler.compile_pattern(r"\d", cache_stats=hit_stats, **kwargs)
+    assert hit_stats == {"hits": 1}
+    assert cached.meta == original.meta
+
+    monkeypatch.setattr(compiler, "python_re_engine_version", lambda: "cpython-3.13/ucd-test")
+    changed_stats = {}
+    changed = compiler.compile_pattern(r"\d", cache_stats=changed_stats, **kwargs)
+    assert changed.mirror_exact is True
+    assert changed_stats == {"misses": 1}

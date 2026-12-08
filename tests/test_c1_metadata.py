@@ -440,3 +440,32 @@ def test_nested_mixed_alternation_propagates_verdicts():
     assert cr.encodable, cr.unencodable_reason
     assert cr.fullmatch_shaped is False, cr.fullmatch_shaped
     assert cr.mirror_exact is False, cr.mirror_exact
+
+
+def test_python_inexact_attribution_survives_nested_and_composite_lowering():
+    result = compile_pattern(r"^(?:\w+\d|$)", "", "py_re", "search")
+    assert result.encodable and result.mirror_exact is False
+    assert result.meta["inexact_reasons"] == ["unicode-decimal", "unicode-word"]
+    nested = compile_pattern(r"(?i:\w)[^a-z].", "", "py_re", "fullmatch")
+    assert nested.encodable and nested.mirror_exact is False
+    assert nested.meta["inexact_reasons"] == [
+        "unicode-dot", "unicode-negated-class", "unicode-word",
+    ]
+
+
+def test_python_terminal_anchor_matches_cpython_for_each_call_kind():
+    for pattern in (r"label$", r"label\Z", r"^label$", r"^label\Z"):
+        for call_kind in ("match", "search", "fullmatch"):
+            compiled = compile_pattern(pattern, "", "py_re", call_kind)
+            assert compiled.mirror_exact is True
+            for value in ("label", "label\n", "label\r\n", "other label", "other label\n", ""):
+                member = z3.simplify(z3.InRe(z3.StringVal(value), compiled.mirror))
+                expected = getattr(re, call_kind)(pattern, value) is not None
+                assert z3.is_true(member) if expected else z3.is_false(member), (
+                    pattern, call_kind, value,
+                )
+
+
+def test_python_inline_multiline_stays_outside_terminal_lowering():
+    result = compile_pattern(r"(?m)^label$", "", "py_re", "search")
+    assert result.unencodable_reason == "m-flag"

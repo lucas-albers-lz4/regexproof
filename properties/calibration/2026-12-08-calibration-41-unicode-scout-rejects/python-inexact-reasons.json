@@ -1,0 +1,225 @@
+{
+  "cohort_id": "2026-12-08-calibration-41-unicode-scout",
+  "compiler_fingerprint": "f71ba73500ab4d6c3c42b25c61de031a70240a79aa3516ac60bb7c54731e444c",
+  "counts": {
+    "compiler_rejected": 1032,
+    "exact": 1122,
+    "inexact": 853
+  },
+  "inexact_reasons_by_site": {
+    "unicode-decimal": 353,
+    "unicode-dot": 156,
+    "unicode-negated-class": 308,
+    "unicode-word": 96
+  },
+  "inventory_sha256": "c2cf7ae65e86d16279d264b9413c664e9a2fe20cbf35f2f01421d2eed5ad0cc5",
+  "manifest_digest": "647ab03104a4e75424d446eb0d1ab2b9beb0f56f66013accd08abec417052bd5",
+  "python_version": "3.12.3",
+  "repositories": [
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 2
+      },
+      "inexact_reason_combinations": {},
+      "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+      "repo_id": "netspooky/inhale"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 41,
+        "exact": 47,
+        "inexact": 27
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 8,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 5,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 10,
+        "unicode-word": 1
+      },
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 166,
+        "exact": 142,
+        "inexact": 127
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 35,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-dot": 8,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-dot + unicode-negated-class + unicode-word": 1,
+        "unicode-negated-class": 77,
+        "unicode-word": 3
+      },
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1
+      },
+      "inexact_reason_combinations": {},
+      "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+      "repo_id": "airbnb/binaryalert"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 5,
+        "exact": 9,
+        "inexact": 26
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 8,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-dot": 9,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 4,
+        "unicode-word": 3
+      },
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 42,
+        "exact": 50,
+        "inexact": 12
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4,
+        "unicode-negated-class": 5,
+        "unicode-word": 1
+      },
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 64,
+        "exact": 38,
+        "inexact": 8
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 1,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 6
+      },
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 278,
+        "exact": 487,
+        "inexact": 250
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 99,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-decimal + unicode-negated-class": 2,
+        "unicode-dot": 26,
+        "unicode-dot + unicode-negated-class": 2,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 113,
+        "unicode-word": 5
+      },
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 1,
+        "inexact": 3
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 3
+      },
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 32,
+        "exact": 43,
+        "inexact": 72
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 46,
+        "unicode-decimal + unicode-dot": 7,
+        "unicode-decimal + unicode-dot + unicode-word": 3,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 6,
+        "unicode-negated-class": 8,
+        "unicode-word": 1
+      },
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "counts": {
+        "inexact": 6
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4
+      },
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 401,
+        "exact": 303,
+        "inexact": 322
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 114,
+        "unicode-decimal + unicode-dot": 5,
+        "unicode-decimal + unicode-dot + unicode-negated-class": 1,
+        "unicode-decimal + unicode-negated-class": 3,
+        "unicode-decimal + unicode-word": 6,
+        "unicode-dot": 53,
+        "unicode-dot + unicode-negated-class": 3,
+        "unicode-dot + unicode-word": 8,
+        "unicode-negated-class": 69,
+        "unicode-negated-class + unicode-word": 1,
+        "unicode-word": 59
+      },
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    }
+  ],
+  "schema_version": "1",
+  "sole_reason_by_call_kind": {
+    "unicode-decimal": {
+      "match": 37,
+      "search": 262,
+      "substitution": 19
+    },
+    "unicode-dot": {
+      "match": 4,
+      "search": 103,
+      "substitution": 8
+    },
+    "unicode-negated-class": {
+      "fullmatch": 2,
+      "match": 2,
+      "search": 113,
+      "substitution": 175
+    },
+    "unicode-word": {
+      "fullmatch": 1,
+      "search": 69,
+      "substitution": 3
+    }
+  }
+}
