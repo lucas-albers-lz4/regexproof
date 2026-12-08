@@ -84,3 +84,13 @@ the frozen cohort. The ali-oss historical pin
 `fa263d22ca4c6599cb987c3db6325c86c7a5dc6b` reproduced 132 ECMA sites with
 zero extractor errors. Both remain draft admission candidates. The 40-repository
 manifest still needs eligible independent Python and shell pins.
+
+## Integrated compiler remeasurement
+
+The two compiler changes were remeasured together on all 30 original pins.
+All 16,501 ordered identities reconciled with zero operational failures.
+Python gained 147 exact mirrors and Go gained one. Encodable coverage
+increased by one Go site. ECMA and shell counts matched the baseline.
+The new run used compiler revision `c64e3e7` and exercised compile-only
+reporting without a conversion checkpoint.
+[Compiler report](../properties/calibration/2026-12-07-calibration-30-r4-compiler-followup/compiler-rejections.json)
