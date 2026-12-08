@@ -1,0 +1,1136 @@
+{
+  "cohort": {
+    "cohort_id": "2026-12-07-calibration-30",
+    "manifest_digest": "a9486875791d2ab9ae9550aa8e0fd5986eb52c5c0d851009e854957e4f400818",
+    "repos": [
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "b31ddabecf4ed3209d37a2f5b29956120cd8f9ce",
+        "repo_id": "json-editor/json-editor",
+        "score": 4902,
+        "sites": 1,
+        "url": "https://github.com/json-editor/json-editor"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "d4f01ba6202d50909d1977810d322259482e0b82",
+        "repo_id": "mycelium0/mycelium",
+        "score": 21,
+        "sites": 1,
+        "url": "https://github.com/mycelium0/mycelium"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+        "repo_id": "netspooky/inhale",
+        "score": 191,
+        "sites": 1,
+        "url": "https://github.com/netspooky/inhale"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "e9fb233763160316989863b4739c4656133d45b0",
+        "repo_id": "magiclabs/magic-js",
+        "score": 477,
+        "sites": 1,
+        "url": "https://github.com/magiclabs/magic-js"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "d4a39726cad8d8e27e4c0502d1843c3b4180ffbc",
+        "repo_id": "grcengineering/gigachad-grc",
+        "score": 154,
+        "sites": 1,
+        "url": "https://github.com/grcengineering/gigachad-grc"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "cea68022f477680f4bb502396c705fe14b3c412f",
+        "repo_id": "melodic-software/claude-code-plugins",
+        "score": 6,
+        "sites": 1,
+        "url": "https://github.com/melodic-software/claude-code-plugins"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+        "repo_id": "TracecatHQ/tracecat",
+        "score": 60,
+        "sites": 144,
+        "url": "https://github.com/TracecatHQ/tracecat"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "repo_id": "Agenticstiger/forge-cli",
+        "score": 45,
+        "sites": 447,
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+        "repo_id": "airbnb/binaryalert",
+        "score": 45,
+        "sites": 8,
+        "url": "https://github.com/airbnb/binaryalert"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "978def55c8e68cab3a50a7ee4725039da753f0a1",
+        "repo_id": "xibosignage/xibo-cms",
+        "score": 61,
+        "sites": 1981,
+        "url": "https://github.com/xibosignage/xibo-cms"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "7ea3b445ee7d2ef8004d5ee77dab7544e1b8ef88",
+        "repo_id": "profbernardoj/everclaw-community-branches",
+        "score": 51,
+        "sites": 468,
+        "url": "https://github.com/profbernardoj/everclaw-community-branches"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "01cd447ad3b1acfed7e0680596c2c74458a4cf06",
+        "repo_id": "h0tak88r/AutoAR",
+        "score": 54,
+        "sites": 33,
+        "url": "https://github.com/h0tak88r/AutoAR"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "ea3e83e24676a1678a9522141da29b636c9451ab",
+        "repo_id": "chainguard-dev/malcontent",
+        "score": 52,
+        "sites": 15,
+        "url": "https://github.com/chainguard-dev/malcontent"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "2f3fa5a506d6565fa68858b7963450567ddda114",
+        "repo_id": "open-horizon/anax",
+        "score": 50,
+        "sites": 24,
+        "url": "https://github.com/open-horizon/anax"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "1cf40fcabd330a1fe4e8eb9493b15a99a392e17f",
+        "repo_id": "snyk/snyk-ls",
+        "score": 50,
+        "sites": 35,
+        "url": "https://github.com/snyk/snyk-ls"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "repo_id": "marcusquinn/aidevops",
+        "score": 55,
+        "sites": 11330,
+        "url": "https://github.com/marcusquinn/aidevops"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "65624396e263074bb8cb2e049f9a9ec6215ea5c1",
+        "repo_id": "Leviticus-Triage/llm-honeypot-intelligence",
+        "score": 34,
+        "sites": 16,
+        "url": "https://github.com/Leviticus-Triage/llm-honeypot-intelligence"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+        "repo_id": "panther-labs/panther-analysis",
+        "score": 56,
+        "sites": 57,
+        "url": "https://github.com/panther-labs/panther-analysis"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+        "repo_id": "fu351/Doberman-Core",
+        "score": 53,
+        "sites": 108,
+        "url": "https://github.com/fu351/Doberman-Core"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "55aa7ef43a9c129beba90823cd8a4db10bb01211",
+        "repo_id": "greydragon888/real-router",
+        "score": 48,
+        "sites": 2882,
+        "url": "https://github.com/greydragon888/real-router"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "50ce4889c75d82b4d7ad5f54a0fdf5142b06c710",
+        "repo_id": "visulima/visulima",
+        "score": 0,
+        "sites": 2662,
+        "url": "https://github.com/visulima/visulima"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "ecma",
+        "pin": "c48326afe2a9d429f105af9aa786738d970af848",
+        "repo_id": "SveltyCMS/SveltyCMS",
+        "score": 0,
+        "sites": 2226,
+        "url": "https://github.com/SveltyCMS/SveltyCMS"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "34ffe2a2531a226da0046d213899ae0b721229b0",
+        "repo_id": "microsoft/typescript-go",
+        "score": 0,
+        "sites": 51,
+        "url": "https://github.com/microsoft/typescript-go"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "06a61c4fa83b902f9f436daa29289323011d99cd",
+        "repo_id": "stateset/stateset-icommerce",
+        "score": 0,
+        "sites": 4,
+        "url": "https://github.com/stateset/stateset-icommerce"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "go_re",
+        "pin": "788d4d0760dfaec214bd1fd4b363391ac6c5a7a7",
+        "repo_id": "kubilitics/kubilitics",
+        "score": 0,
+        "sites": 14,
+        "url": "https://github.com/kubilitics/kubilitics"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+        "repo_id": "ajohnsonnow/vet-rate-org",
+        "score": 0,
+        "sites": 15,
+        "url": "https://github.com/ajohnsonnow/vet-rate-org"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "95e3ba012416cfd7c92c6689ba9fc399e06cbc20",
+        "repo_id": "prakashgbid/caia",
+        "score": 0,
+        "sites": 96,
+        "url": "https://github.com/prakashgbid/caia"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "posix-shell",
+        "pin": "a6552d17180dbf4a43a74c875db3e9a77f9437d6",
+        "repo_id": "Tarcoin/tarcoin",
+        "score": 0,
+        "sites": 59,
+        "url": "https://github.com/Tarcoin/tarcoin"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+        "repo_id": "pass-culture/pass-culture-main",
+        "score": 0,
+        "sites": 107,
+        "url": "https://github.com/pass-culture/pass-culture-main"
+      },
+      {
+        "boundary_family": "boundary-candidate",
+        "dialect_family": "py_re",
+        "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+        "repo_id": "maziyarpanahi/openmed",
+        "score": 0,
+        "sites": 1287,
+        "url": "https://github.com/maziyarpanahi/openmed"
+      }
+    ],
+    "schema_version": "1"
+  },
+  "cohort_id": "2026-12-07-calibration-30",
+  "manifest_digest": "a9486875791d2ab9ae9550aa8e0fd5986eb52c5c0d851009e854957e4f400818",
+  "product_coverage_manifest": {
+    "cohort_id": "2026-12-07-calibration-30",
+    "cohort_manifest_digest": "a9486875791d2ab9ae9550aa8e0fd5986eb52c5c0d851009e854957e4f400818",
+    "coverage_digest": "574f966575b1adb263321f2be91a25df2946a33e0719a1dd7fb883b2102cab34",
+    "identities": [
+      {
+        "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+        "question_id": "PY-doberman-disk-wipe-token",
+        "repo_id": "fu351/Doberman-Core",
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:434:_DISK_WIPE",
+        "url": "https://github.com/fu351/Doberman-Core"
+      },
+      {
+        "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+        "question_id": "PY-doberman-windows-root-token",
+        "repo_id": "fu351/Doberman-Core",
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:266:_WINDOWS_ROOT_RE",
+        "url": "https://github.com/fu351/Doberman-Core"
+      },
+      {
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "question_id": "FC-forge-cli-url-password-no-space",
+        "repo_id": "Agenticstiger/forge-cli",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:151:_URL_USERINFO_RE",
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "question_id": "FC-forge-cli-dmm-value-no-semicolon",
+        "repo_id": "Agenticstiger/forge-cli",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/providers/datamesh_manager/datamesh_manager.py:88:_SECRET_ERROR_PATTERNS",
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "question_id": "FC-forge-cli-llm-userinfo-no-at",
+        "repo_id": "Agenticstiger/forge-cli",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/llm/providers.py:287:LlmConfig.redacted_endpoint",
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "question_id": "FC-forge-cli-jaas-escaped-quote-covered",
+        "repo_id": "Agenticstiger/forge-cli",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:218:_JAAS_CONFIG_RE",
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+        "question_id": "FC-forge-cli-sensitive-env-helper-redacts",
+        "repo_id": "Agenticstiger/forge-cli",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/build_runners/base.py:54:SENSITIVE_ENV_KEY_RE",
+        "url": "https://github.com/Agenticstiger/forge-cli"
+      },
+      {
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "question_id": "AI-aidevops-brief-tid-no-semicolon",
+        "repo_id": "marcusquinn/aidevops",
+        "site": ".agents/hooks/brief-filename-guard.sh:84:brief-filename",
+        "url": "https://github.com/marcusquinn/aidevops"
+      },
+      {
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "question_id": "AI-aidevops-cred-ident-no-semicolon",
+        "repo_id": "marcusquinn/aidevops",
+        "site": ".agents/hooks/credential-emission-pre-push.sh:103:remote_url",
+        "url": "https://github.com/marcusquinn/aidevops"
+      },
+      {
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "question_id": "AI-aidevops-scope-heading-no-semicolon",
+        "repo_id": "marcusquinn/aidevops",
+        "site": ".agents/hooks/scope-guard-pre-push.sh:137:files-scope",
+        "url": "https://github.com/marcusquinn/aidevops"
+      },
+      {
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "question_id": "AI-aidevops-brief-tid-capture",
+        "repo_id": "marcusquinn/aidevops",
+        "site": ".agents/hooks/brief-filename-guard.sh:105:tid",
+        "url": "https://github.com/marcusquinn/aidevops"
+      },
+      {
+        "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+        "question_id": "AI-aidevops-gh-issue-digit-capture",
+        "repo_id": "marcusquinn/aidevops",
+        "site": ".agents/hooks/task-id-collision-guard.sh:378:issue",
+        "url": "https://github.com/marcusquinn/aidevops"
+      }
+    ],
+    "schema_version": "1"
+  },
+  "rows": [
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "ASCII command token including one terminal LF, Python re.IGNORECASE, full anchored match; mkfs suffix is ASCII [A-Za-z0-9_]+; length 1..64",
+          "guarantee": "the disk-wipe command boundary does not accept an unconsumed terminal newline as part of a command token",
+          "input_source": "untrusted agent command token after shlex segment parsing",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:434:_DISK_WIPE",
+          "trust": "untrusted-input"
+        },
+        "corpus": "Doberman-Core",
+        "disclosure": null,
+        "domain": "exists an ASCII disk-wipe token with a terminal newline that Python re.match accepts before the closing $",
+        "engine_versions": {
+          "python": "3.14.7",
+          "z3": "5.0.0"
+        },
+        "family": "PY-doberman-command-exec",
+        "ground_truth": null,
+        "ground_truth_status": "reproduced",
+        "idiom_bucket": "command-execution",
+        "kind": "counterexample_finder",
+        "name": "PY-doberman-disk-wipe-token",
+        "product_reportable": true,
+        "regex_id": "ccd1dadceabcddb5c2fac6133bc4cfe3",
+        "result": "sat",
+        "schema_version": "1",
+        "shape": 2,
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:434:_DISK_WIPE",
+        "synthesized": false,
+        "wave_id": "doberman_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "ASCII command token including one terminal LF, Python re.IGNORECASE, full anchored match; mkfs suffix is ASCII [A-Za-z0-9_]+; length 1..64",
+        "guarantee": "the disk-wipe command boundary does not accept an unconsumed terminal newline as part of a command token",
+        "input_source": "untrusted agent command token after shlex segment parsing",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:434:_DISK_WIPE",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": "2026-09-13",
+        "reason_code": null,
+        "resolved_at": null,
+        "status": "private_first"
+      },
+      "domain": "exists an ASCII disk-wipe token with a terminal newline that Python re.match accepts before the closing $",
+      "ground_truth_status": "reproduced",
+      "kind": "counterexample_finder",
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "question_id": "PY-doberman-disk-wipe-token",
+      "repo_id": "fu351/Doberman-Core",
+      "result": "sat",
+      "schema_version": "1",
+      "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:434:_DISK_WIPE",
+      "synthesized": false,
+      "url": "https://github.com/fu351/Doberman-Core"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "ASCII argument after the product's surrounding strip() and quote removal, including one terminal LF; length 2..4; Python re.match semantics at the pinned source",
+          "guarantee": "the root-target boundary does not classify an otherwise exact drive root when an unconsumed terminal newline is present",
+          "input_source": "untrusted agent command argument passed to Windows delete classification",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:266:_WINDOWS_ROOT_RE",
+          "trust": "untrusted-input"
+        },
+        "corpus": "Doberman-Core",
+        "disclosure": null,
+        "domain": "exists an ASCII Windows root-target argument with a terminal newline that Python re.match accepts before the closing $",
+        "engine_versions": {
+          "python": "3.14.7",
+          "z3": "5.0.0"
+        },
+        "family": "PY-doberman-command-exec",
+        "ground_truth": null,
+        "ground_truth_status": "reproduced",
+        "idiom_bucket": "command-execution",
+        "kind": "counterexample_finder",
+        "name": "PY-doberman-windows-root-token",
+        "product_reportable": true,
+        "regex_id": "bbb1f6541ee7cce3e3634f49d3a10917",
+        "result": "sat",
+        "schema_version": "1",
+        "shape": 2,
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:266:_WINDOWS_ROOT_RE",
+        "synthesized": false,
+        "wave_id": "doberman_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "ASCII argument after the product's surrounding strip() and quote removal, including one terminal LF; length 2..4; Python re.match semantics at the pinned source",
+        "guarantee": "the root-target boundary does not classify an otherwise exact drive root when an unconsumed terminal newline is present",
+        "input_source": "untrusted agent command argument passed to Windows delete classification",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:266:_WINDOWS_ROOT_RE",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": "2026-09-13",
+        "reason_code": null,
+        "resolved_at": null,
+        "status": "private_first"
+      },
+      "domain": "exists an ASCII Windows root-target argument with a terminal newline that Python re.match accepts before the closing $",
+      "ground_truth_status": "reproduced",
+      "kind": "counterexample_finder",
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "question_id": "PY-doberman-windows-root-token",
+      "repo_id": "fu351/Doberman-Core",
+      "result": "sat",
+      "schema_version": "1",
+      "site": "fu351/Doberman-Core@53ae43c5298a2426c6696147fdd75e2a4aef10e2:src/doberman/engine/rules/commands.py:266:_WINDOWS_ROOT_RE",
+      "synthesized": false,
+      "url": "https://github.com/fu351/Doberman-Core"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "printable ASCII intersect [^\"'\\s,;}], single char",
+          "guarantee": "Datamesh assignment-value alphabet contains no semicolon (matched value reaches _redact_error_body)",
+          "input_source": "untrusted remote provider error body",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/providers/datamesh_manager/datamesh_manager.py:88:_SECRET_ERROR_PATTERNS",
+          "trust": "untrusted-input"
+        },
+        "corpus": "forge-cli",
+        "disclosure": null,
+        "domain": "Datamesh assignment-value alphabet contains no semicolon (matched value reaches _redact_error_body) (length-independent single-char)",
+        "engine_versions": {
+          "python": "3.13.5",
+          "z3": "5.0.0"
+        },
+        "family": "FC-forge-cli",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "secret-redaction",
+        "kind": "property",
+        "name": "FC-forge-cli-dmm-value-no-semicolon",
+        "product_reportable": true,
+        "regex_id": "326a922d740967f422949687aaaeaeb8",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/providers/datamesh_manager/datamesh_manager.py:88:_SECRET_ERROR_PATTERNS",
+        "synthesized": false,
+        "wave_id": "forge-cli_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "printable ASCII intersect [^\"'\\s,;}], single char",
+        "guarantee": "Datamesh assignment-value alphabet contains no semicolon (matched value reaches _redact_error_body)",
+        "input_source": "untrusted remote provider error body",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/providers/datamesh_manager/datamesh_manager.py:88:_SECRET_ERROR_PATTERNS",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "Datamesh assignment-value alphabet contains no semicolon (matched value reaches _redact_error_body) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "question_id": "FC-forge-cli-dmm-value-no-semicolon",
+      "repo_id": "Agenticstiger/forge-cli",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/providers/datamesh_manager/datamesh_manager.py:88:_SECRET_ERROR_PATTERNS",
+      "synthesized": false,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "ASCII sasl.jaas.config=\"...\" record; value is [a-z]{0,4}\\\"[a-z]{0,4}, total len 1..64",
+          "guarantee": "an escaped-quote sasl.jaas.config value in the product grammar is accepted by _JAAS_CONFIG_RE before redact_secret_text",
+          "input_source": "serialized connector/provider configuration and engine error text",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:218:_JAAS_CONFIG_RE",
+          "trust": "untrusted-input"
+        },
+        "corpus": "forge-cli",
+        "disclosure": null,
+        "domain": "escaped-quote JAAS values in the independent product grammar are accepted by _JAAS_CONFIG_RE (ASCII, total len 1..64)",
+        "engine_versions": {
+          "python": "3.13.5",
+          "z3": "5.0.0"
+        },
+        "family": "FC-forge-cli",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "secret-redaction",
+        "kind": "property",
+        "name": "FC-forge-cli-jaas-escaped-quote-covered",
+        "product_reportable": true,
+        "regex_id": "32b6c58278fb1b6be8382cb66e0bfd7d",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 2,
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:218:_JAAS_CONFIG_RE",
+        "synthesized": false,
+        "wave_id": "forge-cli_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "ASCII sasl.jaas.config=\"...\" record; value is [a-z]{0,4}\\\"[a-z]{0,4}, total len 1..64",
+        "guarantee": "an escaped-quote sasl.jaas.config value in the product grammar is accepted by _JAAS_CONFIG_RE before redact_secret_text",
+        "input_source": "serialized connector/provider configuration and engine error text",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:218:_JAAS_CONFIG_RE",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "escaped-quote JAAS values in the independent product grammar are accepted by _JAAS_CONFIG_RE (ASCII, total len 1..64)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "question_id": "FC-forge-cli-jaas-escaped-quote-covered",
+      "repo_id": "Agenticstiger/forge-cli",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:218:_JAAS_CONFIG_RE",
+      "synthesized": false,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "printable ASCII intersect [^@/], single char",
+          "guarantee": "LLM endpoint userinfo alphabet contains no @ (matched userinfo reaches LlmConfig.redacted_endpoint)",
+          "input_source": "configured LLM endpoint used by the AI setup/test report",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/llm/providers.py:287:LlmConfig.redacted_endpoint",
+          "trust": "config"
+        },
+        "corpus": "forge-cli",
+        "disclosure": null,
+        "domain": "LLM endpoint userinfo alphabet contains no @ (matched userinfo reaches LlmConfig.redacted_endpoint) (length-independent single-char)",
+        "engine_versions": {
+          "python": "3.13.5",
+          "z3": "5.0.0"
+        },
+        "family": "FC-forge-cli",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "secret-redaction",
+        "kind": "property",
+        "name": "FC-forge-cli-llm-userinfo-no-at",
+        "product_reportable": true,
+        "regex_id": "9375361af396a44cb46966e00b646a56",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/llm/providers.py:287:LlmConfig.redacted_endpoint",
+        "synthesized": false,
+        "wave_id": "forge-cli_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "printable ASCII intersect [^@/], single char",
+        "guarantee": "LLM endpoint userinfo alphabet contains no @ (matched userinfo reaches LlmConfig.redacted_endpoint)",
+        "input_source": "configured LLM endpoint used by the AI setup/test report",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/llm/providers.py:287:LlmConfig.redacted_endpoint",
+        "trust": "config"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "LLM endpoint userinfo alphabet contains no @ (matched userinfo reaches LlmConfig.redacted_endpoint) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "question_id": "FC-forge-cli-llm-userinfo-no-at",
+      "repo_id": "Agenticstiger/forge-cli",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/llm/providers.py:287:LlmConfig.redacted_endpoint",
+      "synthesized": false,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "pinned forge-cli revision; all 5,680 ASCII case assignments of the documented key forms after both -e and --env with CLEAR_SENTINEL, plus ordinary/near-miss keys, empty and delimiter-containing values, repeated entries, mixed case, substring matches, and terminal/embedded newlines; expected images derive from the documented KEY=<redacted> form (never from the regex mirror), with hand-labeled edge fixtures",
+          "guarantee": "for the exact enumerated argv fixtures, _render_command_for_log redacts every documented sensitive env value as <redacted> and does not emit CLEAR_SENTINEL",
+          "input_source": "provider/operator dbt command argv rendered for logging",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/build_runners/base.py:54:SENSITIVE_ENV_KEY_RE",
+          "trust": "config"
+        },
+        "corpus": "forge-cli",
+        "disclosure": null,
+        "domain": "solver subclaim: documented ASCII sensitive-key forms are accepted by SENSITIVE_ENV_KEY_RE (key len 1..32); pinned helper output is tested separately",
+        "engine_versions": {
+          "python": "3.13.5",
+          "z3": "5.0.0"
+        },
+        "family": "FC-forge-cli",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "helper-image",
+        "kind": "property",
+        "name": "FC-forge-cli-sensitive-env-helper-redacts",
+        "product_reportable": true,
+        "regex_id": "1a6326fb97b3875b5eeabd1a4f1e4405",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 2,
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/build_runners/base.py:54:SENSITIVE_ENV_KEY_RE",
+        "synthesized": false,
+        "wave_id": "forge-cli_helper_image",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "pinned forge-cli revision; all 5,680 ASCII case assignments of the documented key forms after both -e and --env with CLEAR_SENTINEL, plus ordinary/near-miss keys, empty and delimiter-containing values, repeated entries, mixed case, substring matches, and terminal/embedded newlines; expected images derive from the documented KEY=<redacted> form (never from the regex mirror), with hand-labeled edge fixtures",
+        "guarantee": "for the exact enumerated argv fixtures, _render_command_for_log redacts every documented sensitive env value as <redacted> and does not emit CLEAR_SENTINEL",
+        "input_source": "provider/operator dbt command argv rendered for logging",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/build_runners/base.py:54:SENSITIVE_ENV_KEY_RE",
+        "trust": "config"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "solver subclaim: documented ASCII sensitive-key forms are accepted by SENSITIVE_ENV_KEY_RE (key len 1..32); pinned helper output is tested separately",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "question_id": "FC-forge-cli-sensitive-env-helper-redacts",
+      "repo_id": "Agenticstiger/forge-cli",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/build_runners/base.py:54:SENSITIVE_ENV_KEY_RE",
+      "synthesized": false,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "printable ASCII intersect [^/?#@\\s], single char",
+          "guarantee": "URL userinfo password alphabet contains no space (matched password reaches redact_secret_text)",
+          "input_source": "provider and operator endpoint text reaching shared logs and state",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:151:_URL_USERINFO_RE",
+          "trust": "config"
+        },
+        "corpus": "forge-cli",
+        "disclosure": null,
+        "domain": "URL userinfo password alphabet contains no space (matched password reaches redact_secret_text) (length-independent single-char)",
+        "engine_versions": {
+          "python": "3.13.5",
+          "z3": "5.0.0"
+        },
+        "family": "FC-forge-cli",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "secret-redaction",
+        "kind": "property",
+        "name": "FC-forge-cli-url-password-no-space",
+        "product_reportable": true,
+        "regex_id": "8cd0a870750758bb1816541815689b7d",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:151:_URL_USERINFO_RE",
+        "synthesized": false,
+        "wave_id": "forge-cli_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "printable ASCII intersect [^/?#@\\s], single char",
+        "guarantee": "URL userinfo password alphabet contains no space (matched password reaches redact_secret_text)",
+        "input_source": "provider and operator endpoint text reaching shared logs and state",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:151:_URL_USERINFO_RE",
+        "trust": "config"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "URL userinfo password alphabet contains no space (matched password reaches redact_secret_text) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "question_id": "FC-forge-cli-url-password-no-space",
+      "repo_id": "Agenticstiger/forge-cli",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": "Agenticstiger/forge-cli@efcf8e4c0087def553a737dc1c4eebda5d8a90cd:fluid_build/observability/secret_redactor.py:151:_URL_USERINFO_RE",
+      "synthesized": false,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "t[0-9]+ ASCII, len 2..16, hyphen-free, BusyBox grep -E (bash =~ as ERE)",
+          "guarantee": "hyphen-free brief task-id tokens are captured in full into git log --grep claim lookup",
+          "input_source": "agent-staged todo/tasks/tNNN-brief.md filename (pre-commit index)",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": ".agents/hooks/brief-filename-guard.sh:105:tid",
+          "trust": "untrusted-input"
+        },
+        "corpus": "aidevops",
+        "disclosure": null,
+        "domain": "brief filename t-ID (no hyphen) is captured in full by ^todo/tasks/(t[0-9]+)-brief\\.md$ \u2014 proven for len 2..16 [t0-9]+",
+        "family": "AI-aidevops",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "shell-hook-guards",
+        "kind": "property",
+        "name": "AI-aidevops-brief-tid-capture",
+        "product_reportable": true,
+        "regex_id": "63b40a9fede6a8538dd5e994a6890492",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 3,
+        "site": ".agents/hooks/brief-filename-guard.sh:105:tid",
+        "synthesized": false,
+        "wave_id": "aidevops_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "t[0-9]+ ASCII, len 2..16, hyphen-free, BusyBox grep -E (bash =~ as ERE)",
+        "guarantee": "hyphen-free brief task-id tokens are captured in full into git log --grep claim lookup",
+        "input_source": "agent-staged todo/tasks/tNNN-brief.md filename (pre-commit index)",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": ".agents/hooks/brief-filename-guard.sh:105:tid",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "brief filename t-ID (no hyphen) is captured in full by ^todo/tasks/(t[0-9]+)-brief\\.md$ \u2014 proven for len 2..16 [t0-9]+",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "question_id": "AI-aidevops-brief-tid-capture",
+      "repo_id": "marcusquinn/aidevops",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": ".agents/hooks/brief-filename-guard.sh:105:tid",
+      "synthesized": false,
+      "url": "https://github.com/marcusquinn/aidevops"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "brief task-id alphabet [t0-9], single char, ASCII",
+          "guarantee": "captured brief task-id alphabet contains no semicolon (token reaches git log --grep claim lookup)",
+          "input_source": "agent-staged todo/tasks/tNNN-brief.md filename (pre-commit index)",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": ".agents/hooks/brief-filename-guard.sh:84:brief-filename",
+          "trust": "untrusted-input"
+        },
+        "corpus": "aidevops",
+        "disclosure": null,
+        "domain": "captured brief task-id alphabet contains no semicolon (token reaches git log --grep claim lookup) (length-independent single-char)",
+        "family": "AI-aidevops",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "shell-hook-guards",
+        "kind": "property",
+        "name": "AI-aidevops-brief-tid-no-semicolon",
+        "product_reportable": true,
+        "regex_id": "078839d196eaee7b60b71123969f2bad",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": ".agents/hooks/brief-filename-guard.sh:84:brief-filename",
+        "synthesized": false,
+        "wave_id": "aidevops_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "brief task-id alphabet [t0-9], single char, ASCII",
+        "guarantee": "captured brief task-id alphabet contains no semicolon (token reaches git log --grep claim lookup)",
+        "input_source": "agent-staged todo/tasks/tNNN-brief.md filename (pre-commit index)",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": ".agents/hooks/brief-filename-guard.sh:84:brief-filename",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "captured brief task-id alphabet contains no semicolon (token reaches git log --grep claim lookup) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "question_id": "AI-aidevops-brief-tid-no-semicolon",
+      "repo_id": "marcusquinn/aidevops",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": ".agents/hooks/brief-filename-guard.sh:84:brief-filename",
+      "synthesized": false,
+      "url": "https://github.com/marcusquinn/aidevops"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "identifier alphabet [a-z_], single char, ASCII",
+          "guarantee": "credential-emission detector identifier alphabet contains no semicolon (matched $remote_url/$origin_url tokens flag unsanitized emits)",
+          "input_source": "added lines in .agents/scripts|hooks/*.sh diffs (pre-push)",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": ".agents/hooks/credential-emission-pre-push.sh:103:remote_url",
+          "trust": "untrusted-input"
+        },
+        "corpus": "aidevops",
+        "disclosure": null,
+        "domain": "credential-emission detector identifier alphabet contains no semicolon (matched $remote_url/$origin_url tokens flag unsanitized emits) (length-independent single-char)",
+        "family": "AI-aidevops",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "shell-hook-guards",
+        "kind": "property",
+        "name": "AI-aidevops-cred-ident-no-semicolon",
+        "product_reportable": true,
+        "regex_id": "c9a7dd262f0359e90643594f9450fec8",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": ".agents/hooks/credential-emission-pre-push.sh:103:remote_url",
+        "synthesized": false,
+        "wave_id": "aidevops_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "identifier alphabet [a-z_], single char, ASCII",
+        "guarantee": "credential-emission detector identifier alphabet contains no semicolon (matched $remote_url/$origin_url tokens flag unsanitized emits)",
+        "input_source": "added lines in .agents/scripts|hooks/*.sh diffs (pre-push)",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": ".agents/hooks/credential-emission-pre-push.sh:103:remote_url",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "credential-emission detector identifier alphabet contains no semicolon (matched $remote_url/$origin_url tokens flag unsanitized emits) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "question_id": "AI-aidevops-cred-ident-no-semicolon",
+      "repo_id": "marcusquinn/aidevops",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": ".agents/hooks/credential-emission-pre-push.sh:103:remote_url",
+      "synthesized": false,
+      "url": "https://github.com/marcusquinn/aidevops"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "digits [0-9]{1,8}, ASCII, BusyBox grep -oE | tr -d '#'",
+          "guarantee": "digit-only issue numbers are captured in full into gh issue view",
+          "input_source": "commit-message Resolves/Closes/Fixes/Ref/For #NNN footers",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": ".agents/hooks/task-id-collision-guard.sh:378:issue",
+          "trust": "untrusted-input"
+        },
+        "corpus": "aidevops",
+        "disclosure": null,
+        "domain": "GitHub issue numbers (digits only) are captured in full by grep -oE '#[0-9]+' | tr -d '#' before gh issue view \u2014 proven for len 1..8 digits",
+        "family": "AI-aidevops",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "shell-hook-guards",
+        "kind": "property",
+        "name": "AI-aidevops-gh-issue-digit-capture",
+        "product_reportable": true,
+        "regex_id": "f2b2a83c63ae5b08964e337af1405687",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 3,
+        "site": ".agents/hooks/task-id-collision-guard.sh:378:issue",
+        "synthesized": false,
+        "wave_id": "aidevops_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "digits [0-9]{1,8}, ASCII, BusyBox grep -oE | tr -d '#'",
+        "guarantee": "digit-only issue numbers are captured in full into gh issue view",
+        "input_source": "commit-message Resolves/Closes/Fixes/Ref/For #NNN footers",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": ".agents/hooks/task-id-collision-guard.sh:378:issue",
+        "trust": "untrusted-input"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "GitHub issue numbers (digits only) are captured in full by grep -oE '#[0-9]+' | tr -d '#' before gh issue view \u2014 proven for len 1..8 digits",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "question_id": "AI-aidevops-gh-issue-digit-capture",
+      "repo_id": "marcusquinn/aidevops",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": ".agents/hooks/task-id-collision-guard.sh:378:issue",
+      "synthesized": false,
+      "url": "https://github.com/marcusquinn/aidevops"
+    },
+    {
+      "canonical": {
+        "contract": {
+          "declared_domain": "Files Scope heading alphabet [# \\tA-Za-z], single char, ASCII",
+          "guarantee": "Files Scope heading alphabet contains no semicolon (heading detect fail-closes the scope guard)",
+          "input_source": "operator-authored todo/tasks/tNNN-brief.md Files Scope heading",
+          "provenance": "human",
+          "schema_version": "1",
+          "site": ".agents/hooks/scope-guard-pre-push.sh:137:files-scope",
+          "trust": "config"
+        },
+        "corpus": "aidevops",
+        "disclosure": null,
+        "domain": "Files Scope heading alphabet contains no semicolon (heading detect fail-closes the scope guard) (length-independent single-char)",
+        "family": "AI-aidevops",
+        "ground_truth": null,
+        "ground_truth_status": null,
+        "idiom_bucket": "shell-hook-guards",
+        "kind": "property",
+        "name": "AI-aidevops-scope-heading-no-semicolon",
+        "product_reportable": true,
+        "regex_id": "37e3adc33b74861a0749daa1af6a95df",
+        "result": "unsat",
+        "schema_version": "1",
+        "shape": 1,
+        "site": ".agents/hooks/scope-guard-pre-push.sh:137:files-scope",
+        "synthesized": false,
+        "wave_id": "aidevops_w1",
+        "witness": null
+      },
+      "contract": {
+        "declared_domain": "Files Scope heading alphabet [# \\tA-Za-z], single char, ASCII",
+        "guarantee": "Files Scope heading alphabet contains no semicolon (heading detect fail-closes the scope guard)",
+        "input_source": "operator-authored todo/tasks/tNNN-brief.md Files Scope heading",
+        "provenance": "human",
+        "schema_version": "1",
+        "site": ".agents/hooks/scope-guard-pre-push.sh:137:files-scope",
+        "trust": "config"
+      },
+      "disposition": {
+        "approval_escape": null,
+        "approval_ref": null,
+        "backfilled": false,
+        "disposition_date": null,
+        "filed_at": null,
+        "reason_code": "invariant_holds",
+        "resolved_at": null,
+        "status": "wont_file"
+      },
+      "domain": "Files Scope heading alphabet contains no semicolon (heading detect fail-closes the scope guard) (length-independent single-char)",
+      "ground_truth_status": "not_applicable",
+      "kind": "property",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "question_id": "AI-aidevops-scope-heading-no-semicolon",
+      "repo_id": "marcusquinn/aidevops",
+      "result": "unsat",
+      "schema_version": "1",
+      "site": ".agents/hooks/scope-guard-pre-push.sh:137:files-scope",
+      "synthesized": false,
+      "url": "https://github.com/marcusquinn/aidevops"
+    }
+  ],
+  "schema_version": "2"
+}
