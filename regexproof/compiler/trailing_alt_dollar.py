@@ -213,6 +213,7 @@ def try_compile_trailing_alt_dollar(
                 word_boundary_wrap=wb,
                 wrap_kind="search" if wb else wrap_kind_for_call(call_kind),
                 mirror_exact=mirror_exact,
+                components=((r_cr.meta or {}),) if split["r_alt"] else (),
             )
             return CompileResult(
                 mirror=body,
@@ -256,6 +257,7 @@ def try_compile_trailing_alt_dollar(
                 wrap_kind="search",
                 mirror_exact=bool(xr_cr.mirror_exact)
                 and bool(inner_cr.mirror_exact),
+                components=(xr_cr.meta or {}, inner_cr.meta or {}),
             )
             return CompileResult(
                 mirror=mirror,
@@ -310,6 +312,7 @@ def try_compile_trailing_alt_dollar(
             word_boundary_wrap=wb,
             wrap_kind="search" if wb else wrap_kind_for_call(call_kind),
             mirror_exact=all(bool(m.get("mirror_exact")) for m in sub_metas),
+            components=tuple(sub_metas),
         )
         return CompileResult(
             mirror=mirror,

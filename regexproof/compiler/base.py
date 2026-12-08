@@ -134,6 +134,7 @@ def composite_meta(
     word_boundary_wrap: bool,
     wrap_kind: str,
     mirror_exact: bool,
+    components: tuple[dict, ...] = (),
 ) -> dict:
     """Synthesize the C1 metadata contract for composite fast-path lowerings.
 
@@ -141,7 +142,7 @@ def composite_meta(
     ``_meta`` dict; they build Union/composite mirrors that are never the bare
     lowered body, so ``fullmatch_shaped`` is always False for them.
     """
-    return {
+    meta = {
         "leading_caret": bool(leading_caret),
         "trailing_dollar": bool(trailing_dollar),
         "has_internal_anchor": False,
@@ -151,6 +152,11 @@ def composite_meta(
         "alphabet_certified": None,
         "mirror_exact": bool(mirror_exact),
     }
+    reasons = sorted({reason for component in components
+                      for reason in component.get("inexact_reasons", ())})
+    if reasons:
+        meta["inexact_reasons"] = reasons
+    return meta
 
 
 def any_char():

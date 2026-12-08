@@ -114,7 +114,9 @@ def compile_py_re(
         # Some Unicode forms are expanded "lightly" (for example _word
         # and _digit) — the mirror is not a faithful encoding of the
         # engine language there, so mirror_exact is False (fail-closed).
-        add_compiler_meta(meta, mirror_exact=not ctx.light_unicode_expansion)
+        add_compiler_meta(meta, mirror_exact=not ctx.inexact_reasons)
+        if ctx.inexact_reasons:
+            meta["inexact_reasons"] = sorted(ctx.inexact_reasons)
         domain = "ascii" if ascii_only else "unicode"
         return CompileResult(
             mirror=mirror,
@@ -154,9 +156,7 @@ class _Ctx:
         self.ignorecase = ignorecase
         self.dotall = dotall
         self.call_kind = call_kind
-        # Set when a unicode-default \w/\d/\s is expanded "lightly" — the
-        # mirror is then not a faithful encoding of the engine language.
-        self.light_unicode_expansion = False
+        self.inexact_reasons: set[str] = set()
 
 
 def _apply_wrappers(body, call_kind: str, meta: dict):
@@ -276,13 +276,7 @@ def _translate(pattern: sre_parse.SubPattern, ctx: _Ctx):
             sub_body, sub_meta = _translate(sub, child_ctx)
             if sub_meta.get("has_internal_anchor"):
                 meta["has_internal_anchor"] = True
-            # C1 (issue #426): a Unicode-default \w/\d/\s shorthand inside a
-            # scoped-flag group sets the CHILD context's expansion flag — the
-            # root mirror_exact check reads the root ctx, so propagate the
-            # child's flag upward or a nested (?i:\w) / (\d) wrongly reports
-            # mirror_exact=True.
-            if child_ctx.light_unicode_expansion:
-                ctx.light_unicode_expansion = True
+            ctx.inexact_reasons.update(child_ctx.inexact_reasons)
             parts.append(sub_body)
         elif op is sc.MAX_REPEAT or op is sc.MIN_REPEAT:
             # greedy/non-greedy — same language
@@ -346,7 +340,7 @@ def _dot(ctx: _Ctx):
     # BMP-bounded line-terminator exclusion) are approximations of the
     # engine's dot — fail closed on exactness.
     if not ctx.ascii_only:
-        ctx.light_unicode_expansion = True
+        ctx.inexact_reasons.add("unicode-dot")
     if ctx.dotall:
         return any_char()
     # Alphabet minus line terminators — for membership we use Union of
@@ -435,7 +429,7 @@ def _in_class(items, ctx: _Ctx):
         # BMP subset of the forbidden chars — the complement mirror is
         # approximate, so mirror_exact must be False.
         if not ctx.ascii_only:
-            ctx.light_unicode_expansion = True
+            ctx.inexact_reasons.add("unicode-negated-class")
         hi = 127 if ctx.ascii_only else 0xFFFF
         return ranges_excluding(forbidden, hi=hi)
     if not options:
@@ -503,7 +497,7 @@ def _category(av, ctx: _Ctx):
 def _digit(ctx: _Ctx):
     if ctx.ascii_only:
         return Range("0", "9")
-    ctx.light_unicode_expansion = True
+    ctx.inexact_reasons.add("unicode-decimal")
     # Unicode decimal digits — include ASCII + a distinguishing probe char.
     # Full Nd category is large; encode ASCII + common extras and document
     # that golden probes cover \\u0660.
@@ -521,7 +515,7 @@ def _space(ctx: _Ctx):
 def _word(ctx: _Ctx):
     if ctx.ascii_only:
         return Union(Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_"))
-    ctx.light_unicode_expansion = True
+    ctx.inexact_reasons.add("unicode-word")
     # Unicode word — ASCII + note; full \\w is huge. Include ASCII alnum + _
     # and rely on ascii flag for precise; for unicode default, expand lightly.
     base = Union(Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_"))

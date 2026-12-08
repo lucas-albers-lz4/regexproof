@@ -440,3 +440,14 @@ def test_nested_mixed_alternation_propagates_verdicts():
     assert cr.encodable, cr.unencodable_reason
     assert cr.fullmatch_shaped is False, cr.fullmatch_shaped
     assert cr.mirror_exact is False, cr.mirror_exact
+
+
+def test_python_inexact_attribution_survives_nested_and_composite_lowering():
+    result = compile_pattern(r"^(?:\w+\d|$)", "", "py_re", "search")
+    assert result.encodable and result.mirror_exact is False
+    assert result.meta["inexact_reasons"] == ["unicode-decimal", "unicode-word"]
+    nested = compile_pattern(r"(?i:\w)[^a-z].", "", "py_re", "fullmatch")
+    assert nested.encodable and nested.mirror_exact is False
+    assert nested.meta["inexact_reasons"] == [
+        "unicode-dot", "unicode-negated-class", "unicode-word",
+    ]
