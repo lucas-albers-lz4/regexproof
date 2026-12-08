@@ -62,3 +62,12 @@ The screened GO non-rules list yielded no independent shell candidate.
 JARVIS has ledger-to-probe pin drift, and the other Python candidates still
 need boundary screening. A new shell or Python cohort is pending an eligible
 pinned candidate.
+
+The Go follow-up implements positive complemented shorthand within its
+declared ASCII input domain. All 368 site identities in the eight frozen Go
+repositories reconciled. Exact mirrors increased from 242 to 243, with
+inexact mirrors holding at three. The one admission replaced a
+`negated-shorthand` rejection. Both branch-anchor rejections remained and the
+run recorded zero operational failures. Native regression tests compare the
+one-character language for each shorthand and the combined whitespace
+wildcard across all ASCII code points.

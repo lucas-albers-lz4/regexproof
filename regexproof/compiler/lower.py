@@ -51,6 +51,7 @@ class LowerCtx:
     word: Callable[[], object]
     allow_ascii_word_boundary: bool
     space_codes: frozenset[int]
+    allow_ascii_complemented_classes: bool
 
 
 def lower(
@@ -66,6 +67,7 @@ def lower(
     case_fold: Callable[[str], set[str]] | None = None,
     allow_ascii_word_boundary: bool = False,
     space_codes: frozenset[int] | None = None,
+    allow_ascii_complemented_classes: bool = False,
 ):
     """Lower AST to Z3.
 
@@ -93,6 +95,7 @@ def lower(
         word=word,
         allow_ascii_word_boundary=allow_ascii_word_boundary,
         space_codes=scodes,
+        allow_ascii_complemented_classes=allow_ascii_complemented_classes,
     )
     body = _lower_node(node, ctx, meta, at_start=True, at_end=True)
     if meta["has_internal_anchor"]:
@@ -250,6 +253,7 @@ def _lower_node(node, ctx: LowerCtx, meta, *, at_start, at_end):
             ctx.space,
             ctx.word,
             space_codes=ctx.space_codes,
+            allow_ascii_complemented_classes=ctx.allow_ascii_complemented_classes,
         )
     if isinstance(node, sp.Anchor):
         if node.kind == "start":
@@ -420,7 +424,16 @@ def _member_codes(
     return {ord(c) for c in chars if len(c) == 1}
 
 
-def _class(node: sp.Cls, fold, digit, space, word, *, space_codes=_SPACE_CODES):
+def _class(
+    node: sp.Cls,
+    fold,
+    digit,
+    space,
+    word,
+    *,
+    space_codes=_SPACE_CODES,
+    allow_ascii_complemented_classes=False,
+):
     if node.negate:
         forbidden: set[int] = set()
         for item in node.chars:
@@ -433,16 +446,15 @@ def _class(node: sp.Cls, fold, digit, space, word, *, space_codes=_SPACE_CODES):
     for item in node.chars:
         if item == "\\d":
             parts.append(digit())
-        elif item == "\\D":
-            raise Unencodable("negated-shorthand")
         elif item == "\\s":
             parts.append(space())
-        elif item == "\\S":
-            raise Unencodable("negated-shorthand")
         elif item == "\\w":
             parts.append(word())
-        elif item == "\\W":
-            raise Unencodable("negated-shorthand")
+        elif item in (r"\D", r"\S", r"\W"):
+            if not allow_ascii_complemented_classes or fold is not None:
+                raise Unencodable("negated-shorthand")
+            excluded = _member_codes(item.lower(), fold, space_codes=space_codes)
+            parts.append(ranges_excluding(excluded, hi=0x7F))
         else:
             # P3 fold (luna re-gate 2): accumulate the plain members and
             # compress them as ONE run-based union — a wide class like
