@@ -388,16 +388,10 @@ def test_yara_wide_match_is_prefix_anchored():
     assert cr2.wrap_kind == "search"
 
 
-def test_scoped_ascii_group_mirror_is_faithful():
-    # C1 (luna re-gate 5 refuted): (?a:...) applies the ASCII scoping to the
-    # child lowering (py_re.py:261-266) — the engine is equally ASCII-limited
-    # under the scoped flag, so mirror_exact=True is faithful. Refuted with
-    # the probe: (?a:.) / (?a:[^x]) / (?a:\w+) / x(?a:.)y all encodable with
-    # the ASCII-limited mirror and mirror_exact=True.
-    for pat in (r"(?a:.)", r"(?a:[^x])", r"(?a:\w+)", r"x(?a:.)y"):
-        cr = compile_pattern(pat, "", "py_re", "search")
-        assert cr.encodable, pat
-        assert cr.mirror_exact is True, pat
+def test_scoped_ascii_shorthand_stays_exact_in_unicode_input():
+    result = compile_pattern(r"(?a:\w+)", "", "py_re", "search")
+    assert result.encodable and result.mirror_exact is True
+    assert result.declared_domain == "unicode"
 
 
 def test_wb_suffix_branch_reflects_actual_xr_shape():

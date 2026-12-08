@@ -91,6 +91,12 @@ Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
 | `[^…]` negated class | ASCII/BMP **range complement** (not `Star(Complement)` — [TRAPS #1](TRAPS.md#1-complement-is-language-complement-not-char-class-negation)) | same | same |
 | Scoped `(?i:…)` | via `sre` flag bits when modeled | **reject** `inline-flag` (JS has no scoped flags) | encode via `Folded` + dialect `case_fold` |
 
+Python's scoped ASCII flag changes shorthand categories and folding.
+Wildcard and complemented-class bounds use the declared input domain.
+For ASCII input that domain is U+0000–U+007F, including NUL.
+A scoped Unicode case-fold override within ASCII input retains inexact
+metadata pending full native fold parity.
+
 Positive Python `\s` and classes containing it include the CPython Unicode
 whitespace set by default, including U+001C–U+001F. Negated Unicode classes
 still use a BMP-bounded complement and carry inexact mirror metadata.
