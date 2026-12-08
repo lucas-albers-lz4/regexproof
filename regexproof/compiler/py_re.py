@@ -106,6 +106,19 @@ def _decimal_fullmatch_body(pattern: sre_parse.SubPattern) -> bool:
     return True
 
 
+def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str) -> bool:
+    """Require a positive body without a wrapper over unrestricted text."""
+    if call_kind == "fullmatch":
+        return _decimal_fullmatch_body(pattern)
+    if call_kind not in ("search", "match") or len(pattern) < 3:
+        return False
+    if pattern[0] not in ((sc.AT, sc.AT_BEGINNING), (sc.AT, sc.AT_BEGINNING_STRING)):
+        return False
+    if pattern[-1] not in ((sc.AT, sc.AT_END), (sc.AT, sc.AT_END_STRING)):
+        return False
+    return _decimal_fullmatch_body(pattern[1:-1])
+
+
 def compile_py_re(
     pattern: str,
     flags: str = "",
@@ -140,10 +153,9 @@ def compile_py_re(
             call_kind=call_kind,
             exact_unicode_decimal=(
                 allow_exact_unicode_decimal
-                and call_kind == "fullmatch"
                 and sys.implementation.name == "cpython"
                 and not (ascii_only or ignorecase)
-                and _decimal_fullmatch_body(parsed)
+                and _decimal_closed_body(parsed, call_kind)
             ),
         )
         body, meta = _translate(parsed, ctx)
