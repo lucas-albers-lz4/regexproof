@@ -315,7 +315,7 @@ JS RegExp flags beyond `i`/`s` are **explicit rejects** in `compile_ecma`:
 | `m` | `^`/`$` become line-anchored | Rewrite (IndexOf/split) or LOOKBEHIND_REWRITE notes |
 | `u` / `v` | Unicode / Unicode-sets mode | Stock Z3 ASCII domain — route to triage, not silent BMP approx |
 | `g` / `y` | Stateful `lastIndex` | `stateful` — not a regular language question |
-| `d` | `hasIndices` match metadata | `stateful` |
+| `d` | `hasIndices` match metadata | Admit `d` alone for boolean `search`. Other call kinds and combinations remain rejected. |
 
 Do not encode these as ASCII-ish mirrors. Report the reject reason in triage
 NDJSON (`unencodable_reason`) so batch routing stays honest.

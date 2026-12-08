@@ -72,6 +72,7 @@ def compile_ecma(
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
 ) -> CompileResult:
+    indices_search = flags == "d" and call_kind == "search"
     flags = "".join(sorted(set(flags)))
     try:
         if len(pattern) > max_length:
@@ -86,9 +87,9 @@ def compile_ecma(
                 raise Unencodable("m-flag")
             if f in "gy":
                 raise Unencodable("stateful")
-            if f == "d":
-                raise Unencodable("stateful")  # hasIndices — match metadata, not language
-            if f not in "is":
+            if f == "d" and not indices_search:
+                raise Unencodable("stateful")
+            if f not in "dis":
                 raise Unencodable(f"unknown-flag:{f}")
         # Local AST reject first so scoped `(?i:…)` stays `inline-flag`
         # (regexpp alone reports a generic parse-error).
@@ -107,6 +108,8 @@ def compile_ecma(
         # regexpp is a required capability gate (#172 fail-closed) — never
         # soft-open on missing node / timeout.
         _raise_from_gate(gate)
+        if indices_search and gate.get("ok") is not True:
+            raise Unencodable("parse-error")
         ignorecase = "i" in flags
         fold = js_nonsu_fold_closure if ignorecase else None
         mirror, meta = lower(
