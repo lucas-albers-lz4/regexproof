@@ -87,6 +87,8 @@ def compile_py_re(
         state.flags = flag_bits
         parsed = sre_parse.parse(pattern, flag_bits, state=state)
         effective = int(getattr(state, "flags", flag_bits) or flag_bits)
+        if effective & re.MULTILINE:
+            raise Unencodable("m-flag")
         ascii_only = bool(effective & re.ASCII)
         ignorecase = bool(effective & re.IGNORECASE)
         dotall = bool(effective & re.DOTALL)
@@ -99,8 +101,9 @@ def compile_py_re(
         body, meta = _translate(parsed, ctx)
         if meta.get("has_internal_anchor"):
             raise Unencodable("internal-anchor")
-        # Trailing $ → Python newline-tolerant end.
-        if meta.get("trailing_dollar"):
+        # Search and match may stop before a final LF at $. Fullmatch
+        # must consume the entire input, and \Z always requires strict EOF.
+        if meta.pop("trailing_line_end", False) and call_kind != "fullmatch":
             body = python_trailing_dollar(body)
         # Leading/trailing anchors already stripped into meta; apply call_kind.
         if meta.get("leading_caret") and call_kind == "search":
@@ -211,6 +214,7 @@ def _translate(pattern: sre_parse.SubPattern, ctx: _Ctx):
             if av in (sc.AT_END, sc.AT_END_STRING):
                 if is_last:
                     meta["trailing_dollar"] = True
+                    meta["trailing_line_end"] = av == sc.AT_END
                 else:
                     meta["has_internal_anchor"] = True
                 continue

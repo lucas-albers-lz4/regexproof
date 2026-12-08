@@ -73,6 +73,10 @@ for any cross-dialect “same pattern” claim.
 **verified-finding: VF-005** — a containment proof against `Re("bot")` under
 `re.I` is a silently narrower language; use `ci()` / dialect fold tables.
 
+Python's terminal `$` can match before a final LF under search or match.
+Fullmatch still requires the entire input, and `\Z` requires strict EOF.
+The Python compiler rejects multiline mode, including the inline flag.
+
 ## `\d` / `\s` / `\w` and line terminators
 
 Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
