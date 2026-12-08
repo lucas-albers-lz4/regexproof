@@ -71,3 +71,23 @@ inexact mirrors holding at three. The one admission replaced a
 run recorded zero operational failures. Native regression tests compare the
 one-character language for each shorthand and the combined whitespace
 wildcard across all ASCII code points.
+
+## Go start-or-delimiter follow-up
+
+Both branch-anchor rejections share the grammar `(?:^|L)S$`, where `L` is
+one literal and `S` is an anchor-free suffix. The narrow Go ASCII search
+lowering covers `S ∪ ASCII*·L·S` and checks the original source with the Go
+parser. The final anchor requires strict end of input. Fixtures for folded,
+non-ASCII, non-search, and general branch-anchor cases verify that those cases
+retain the prior rejection behavior.
+
+The [Go stratum rerun](go-prefix-alternative-delta.json) at compiler revision
+`db36e97` reconciled all 368 ordered identities across the eight frozen Go pins
+with zero operational failures. Both branch-anchor rows moved to exact
+mirrors. The Go total increased from 243 to 245 exact mirrors from the
+integrated baseline. The run changed only the two measured Go compiler
+outcomes. It did not recompute cohort saturation.
+
+On Go 1.27.4 and Z3 5.0.0, the production mirror agreed with native Go on
+7,556 synthetic comparisons. A test mirror with the delimiter arm's prefix
+omitted disagreed on 44 inputs. The focused suites passed 92 tests.
