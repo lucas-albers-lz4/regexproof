@@ -74,3 +74,13 @@ Track the human-only cohort checkpoint with independently inventoried
 eligible questions at exact pins. Include mutation and native-engine
 evidence for the OpenMed transformation and document refuted assumptions,
 timeouts, and excluded contracts in the conversion close-out.
+
+## Scout intake status
+
+The fresh Atmos draft tested `b9bd2767bc2021b7d4a50cf966f631beb1baf922`.
+Its previous candidate pin is stale. The fresh probe found 1,063 sites and
+16 extractor errors, so inventory review is needed before consideration for
+the frozen cohort. The ali-oss historical pin
+`fa263d22ca4c6599cb987c3db6325c86c7a5dc6b` reproduced 132 ECMA sites with
+zero extractor errors. Both remain draft admission candidates. The 40-repository
+manifest still needs eligible independent Python and shell pins.
