@@ -24,6 +24,24 @@ and operational failures. Start full runs with six workers, the observed
 failure-free setting. Use another pool size only when the pilot shows higher
 throughput with the same coverage and acceptable resource use.
 
+## Worker pilot
+
+A single host run compiled the same 3,643 sites across 12 frozen repositories
+with empty per-process caches. Each family contributed three repositories
+selected by size among those with at most 1,020 sites. The compiler returned
+identical site results without operational failures in all four trials.
+
+| Workers | Wall time | Slowest repository |
+|---:|---:|---:|
+| 1 | 82.14 s | 40.81 s |
+| 4 | 44.47 s | 38.10 s |
+| 6 | 39.29 s | 38.34 s |
+| 8 | 39.00 s | 38.47 s |
+
+Keep six workers. Eight saved 0.29 seconds in this sample and the slowest
+repository dominated the tail. This pilot measured child-process memory
+high-water marks, so aggregate pool memory was outside the measurement.
+
 ## Compare on fixed inputs
 
 1. Keep Go support scoped to the class semantics verified by the native
