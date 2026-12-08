@@ -5,6 +5,7 @@ import argparse
 import hashlib
 from collections import Counter
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ from regexproof.mine.calibration import (  # noqa: E402
 
 def collect(inventory_path: Path, checkout_root: Path) -> dict:
     artifact = validate_artifact(_strict_load(inventory_path))
-    if artifact["failures"]:
+    if artifact["failures"] or len(artifact["observations"]) != len(artifact["cohort"]["repos"]):
         raise CalibrationError("the frozen inventory must be complete")
     dogfood = _dogfood_module()
     totals = Counter()
@@ -39,6 +40,13 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
         checkout = checkout_root / repo_id.replace("/", "--")
         if _git_head(checkout) != expected["pin"]:
             raise CalibrationError(f"{repo_id}: checkout does not match its inventory pin")
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=all"],
+            cwd=checkout,
+            timeout=30,
+        )
+        if status:
+            raise CalibrationError(f"{repo_id}: checkout is dirty")
         scan = _scan_family(dogfood, expected, checkout)
         records = _records_for_family(expected, scan.records)
         identities = [list(dogfood._ident_of(record, canon_pat=True)) for record in records]
@@ -58,7 +66,12 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
                 domain=row.get("domain") or "ascii",
             )
             if not compiled.encodable:
-                if compiled.unencodable_reason in {"timeout", "helper-unavailable"}:
+                if compiled.unencodable_reason in {
+                    "timeout",
+                    "helper-unavailable",
+                    "z3-exception",
+                    "value-error",
+                }:
                     raise CalibrationError(f"{repo_id}: {compiled.unencodable_reason}")
                 counts["compiler_rejected"] += 1
                 continue
@@ -105,7 +118,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         print(dumps(collect(args.inventory, args.checkout_root)), end="")
-    except CalibrationError as exc:
+    except (CalibrationError, OSError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"{exc}\n")
 
 
