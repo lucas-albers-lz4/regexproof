@@ -32,8 +32,11 @@ relabeled as evidence. A mixed-language repository is eligible when it emits
 at least one record in the manifest family. Directory-mode calibration now
 routes Go `regexp.Compile`/`MustCompile` literals through the registered Go
 extractor as `re2`; Python, ECMA, and Go runs restrict the walk to their
-registered file extensions before parsing, while shell retains shebang and
-`init.d` discovery. The default dogfood snapshot mode is unchanged.
+registered file extensions before parsing. Shell visits its own suffix,
+shebang, and `init.d` surface. Classifying shell candidates before the
+full-file size check prevents unrelated files from blocking shell inventory.
+Oversized shell source still fails the repository observation. Python source
+decoding follows CPython's encoding declarations and UTF-8 BOM handling. The default dogfood snapshot mode is unchanged.
 
 The command emits these committed artifacts:
 

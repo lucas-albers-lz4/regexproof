@@ -330,3 +330,23 @@ def test_single_quote_backslash_is_literal():
     still closes the string, and a later grep is a real site."""
     assert dsa.extract_shell_patterns("echo 'x\\'; grep 'foo' f") == ["foo"]
     assert dsa.extract_shell_patterns('echo "a\\""; grep \'foo\' f') == ["foo"]
+
+
+def test_shell_only_scope_skips_other_languages_before_size_or_parse(tmp_path, monkeypatch):
+    _write_fixture(tmp_path)
+    monkeypatch.setattr(dsa, "MAX_FILE_BYTES", 128)
+    (tmp_path / "oversized.json").write_bytes(b" " * 256)
+    (tmp_path / "broken.js").write_bytes(b" " * 256)
+    (tmp_path / "broken.py").write_text("def ):", encoding="utf-8")
+    (tmp_path / "oversized-tool").write_bytes(b"#!/bin/sh\n" + b"#" * 256)
+    scan = dsa.extract_repo("t", str(tmp_path), dir_mode=True, shell_only=True)
+    assert scan.oversized_files == 1
+    assert dict(scan.per_file) == {key: count for key, count in _FIXTURE_COUNTS.items()
+                                  if key != "x.py"}
+
+
+def test_python_inventory_respects_bom_and_source_encoding(tmp_path):
+    (tmp_path / "bom.py").write_bytes(b'\xef\xbb\xbfimport re\nre.compile("bom")\n')
+    (tmp_path / "latin.py").write_bytes(b'# coding: latin-1\nimport re\nre.compile("caf\xe9")\n')
+    scan = dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+    assert [row["pattern"] for row in scan.records] == ["bom", "café"]

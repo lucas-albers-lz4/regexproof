@@ -55,8 +55,7 @@ _EXTRACTOR_EXTS_BY_FAMILY = {
     "py_re": frozenset({".py"}),
     "ecma": frozenset({".js", ".mjs", ".ts", ".tsx"}),
     "go_re": frozenset({".go"}),
-    # Shell shebangs and init.d paths are part of the registered dir-mode
-    # surface, so this family deliberately uses the walker's default filter.
+    # Shell shebangs and init.d paths have no mandatory suffix.
     "posix-shell": None,
 }
 
@@ -216,6 +215,16 @@ def _extractor_exts_for_family(family: str) -> frozenset[str] | None:
         ) from exc
 
 
+
+def _scan_family(dogfood: Any, repo: Mapping[str, Any], path: Path) -> Any:
+    family = repo["dialect_family"]
+    if family == "posix-shell":
+        return dogfood.extract_repo(repo["repo_id"], str(path), dir_mode=True, shell_only=True)
+    return dogfood.extract_repo(
+        repo["repo_id"], str(path), dir_mode=True, exts=_extractor_exts_for_family(family)
+    )
+
+
 def build_observation_artifact(
     manifest: Mapping[str, Any],
     repo_paths: Mapping[str, str | Path],
@@ -258,11 +267,7 @@ def build_observation_artifact(
                 raise CalibrationError(
                     f"HEAD {actual_pin!r} does not match manifest pin {repo['pin']!r}"
                 )
-            extractor_exts = _extractor_exts_for_family(repo["dialect_family"])
-            extractor_kwargs: dict[str, Any] = {"dir_mode": True}
-            if extractor_exts is not None:
-                extractor_kwargs["exts"] = extractor_exts
-            scan = dogfood.extract_repo(repo_id, str(path), **extractor_kwargs)
+            scan = _scan_family(dogfood, repo, path)
             if scan.oversized_files:
                 raise CalibrationError(
                     f"inventory skipped {scan.oversized_files} oversized file(s)"

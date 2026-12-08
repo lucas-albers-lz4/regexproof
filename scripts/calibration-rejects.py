@@ -22,8 +22,8 @@ from regexproof.compiler.re2 import ensure_built  # noqa: E402
 from regexproof.mine.calibration import (  # noqa: E402
     CalibrationError,
     _dogfood_module,
-    _extractor_exts_for_family,
     _records_for_family,
+    _scan_family,
     _strict_load,
     build_closeout,
     dumps,
@@ -63,16 +63,13 @@ def compile_outcome(settings: str) -> tuple[str, str]:
 
 def measure_repo(checkout: Path, observation: dict) -> dict:
     repo_id = observation["repo_id"]
-    family = observation["dialect_family"]
     if command("git", "rev-parse", "HEAD", cwd=checkout) != observation["pin"]:
         raise CalibrationError(f"{repo_id}: checkout does not match the manifest pin")
     if command("git", "status", "--porcelain", "--untracked-files=all", cwd=checkout):
         raise CalibrationError(f"{repo_id}: checkout is dirty")
 
     dogfood = _dogfood_module()
-    scan = dogfood.extract_repo(
-        repo_id, str(checkout), dir_mode=True, exts=_extractor_exts_for_family(family)
-    )
+    scan = _scan_family(dogfood, observation, checkout)
     if scan.oversized_files:
         raise CalibrationError(f"{repo_id}: inventory skipped oversized files")
     records = _records_for_family(observation, scan.records)
