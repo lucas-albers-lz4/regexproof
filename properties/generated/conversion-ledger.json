@@ -107,27 +107,37 @@
       "sat_unique_sites": 0,
       "scanner_rows": 0,
       "security_tool": false
+    },
+    {
+      "corpus": "openmed",
+      "properties_asked": 1,
+      "properties_sat": 0,
+      "properties_unsat": 1,
+      "sat_ground_truthed": 0,
+      "sat_unique_sites": 0,
+      "scanner_rows": 21,
+      "security_tool": false
     }
   ],
   "conversion_yield": {
     "confidence_interval": {
       "confidence_level": 0.95,
-      "count_lower": 2.29392481,
-      "count_upper": 11.81217355,
-      "lower": 0.06372013,
+      "count_lower": 2.29125169,
+      "count_upper": 11.84507181,
+      "lower": 0.06192572,
       "method": "clopper_pearson_exact",
       "scale": "proportion",
-      "upper": 0.32811593
+      "upper": 0.32013708
     },
-    "contracted_boundary_sites": 36,
+    "contracted_boundary_sites": 37,
     "finding_definition": "site with at least one ground-truthed SAT property",
     "findings_per_10k_sites": null,
-    "findings_per_site": 0.16666667,
+    "findings_per_site": 0.16216216,
     "findings_per_site_wilson_95": {
       "confidence_level": 0.95,
-      "lower": 0.07870448,
+      "lower": 0.07651207,
       "method": "wilson_score",
-      "upper": 0.31890794
+      "upper": 0.31136484
     },
     "ground_truthed_finding_sites": 6,
     "reporting_mode": "raw_count",
@@ -154,19 +164,19 @@
     "pr_dry_run_findings": 15777,
     "pr_dry_run_private_first": 2386,
     "pr_dry_runs": 100,
-    "properties_asked": 41,
-    "properties_asked_distinct": 41,
+    "properties_asked": 42,
+    "properties_asked_distinct": 42,
     "properties_asked_synthesized": 644,
     "properties_sat": 8,
     "properties_sat_distinct": 8,
     "properties_sat_synthesized": 28,
-    "properties_unsat": 32,
+    "properties_unsat": 33,
     "redos_rows": 0,
     "rule_diff_report_sat": 10,
     "rule_diff_report_sat_gt": 10,
     "sat_ground_truthed": 8,
     "sat_unique_sites": 6,
-    "scanner_ndjson_files": 108,
+    "scanner_ndjson_files": 109,
     "scanner_rows": 15777,
     "scanner_rule_diff_sat": 0,
     "sites_encodable": 201097,
@@ -325,6 +335,24 @@
     {
       "accepted": 0,
       "corpora": [
+        "openmed"
+      ],
+      "filed": 0,
+      "idiom_bucket": "identifier-normalization",
+      "properties_asked": 1,
+      "properties_sat": 0,
+      "sat_ground_truthed": 0,
+      "shape_counts": {
+        "4": 1
+      },
+      "shape_mix": {
+        "shape_4": 1.0
+      },
+      "wave_id": "openmed_w1"
+    },
+    {
+      "accepted": 0,
+      "corpora": [
         "openwrt_luci"
       ],
       "filed": 0,
@@ -427,8 +455,8 @@
     "gt_per_sat": 1.0,
     "pipeline_accepted_per_extracted": 3e-06,
     "pipeline_accepted_per_gt": 0.125,
-    "property_asked_per_encodable": 0.000204,
-    "sat_per_property_asked": 0.195122,
+    "property_asked_per_encodable": 0.000209,
+    "sat_per_property_asked": 0.190476,
     "yara_share_of_unencodable": 0.789242
   },
   "rule_diff_reports": {
@@ -457,7 +485,7 @@
   "schema_version": "1",
   "security_tool_split": {
     "properties_asked_in_tools": 10,
-    "properties_asked_not_tools": 31,
+    "properties_asked_not_tools": 32,
     "properties_sat_in_tools": 4,
     "properties_sat_not_tools": 4
   },
@@ -482,6 +510,9 @@
     "mycelium": {
       "shape_1": 3
     },
+    "openmed": {
+      "shape_4": 1
+    },
     "openwrt_luci": {
       "shape_1": 3,
       "shape_3": 1
@@ -497,9 +528,9 @@
     "admission_window_days": 7,
     "admission_window_end": "2026-08-26",
     "alert_backlog_increasing": false,
-    "backlog_weeks": 30.5,
+    "backlog_weeks": 30.0,
     "consecutive_increases": 0,
-    "demand_open_gated_go_no_closed_wave": 61,
+    "demand_open_gated_go_no_closed_wave": 60,
     "formula": "backlog_weeks = demand_open / admission_per_week",
     "history": [
       {

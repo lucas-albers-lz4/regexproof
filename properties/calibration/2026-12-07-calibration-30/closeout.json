@@ -1,0 +1,113 @@
+{
+  "cohort_id": "2026-12-07-calibration-30",
+  "continue_to_20": true,
+  "continue_to_30": "pending_20_repo_run",
+  "conversion_checkpoint": {
+    "cohort_id": "2026-12-07-calibration-30",
+    "counts": {
+      "accepted": 0,
+      "asked": 12,
+      "filed": 2,
+      "ground_truthed": 2,
+      "private_first": 2,
+      "sat": 2
+    },
+    "disposition_breakdown": {
+      "private_first": 2,
+      "wont_file": 10
+    },
+    "ground_truth_replay": {
+      "reported_rows": 2,
+      "status": "unavailable",
+      "verified_rows": 0
+    },
+    "manifest_digest": "a9486875791d2ab9ae9550aa8e0fd5986eb52c5c0d851009e854957e4f400818",
+    "product_coverage_digest": "574f966575b1adb263321f2be91a25df2946a33e0719a1dd7fb883b2102cab34",
+    "reconciliation": {
+      "filed_disposition_breakdown": {
+        "private_first": 2
+      },
+      "ground_truth_status_breakdown": {
+        "reproduced": 2
+      },
+      "result_breakdown": {
+        "sat": 2,
+        "unsat": 10
+      }
+    },
+    "report_sha256": "781792afa70c1baed347a5b6e1313cb22eeb928ed27064db218e4433f0a8a4ed"
+  },
+  "conversion_checkpoint_supplied": true,
+  "decision": "inconclusive",
+  "failures": [
+    {
+      "pin": "34ffe2a2531a226da0046d213899ae0b721229b0",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "microsoft/typescript-go",
+      "status": "failed",
+      "url": "https://github.com/microsoft/typescript-go"
+    },
+    {
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "reason": "invalid non-printable character U+FEFF (<unknown>, line 1)",
+      "repo_id": "ajohnsonnow/vet-rate-org",
+      "status": "failed",
+      "url": "https://github.com/ajohnsonnow/vet-rate-org"
+    },
+    {
+      "pin": "a6552d17180dbf4a43a74c875db3e9a77f9437d6",
+      "reason": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 125)",
+      "repo_id": "Tarcoin/tarcoin",
+      "status": "failed",
+      "url": "https://github.com/Tarcoin/tarcoin"
+    },
+    {
+      "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "pass-culture/pass-culture-main",
+      "status": "failed",
+      "url": "https://github.com/pass-culture/pass-culture-main"
+    }
+  ],
+  "families": {
+    "ecma": {
+      "expected_repo_count": 8,
+      "missing_repo_ids": [],
+      "repo_count": 8,
+      "status": "observed_but_closeout_blocked"
+    },
+    "go_re": {
+      "expected_repo_count": 7,
+      "missing_repo_ids": [
+        "microsoft/typescript-go"
+      ],
+      "repo_count": 6,
+      "status": "incomplete"
+    },
+    "posix-shell": {
+      "expected_repo_count": 7,
+      "missing_repo_ids": [
+        "Tarcoin/tarcoin",
+        "ajohnsonnow/vet-rate-org"
+      ],
+      "repo_count": 5,
+      "status": "incomplete"
+    },
+    "py_re": {
+      "expected_repo_count": 8,
+      "missing_repo_ids": [
+        "pass-culture/pass-culture-main"
+      ],
+      "repo_count": 7,
+      "status": "incomplete"
+    }
+  },
+  "ground_truth_replay": {
+    "reported_rows": 2,
+    "status": "unavailable",
+    "verified_rows": 0
+  },
+  "manifest_digest": "a9486875791d2ab9ae9550aa8e0fd5986eb52c5c0d851009e854957e4f400818",
+  "reason": "incomplete calibration; rerun skipped repositories at their pins",
+  "schema_version": "1"
+}

@@ -76,6 +76,8 @@ bugs. SAT + ground-truth is a candidate finding, not the same as a filed or
 accepted issue. `docs/verified-findings.jsonl` remains the toolkit-trap log;
 it is not the product numerator.
 
+The [30-repository calibration](SATURATION.md#december-7-calibration-at-30-repositories) reached its planned size with all four families still above the compiler novelty threshold. Its human-only checkpoint and the [OpenMed digit-normalization wave](../properties/generated/openmed_conversion_wave.md) show how the two measures advance independently.
+
 The next measurement that speaks to the end result is conversion yield on already-admitted security-boundary corpora, not another mine flush. The SOP for that measurement is **conversion waves** on a frozen cluster (rank 15, write ≤5 adopted contracts **per idiom slice**, ground-truth the device engine, emit `*_conversion.ndjson` so the ledger moves): [`CLUSTER-CONVERSION.md`](CLUSTER-CONVERSION.md). First application: [`sweep/openwrt-conversion/plan.md`](../sweep/openwrt-conversion/plan.md).
 
 ## Progress — what has actually been accomplished
