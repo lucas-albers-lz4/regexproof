@@ -40,8 +40,8 @@ throughput with the same coverage and acceptable resource use.
    Python and shell repositories whose exact pins pass inventory. The
    existing gate and fork checks apply to all additions.
 4. Measure the original prefix and every addition on the same compiler
-   revision. Recompute the manifest digest and verify the prefix before
-   inventory. Record pin, engine and helper provenance, ordered site
+   revision. Use `scripts/cohort-manifest.py --prefix-manifest` to preserve the prefix
+   and compute the expanded digest before inventory. Record pin, engine and helper provenance, ordered site
    identities, per-family first-seen reasons, and all skips. Use a
    checkpoint bound to the expanded cohort or omit conversion context from
    the compiler-only report.

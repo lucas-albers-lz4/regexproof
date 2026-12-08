@@ -233,6 +233,10 @@ def build_manifest(
     if not selected:
         raise CohortManifestError("no eligible candidates remain after exclusions")
     repos = [{field: row[field] for field in OUTPUT_FIELDS} for row in selected]
+    return _manifest_from_repos(cohort_id, repos)
+
+
+def _manifest_from_repos(cohort_id: str, repos: list[dict[str, Any]]) -> dict[str, Any]:
     canonical = _canonical_content(cohort_id, repos)
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     return {
@@ -245,6 +249,34 @@ def build_manifest(
 
 def build_manifest_from_path(path: str | Path, cohort_id: str, limit: int) -> dict[str, Any]:
     return build_manifest(load_candidates(path), cohort_id, limit)
+
+
+def extend_manifest_from_paths(
+    path: str | Path, prefix_path: str | Path, cohort_id: str, limit: int
+) -> dict[str, Any]:
+    """Select new candidates while preserving every row of the frozen prefix."""
+    prefix = load_frozen_manifest(prefix_path)
+    if cohort_id == prefix["cohort_id"]:
+        raise CohortManifestError("the expanded cohort needs a new cohort_id")
+    repos = prefix["repos"]
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit <= len(repos):
+        raise CohortManifestError("limit must leave room after the frozen prefix")
+    existing_ids = {row["repo_id"].casefold() for row in repos}
+    existing_urls = {row["url"].casefold() for row in repos}
+    new_rows = [
+        row
+        for row in load_candidates(path)
+        if row["repo_id"].casefold() not in existing_ids
+        and row["url"].casefold() not in existing_urls
+    ]
+    if not new_rows:
+        raise CohortManifestError("no new candidates remain after excluding the frozen prefix")
+    additions = build_manifest(new_rows, cohort_id, limit - len(repos))["repos"]
+    if len({row["url"].casefold() for row in additions}) != len(additions):
+        raise CohortManifestError("new repositories must have independent URLs")
+    if len({row["repo_id"].casefold() for row in additions}) != len(additions):
+        raise CohortManifestError("new repositories must have distinct repo_id values")
+    return validate_manifest(_manifest_from_repos(cohort_id, repos + additions))
 
 
 def validate_manifest(manifest: Any) -> dict[str, Any]:
