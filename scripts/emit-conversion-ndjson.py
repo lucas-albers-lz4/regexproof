@@ -25,6 +25,7 @@ from regexproof.harness.core import REGISTRY, run_one  # noqa: E402
 
 GEN = ROOT / "properties" / "generated"
 SHAPE = {
+    "PC-pass-culture-phone-separator-image": 4,
     "OM-openmed-checksum-digit-image": 4,
     "OM-openmed-iban-separator-image": 4,
     "OW-packages-hostname-no-semicolon": 1,

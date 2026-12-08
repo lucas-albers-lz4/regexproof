@@ -24,6 +24,11 @@ Taxonomy source of truth: `regexproof/kinds.py` (`CALL_KINDS`, `DIALECTS`,
 unsat. Use `prefix_match()` / compiler `call_kind` wrappers
 (`regexproof/compiler/base.py`, `lower.py`).
 
+ECMAScript's `d` flag records match indices. Boolean `search` with `d`
+alone uses the ordinary membership language and retains the flag for
+native parsing and replay. Index-bearing result shapes and flag
+combinations remain outside this compiler path.
+
 Anchors `^` / `$` in the pattern are stripped into metadata and combined with
 `call_kind` — do **not** equate “has `^`” with full-string membership when the
 call is `search` or `match`.

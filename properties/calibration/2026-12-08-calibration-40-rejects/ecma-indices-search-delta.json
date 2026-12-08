@@ -1,0 +1,55 @@
+{
+  "after": {
+    "compiler_rejections": {
+      "backref": 2,
+      "lookaround": 14,
+      "m-flag": 11,
+      "negated-shorthand": 64,
+      "pattern-too-long": 1,
+      "per-alternative-anchor": 24,
+      "word-boundary": 14
+    },
+    "encodable": 938,
+    "extractor_pre_rejections": {
+      "stateful": 955,
+      "u-flag": 1023
+    },
+    "mirror_certification": {
+      "exact": 933,
+      "inexact": 5
+    }
+  },
+  "baseline_compiler_revision": "cad32572bfea0d5926f0f3beafc102ecf67bb91e",
+  "before": {
+    "compiler_rejections": {
+      "backref": 2,
+      "lookaround": 14,
+      "m-flag": 11,
+      "negated-shorthand": 64,
+      "pattern-too-long": 1,
+      "per-alternative-anchor": 24,
+      "stateful": 2,
+      "word-boundary": 14
+    },
+    "encodable": 936,
+    "extractor_pre_rejections": {
+      "stateful": 955,
+      "u-flag": 1023
+    },
+    "mirror_certification": {
+      "exact": 931,
+      "inexact": 5
+    }
+  },
+  "cohort_id": "2026-12-08-calibration-40",
+  "compiler_fingerprint": "f0aebdcb09055e18b9ceb43325b04402a920e23eff65ec9ecd267e7c6650b489",
+  "compiler_revision": "f6bd7ada48d04f64712480bbc89172389a5462d4",
+  "manifest_digest": "792f666d952c35fee3ac3551fb1c47835776d526158462650e3e631a076c3b0c",
+  "node_version": "v26.14.0",
+  "operational_failures": 0,
+  "pin": "bc10e311028d5e72752de97187ff690b2095f466",
+  "repo_id": "lintendo/Axhub-Make",
+  "schema_version": "1",
+  "site_identities_reconciled": 3046,
+  "z3_version": "5.0.0"
+}

@@ -1,0 +1,30 @@
+{
+  "corpus": "pass-culture-pass-culture-main",
+  "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+  "wave_id": "pass_culture_phone_w1",
+  "idiom_bucket": "ecma-phone-separator-normalization",
+  "vocabulary": ["phone", "separator", "transform", "phone parsing"],
+  "candidates": [
+    {
+      "rank": 1,
+      "score": 6,
+      "site": "pro/src/commons/utils/stripPhoneSeparators.ts:14:stripPhoneSeparators",
+      "decision": "adopted",
+      "reason": "One explicit separator class applied to user-controlled contact text before phone parsing."
+    }
+  ],
+  "excluded": [
+    {
+      "site": "pro/src/commons/utils/yup/phoneNumberSchema.ts:30",
+      "reason": "Parser validation predicate outside the separator-projection idiom."
+    },
+    {
+      "site": "pro/src/ui-kit/form/PhoneNumberInput/PhoneNumberInput.tsx:119",
+      "reason": "Second consumer of the already ranked replacement helper."
+    },
+    {
+      "site": "pro/src/commons/utils/stripPhoneSeparators.ts:8-10",
+      "reason": "Illustrative leading-zero output conflicts with the helper and the profile form test."
+    }
+  ]
+}

@@ -658,12 +658,14 @@ def test_ci_golden_regenerates_and_drift_checks_ledger():
         "forge-cli_helper_image",
         "openmed_w1",
         "openmed_w2",
+        "pass_culture_phone_w1",
     }
     assert pw["openmed_w1"]["properties_asked"] == 1
     assert pw["openmed_w1"]["shape_counts"] == {"4": 1}
     assert pw["openmed_w2"]["idiom_bucket"] == "iban-separator-normalization"
     assert pw["openmed_w2"]["properties_asked"] == 1
     assert pw["openmed_w2"]["shape_counts"] == {"4": 1}
+    assert pw["pass_culture_phone_w1"]["shape_counts"] == {"4": 1}
     assert pw["forge-cli_w1"]["properties_asked"] == 4
     assert pw["forge-cli_helper_image"]["properties_asked"] == 1
     assert pw["forge-cli_helper_image"]["idiom_bucket"] == "helper-image"

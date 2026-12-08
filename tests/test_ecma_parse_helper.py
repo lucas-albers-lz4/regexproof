@@ -14,8 +14,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import z3
 
+from regexproof.compiler import compile_pattern
 from regexproof.compiler import ecma as ecma_mod
+from regexproof.groundtruth.adapters import ReplayVerdict, replay_batch
 
 HELPER_DIR = Path(__file__).resolve().parents[1] / "helpers" / "ecma"
 PARSE = HELPER_DIR / "parse.mjs"
@@ -117,3 +120,60 @@ def test_compile_ecma_word_boundary_still_encodes():
     cr_mid = ecma_mod.compile_ecma(r"foo\bbar", "")
     assert cr_mid.mirror is None
     assert cr_mid.unencodable_reason == "word-boundary"
+
+
+@pytest.mark.parametrize(
+    ("pattern", "samples"),
+    [
+        ("tag[0-2]", ["", "tag", "tag1", "prefix-tag2", "tag9", "\x00tag0"]),
+        ("(ta)(g|x)", ["ta", "tag", "tax", "prefix-tax", "tag\n", ""]),
+        ("^tag$", ["", "tag", "prefix-tag", "tag\n", "tag\x00"]),
+    ],
+)
+def test_has_indices_preserves_boolean_search_membership(pattern, samples):
+    result = compile_pattern(pattern, "d", "ecma", "search")
+    assert result.flags == "d"
+    assert result.mirror_exact is True
+    assert result.wrap_kind == "search"
+    replayed = replay_batch(pattern, result.flags, "ecma", "search", samples)
+    for sample, replay in zip(samples, replayed, strict=True):
+        accepted = z3.simplify(z3.InRe(z3.StringVal(sample), result.mirror))
+        assert z3.is_true(accepted) or z3.is_false(accepted)
+        assert replay.verdict is (
+            ReplayVerdict.ACCEPTED if z3.is_true(accepted) else ReplayVerdict.REJECTED
+        )
+
+
+@pytest.mark.parametrize(
+    ("pattern", "flags", "call_kind"),
+    [
+        ("tag", "d", "exec"),
+        ("tag", "d", "match"),
+        ("tag", "d", "fullmatch"),
+        ("tag", "d", "substitution"),
+        ("tag", "dd", "search"),
+        ("tag", "di", "search"),
+        ("tag", "ds", "search"),
+        ("tag", "dg", "search"),
+        ("tag", "dy", "search"),
+        ("tag", "g", "search"),
+        ("tag", "y", "search"),
+        ("(?:|$)", "d", "exec"),
+        ("(?:|$)", "dg", "search"),
+    ],
+)
+def test_has_indices_keeps_results_and_stateful_flags_rejected(pattern, flags, call_kind):
+    assert compile_pattern(pattern, flags, "ecma", call_kind).unencodable_reason == "stateful"
+
+
+def test_has_indices_requires_positive_native_parse(monkeypatch):
+    seen = []
+
+    def parse(pattern, flags):
+        seen.append((pattern, flags))
+        return {}
+
+    monkeypatch.setattr(ecma_mod, "_run_regexpp", parse)
+    result = compile_pattern("tag", "d", "ecma", "search")
+    assert seen == [("tag", "d")]
+    assert result.unencodable_reason == "parse-error"

@@ -235,6 +235,11 @@ def compile_pattern(
                     pass
             return result
 
+        # Only the ECMA dialect compiler admits hasIndices, and only for
+        # boolean search. Keep d away from the generic anchor fast paths.
+        if dialect == "ecma" and "d" in flags:
+            return finish(compile_bare(pattern, flags, dialect, call_kind))
+
         # Caret-in-X is more specific than A1B; try it first (#103).
         caret = try_compile_caret_in_x(
             pattern,
