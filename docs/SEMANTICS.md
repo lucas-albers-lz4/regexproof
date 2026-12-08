@@ -95,6 +95,14 @@ Positive Python `\s` and classes containing it include the CPython Unicode
 whitespace set by default, including U+001C–U+001F. Negated Unicode classes
 still use a BMP-bounded complement and carry inexact mirror metadata.
 
+Positive CPython Unicode `\d` uses contiguous decimal-digit ranges when
+the whole `fullmatch` body consists of supported positive atoms that fit
+the solver alphabet. The compiler records U+2FFFF as that alphabet's
+upper limit. Native replay must check representability before converting
+outside input to a Z3 string. CPython minor and Unicode database versions
+participate in the mirror cache key. Search wrappers, assertions,
+complements and case folding retain the previous approximation gates.
+
 Go can lower `\D`, `\S`, and `\W` inside positive character classes on
 the ASCII input domain. This path uses the original Go pattern for native
 syntax validation and complements the Go shorthand over U+0000–U+007F.

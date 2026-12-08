@@ -9,7 +9,7 @@ from typing import Any
 
 from regexproof.compiler.base import CompileResult, Unencodable
 from regexproof.compiler.caret_in_x import try_compile_caret_in_x
-from regexproof.compiler.py_re import compile_py_re
+from regexproof.compiler.py_re import compile_py_re, python_re_engine_version
 from regexproof.compiler.trailing_alt_dollar import try_compile_trailing_alt_dollar
 
 def compiler_source_fingerprint() -> str:
@@ -63,10 +63,15 @@ def _compile_dialect(
     *,
     max_length: int,
     domain: str = "ascii",
+    allow_exact_unicode_decimal: bool = True,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_exact_unicode_decimal=allow_exact_unicode_decimal,
         )
     if dialect == "ecma":
         from regexproof.compiler.ecma import compile_ecma
@@ -162,8 +167,10 @@ def compile_pattern(
         cache = MirrorCache(cache_dir)
 
     def compile_bare(pat: str, fl: str, dia: str, ck: str) -> CompileResult:
+        # Composite branches use fullmatch to build bodies even for searches.
         return _compile_dialect(
-            pat, fl, dia, ck, max_length=max_length, domain=domain
+            pat, fl, dia, ck, max_length=max_length, domain=domain,
+            allow_exact_unicode_decimal=False,
         )
 
     try:
@@ -181,6 +188,8 @@ def compile_pattern(
                 from regexproof.compiler.java import java_engine_version
 
                 engine_version = java_engine_version()
+            elif dialect == "py_re":
+                engine_version = python_re_engine_version()
 
             cache_key = mirror_cache_key(
                 pattern,

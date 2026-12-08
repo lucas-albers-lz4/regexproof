@@ -6,6 +6,9 @@ Never constructs z3.Re(pattern_string) as a pattern parse.
 from __future__ import annotations
 
 import re
+import sys
+import unicodedata
+from functools import lru_cache
 from typing import Any
 
 # Prefer re._parser (3.11+); fall back to deprecated sre_* for older minors.
@@ -32,6 +35,7 @@ from regexproof.compiler.fold import python_fold_closure
 
 # Pattern length limit — never truncate (unencodable instead).
 DEFAULT_MAX_LENGTH = 256
+_Z3_ALPHABET_MAX = 0x2FFFF
 
 # Python `.` fails only on `\n` unless DOTALL.
 _PY_LINE_TERMINATORS = frozenset("\n")
@@ -67,12 +71,48 @@ def _normalize_flags(flags: str) -> str:
     return "".join(sorted(set(flags.lower())))
 
 
+def python_re_engine_version() -> str:
+    """Version Python parser and Unicode database inputs to a cached mirror."""
+    minor = f"{sys.version_info.major}.{sys.version_info.minor}"
+    return f"{sys.implementation.name}-{minor}/ucd-{unicodedata.unidata_version}"
+
+
+def _decimal_fullmatch_body(pattern: sre_parse.SubPattern) -> bool:
+    """Recognize positive bodies whose accepted strings fit the Z3 alphabet."""
+    for op, value in pattern:
+        if op is sc.LITERAL and value <= _Z3_ALPHABET_MAX:
+            continue
+        if op is sc.CATEGORY and value in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE):
+            continue
+        if op is sc.IN and all(
+            (member is sc.LITERAL and arg <= _Z3_ALPHABET_MAX)
+            or (member is sc.RANGE and arg[1] <= _Z3_ALPHABET_MAX)
+            or (member is sc.CATEGORY and arg in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE))
+            for member, arg in value
+        ):
+            continue
+        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _decimal_fullmatch_body(value[2]):
+            continue
+        if op is sc.BRANCH and all(_decimal_fullmatch_body(branch) for branch in value[1]):
+            continue
+        if (
+            op is sc.SUBPATTERN
+            and len(value) == 4
+            and not (value[1] or value[2])
+            and _decimal_fullmatch_body(value[3])
+        ):
+            continue
+        return False
+    return True
+
+
 def compile_py_re(
     pattern: str,
     flags: str = "",
     call_kind: str = "search",
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
+    allow_exact_unicode_decimal: bool = True,
 ) -> CompileResult:
     flags = _normalize_flags(flags)
     try:
@@ -97,6 +137,13 @@ def compile_py_re(
             ignorecase=ignorecase,
             dotall=dotall,
             call_kind=call_kind,
+            exact_unicode_decimal=(
+                allow_exact_unicode_decimal
+                and call_kind == "fullmatch"
+                and sys.implementation.name == "cpython"
+                and not (ascii_only or ignorecase)
+                and _decimal_fullmatch_body(parsed)
+            ),
         )
         body, meta = _translate(parsed, ctx)
         if meta.get("has_internal_anchor"):
@@ -114,12 +161,12 @@ def compile_py_re(
         # `_apply_wrappers` actually returned (bare body == whole-string).
         meta["fullmatch_shaped"] = mirror is body
         meta["wrap_kind"] = wrap_kind_for_call(call_kind)
-        # Some Unicode forms are expanded "lightly" (for example _word
-        # and _digit) — the mirror is not a faithful encoding of the
-        # engine language there, so mirror_exact is False (fail-closed).
+        # Context tracks approximations that prevent exactness certification.
         add_compiler_meta(meta, mirror_exact=not ctx.inexact_reasons)
         if ctx.inexact_reasons:
             meta["inexact_reasons"] = sorted(ctx.inexact_reasons)
+        if ctx.exact_unicode_decimal_used:
+            meta["unicode_decimal_alphabet_max"] = _Z3_ALPHABET_MAX
         domain = "ascii" if ascii_only else "unicode"
         return CompileResult(
             mirror=mirror,
@@ -154,12 +201,14 @@ def compile_py_re(
 
 
 class _Ctx:
-    def __init__(self, ascii_only, ignorecase, dotall, call_kind):
+    def __init__(self, ascii_only, ignorecase, dotall, call_kind, *, exact_unicode_decimal=False):
         self.ascii_only = ascii_only
         self.ignorecase = ignorecase
         self.dotall = dotall
         self.call_kind = call_kind
         self.inexact_reasons: set[str] = set()
+        self.exact_unicode_decimal = exact_unicode_decimal
+        self.exact_unicode_decimal_used = False
 
 
 def _apply_wrappers(body, call_kind: str, meta: dict):
@@ -276,11 +325,13 @@ def _translate(pattern: sre_parse.SubPattern, ctx: _Ctx):
                 ignorecase=child_ignore,
                 dotall=child_dotall,
                 call_kind=ctx.call_kind,
+                exact_unicode_decimal=ctx.exact_unicode_decimal,
             )
             sub_body, sub_meta = _translate(sub, child_ctx)
             if sub_meta.get("has_internal_anchor"):
                 meta["has_internal_anchor"] = True
             ctx.inexact_reasons.update(child_ctx.inexact_reasons)
+            ctx.exact_unicode_decimal_used |= child_ctx.exact_unicode_decimal_used
             parts.append(sub_body)
         elif op is sc.MAX_REPEAT or op is sc.MIN_REPEAT:
             # greedy/non-greedy — same language
@@ -498,9 +549,21 @@ def _category(av, ctx: _Ctx):
     raise Unencodable(f"category:{av}")
 
 
+@lru_cache(maxsize=1)
+def _unicode_decimal_codes() -> tuple[int, ...]:
+    return tuple(code for code in range(sys.maxunicode + 1) if chr(code).isdecimal())
+
+
 def _digit(ctx: _Ctx):
     if ctx.ascii_only:
         return Range("0", "9")
+    if ctx.exact_unicode_decimal:
+        from regexproof.compiler.lower import _codes_to_union
+
+        codes = _unicode_decimal_codes()
+        if codes and codes[-1] <= _Z3_ALPHABET_MAX:
+            ctx.exact_unicode_decimal_used = True
+            return _codes_to_union(list(codes))
     ctx.inexact_reasons.add("unicode-decimal")
     # Unicode decimal digits — include ASCII + a distinguishing probe char.
     # Full Nd category is large; encode ASCII + common extras and document
