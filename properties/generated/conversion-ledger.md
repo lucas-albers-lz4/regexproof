@@ -15,9 +15,9 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 | planned inventory stubs | 386 |
 | classification rows (usage/intent/triage kinds) | 14,103 |
 | mutation guards (hygiene) | 644 |
-| properties asked (non-planned product kinds) | 41 |
-| properties asked distinct `(site, question_id)` | 41 |
-| properties UNSAT (holds in declared domain) | 32 |
+| properties asked (non-planned product kinds) | 42 |
+| properties asked distinct `(site, question_id)` | 42 |
+| properties UNSAT (holds in declared domain) | 33 |
 | properties SAT | 8 |
 | properties SAT distinct `(site, question_id)` | 8 |
 | SAT unique sites | 6 |
@@ -39,7 +39,7 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 |---|---|
 | encodable / extracted | 0.6155 |
 | properties asked / encodable | 0.0002 |
-| SAT / properties asked | 0.1951 |
+| SAT / properties asked | 0.1905 |
 | ground-truthed / SAT | 1.0000 |
 | pipeline accepted (incl. own-code) / SAT GT | 0.1250 |
 | pipeline accepted / extracted | 3.00e-06 |
@@ -52,10 +52,10 @@ Heap's-law / singleton novelty saturates **compiler coverage**. This artifact sa
 
 Unit: distinct `(corpus, canonical_site)` with an adopted boundary contract;
 a finding is a site with at least one ground-truthed SAT property.
-- contracted boundary sites: **36** (per-10k threshold: 50)
+- contracted boundary sites: **37** (per-10k threshold: 50)
 - ground-truthed finding sites: **6**
-- reported yield: **raw count 6; Clopper-Pearson exact 95% interval: proportion [0.063720, 0.328116]; raw-count scale [2.2939, 11.8122]**
-- findings per site (Wilson score 95%): **0.1667**; interval [0.078704, 0.318908]
+- reported yield: **raw count 6; Clopper-Pearson exact 95% interval: proportion [0.061926, 0.320137]; raw-count scale [2.2913, 11.8451]**
+- findings per site (Wilson score 95%): **0.1622**; interval [0.076512, 0.311365]
 
 ## Time-to-acceptance (#551)
 
@@ -74,7 +74,7 @@ dated non-accepting closures are censored at `resolved_at` or a known
 
 ## Security-tool split (scanner product kinds)
 
-Asked in tools: 10. Asked elsewhere: 31. SAT in tools: 4. SAT elsewhere: 4.
+Asked in tools: 10. Asked elsewhere: 32. SAT in tools: 4. SAT elsewhere: 4.
 
 ## Upstream (curated)
 
@@ -95,6 +95,7 @@ Source: [`docs/conversion-upstream.jsonl`](../../docs/conversion-upstream.jsonl)
 | mycelium | false | 3 | 3 | 0 | 0 | 0 |
 | Doberman-Core | true | 2 | 0 | 2 | 2 | 2 |
 | dogfood_shell | false | 2 | 2 | 0 | 0 | 0 |
+| openmed | false | 1 | 1 | 0 | 0 | 0 |
 
 ## Per-wave conversion hops (#554)
 
@@ -112,6 +113,7 @@ asked → SAT → GT → filed → accepted per `(wave_id, idiom_bucket)`.
 | forge-cli_helper_image | helper-image | 1 | 0 | 0 | **0** | 0 | **n/a** |
 | forge-cli_w1 | secret-redaction | 4 | 0 | 0 | **0** | 0 | **n/a** |
 | mycelium_w1 | control-failclosed | 3 | 0 | 0 | **0** | 0 | **n/a** |
+| openmed_w1 | identifier-normalization | 1 | 0 | 0 | **0** | 0 | **n/a** |
 | openwrt_luci_w1 | form-validator-alphabets | 4 | 1 | 1 | **0** | 0 | **0.0000** |
 | openwrt_packages_w1 | validator-charsets-and-captures | 5 | 1 | 1 | **0** | 0 | **0.0000** |
 | openwrt_packages_w2 | image-and-ddns-json | 5 | 1 | 1 | **0** | 0 | **0.0000** |
@@ -119,9 +121,9 @@ asked → SAT → GT → filed → accepted per `(wave_id, idiom_bucket)`.
 
 ## Starvation & queue pressure (#554)
 
-- demand_open (open gated:go clusters lacking a closed wave): **61**
+- demand_open (open gated:go clusters lacking a closed wave): **60**
 - admission_per_week (GO gate-decision artifacts, last 7-day window ending 2026-08-26): **2**
-- backlog_weeks = demand_open / admission_per_week = **30.5**
+- backlog_weeks = demand_open / admission_per_week = **30.0**
 - mine_queue_pressure = queue_len / queue_cap = 100 / 100 = **1.0000**
 - alert (backlog_weeks increased >= 2 consecutive windows): **no** (consecutive increases: 0)
 
@@ -146,6 +148,7 @@ Share of asked properties per shape, per wave (conversion rows).
 | forge-cli_helper_image | helper-image | 1 | shape 2: 1.0000 |
 | forge-cli_w1 | secret-redaction | 4 | shape 1: 0.7500, shape 2: 0.2500 |
 | mycelium_w1 | control-failclosed | 3 | shape 1: 1.0000 |
+| openmed_w1 | identifier-normalization | 1 | shape 4: 1.0000 |
 | openwrt_luci_w1 | form-validator-alphabets | 4 | shape 1: 0.7500, shape 3: 0.2500 |
 | openwrt_packages_w1 | validator-charsets-and-captures | 5 | shape 1: 0.6000, shape 3: 0.4000 |
 | openwrt_packages_w2 | image-and-ddns-json | 5 | shape 1: 0.4000, shape 3: 0.4000, shape 4: 0.2000 |

@@ -1,0 +1,33 @@
+{
+  "cohort_id": "2026-12-07-calibration-30",
+  "failures": [
+    {
+      "pin": "34ffe2a2531a226da0046d213899ae0b721229b0",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "microsoft/typescript-go",
+      "status": "failed",
+      "url": "https://github.com/microsoft/typescript-go"
+    },
+    {
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "reason": "invalid non-printable character U+FEFF (<unknown>, line 1)",
+      "repo_id": "ajohnsonnow/vet-rate-org",
+      "status": "failed",
+      "url": "https://github.com/ajohnsonnow/vet-rate-org"
+    },
+    {
+      "pin": "a6552d17180dbf4a43a74c875db3e9a77f9437d6",
+      "reason": "Missing parentheses in call to 'print'. Did you mean print(...)? (<unknown>, line 125)",
+      "repo_id": "Tarcoin/tarcoin",
+      "status": "failed",
+      "url": "https://github.com/Tarcoin/tarcoin"
+    },
+    {
+      "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+      "reason": "inventory skipped 1 oversized file(s)",
+      "repo_id": "pass-culture/pass-culture-main",
+      "status": "failed",
+      "url": "https://github.com/pass-culture/pass-culture-main"
+    }
+  ]
+}
