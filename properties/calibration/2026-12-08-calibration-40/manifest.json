@@ -1,0 +1,367 @@
+{
+  "cohort_id": "2026-12-08-calibration-40",
+  "manifest_digest": "792f666d952c35fee3ac3551fb1c47835776d526158462650e3e631a076c3b0c",
+  "repos": [
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "b31ddabecf4ed3209d37a2f5b29956120cd8f9ce",
+      "repo_id": "json-editor/json-editor",
+      "score": 4902,
+      "sites": 1,
+      "url": "https://github.com/json-editor/json-editor"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "d4f01ba6202d50909d1977810d322259482e0b82",
+      "repo_id": "mycelium0/mycelium",
+      "score": 21,
+      "sites": 1,
+      "url": "https://github.com/mycelium0/mycelium"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+      "repo_id": "netspooky/inhale",
+      "score": 191,
+      "sites": 1,
+      "url": "https://github.com/netspooky/inhale"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "e9fb233763160316989863b4739c4656133d45b0",
+      "repo_id": "magiclabs/magic-js",
+      "score": 477,
+      "sites": 1,
+      "url": "https://github.com/magiclabs/magic-js"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "d4a39726cad8d8e27e4c0502d1843c3b4180ffbc",
+      "repo_id": "grcengineering/gigachad-grc",
+      "score": 154,
+      "sites": 1,
+      "url": "https://github.com/grcengineering/gigachad-grc"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "cea68022f477680f4bb502396c705fe14b3c412f",
+      "repo_id": "melodic-software/claude-code-plugins",
+      "score": 6,
+      "sites": 1,
+      "url": "https://github.com/melodic-software/claude-code-plugins"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat",
+      "score": 60,
+      "sites": 144,
+      "url": "https://github.com/TracecatHQ/tracecat"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli",
+      "score": 45,
+      "sites": 447,
+      "url": "https://github.com/Agenticstiger/forge-cli"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+      "repo_id": "airbnb/binaryalert",
+      "score": 45,
+      "sites": 8,
+      "url": "https://github.com/airbnb/binaryalert"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "978def55c8e68cab3a50a7ee4725039da753f0a1",
+      "repo_id": "xibosignage/xibo-cms",
+      "score": 61,
+      "sites": 1981,
+      "url": "https://github.com/xibosignage/xibo-cms"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "7ea3b445ee7d2ef8004d5ee77dab7544e1b8ef88",
+      "repo_id": "profbernardoj/everclaw-community-branches",
+      "score": 51,
+      "sites": 468,
+      "url": "https://github.com/profbernardoj/everclaw-community-branches"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "01cd447ad3b1acfed7e0680596c2c74458a4cf06",
+      "repo_id": "h0tak88r/AutoAR",
+      "score": 54,
+      "sites": 33,
+      "url": "https://github.com/h0tak88r/AutoAR"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "ea3e83e24676a1678a9522141da29b636c9451ab",
+      "repo_id": "chainguard-dev/malcontent",
+      "score": 52,
+      "sites": 15,
+      "url": "https://github.com/chainguard-dev/malcontent"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "2f3fa5a506d6565fa68858b7963450567ddda114",
+      "repo_id": "open-horizon/anax",
+      "score": 50,
+      "sites": 24,
+      "url": "https://github.com/open-horizon/anax"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "1cf40fcabd330a1fe4e8eb9493b15a99a392e17f",
+      "repo_id": "snyk/snyk-ls",
+      "score": 50,
+      "sites": 35,
+      "url": "https://github.com/snyk/snyk-ls"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "repo_id": "marcusquinn/aidevops",
+      "score": 55,
+      "sites": 11330,
+      "url": "https://github.com/marcusquinn/aidevops"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "65624396e263074bb8cb2e049f9a9ec6215ea5c1",
+      "repo_id": "Leviticus-Triage/llm-honeypot-intelligence",
+      "score": 34,
+      "sites": 16,
+      "url": "https://github.com/Leviticus-Triage/llm-honeypot-intelligence"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis",
+      "score": 56,
+      "sites": 57,
+      "url": "https://github.com/panther-labs/panther-analysis"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core",
+      "score": 53,
+      "sites": 108,
+      "url": "https://github.com/fu351/Doberman-Core"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "55aa7ef43a9c129beba90823cd8a4db10bb01211",
+      "repo_id": "greydragon888/real-router",
+      "score": 48,
+      "sites": 2882,
+      "url": "https://github.com/greydragon888/real-router"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "50ce4889c75d82b4d7ad5f54a0fdf5142b06c710",
+      "repo_id": "visulima/visulima",
+      "score": 0,
+      "sites": 2662,
+      "url": "https://github.com/visulima/visulima"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "c48326afe2a9d429f105af9aa786738d970af848",
+      "repo_id": "SveltyCMS/SveltyCMS",
+      "score": 0,
+      "sites": 2226,
+      "url": "https://github.com/SveltyCMS/SveltyCMS"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "d3daa912a04d17f78df2d0c059a111cafff75534",
+      "repo_id": "Mininglamp-OSS/octo-server",
+      "score": 0,
+      "sites": 147,
+      "url": "https://github.com/Mininglamp-OSS/octo-server"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "06a61c4fa83b902f9f436daa29289323011d99cd",
+      "repo_id": "stateset/stateset-icommerce",
+      "score": 0,
+      "sites": 4,
+      "url": "https://github.com/stateset/stateset-icommerce"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "788d4d0760dfaec214bd1fd4b363391ac6c5a7a7",
+      "repo_id": "kubilitics/kubilitics",
+      "score": 0,
+      "sites": 14,
+      "url": "https://github.com/kubilitics/kubilitics"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "57b733f5ed04a59b03514f229c3052ace7473d50",
+      "repo_id": "praetorian-inc/titus",
+      "score": 0,
+      "sites": 96,
+      "url": "https://github.com/praetorian-inc/titus"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "95e3ba012416cfd7c92c6689ba9fc399e06cbc20",
+      "repo_id": "prakashgbid/caia",
+      "score": 0,
+      "sites": 96,
+      "url": "https://github.com/prakashgbid/caia"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "697f92649f5f1c9f77958d874e5ce2de1b43bd90",
+      "repo_id": "deslicer/mcp-for-splunk",
+      "score": 0,
+      "sites": 44,
+      "url": "https://github.com/deslicer/mcp-for-splunk"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta",
+      "score": 0,
+      "sites": 138,
+      "url": "https://github.com/MahdiHedhli/vedetta"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed",
+      "score": 0,
+      "sites": 1287,
+      "url": "https://github.com/maziyarpanahi/openmed"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "391c37a5d7de13c9296667ceb65b3148bc276f82",
+      "repo_id": "Bike4Mind/bike4mind",
+      "score": 0,
+      "sites": 77,
+      "url": "https://github.com/Bike4Mind/bike4mind"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust",
+      "score": 0,
+      "sites": 5,
+      "url": "https://github.com/BakeLens/crust"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "posix-shell",
+      "pin": "e99adbc49f7a11d0377c8135fe706c7757b9e68c",
+      "repo_id": "openwrt/packages",
+      "score": 0,
+      "sites": 713,
+      "url": "https://github.com/openwrt/packages"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org",
+      "score": 0,
+      "sites": 126,
+      "url": "https://github.com/ajohnsonnow/vet-rate-org"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "fbde2b23cefb5d6a423576c63256e07e18c49218",
+      "repo_id": "WangWilly/OctopusBeak",
+      "score": 0,
+      "sites": 1308,
+      "url": "https://github.com/WangWilly/OctopusBeak"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "00c7f6fc3fb20b1656827f8a8e85e603c7f4a77d",
+      "repo_id": "l3montree-dev/devguard",
+      "score": 0,
+      "sites": 47,
+      "url": "https://github.com/l3montree-dev/devguard"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield",
+      "score": 0,
+      "sites": 6,
+      "url": "https://github.com/Rizzy1857/SentryShield"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "bc10e311028d5e72752de97187ff690b2095f466",
+      "repo_id": "lintendo/Axhub-Make",
+      "score": 0,
+      "sites": 2994,
+      "url": "https://github.com/lintendo/Axhub-Make"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+      "repo_id": "pass-culture/pass-culture-main",
+      "score": 0,
+      "sites": 1914,
+      "url": "https://github.com/pass-culture/pass-culture-main"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "pin": "eb5356d56e914552d6b1c8dc822f19bd6f0e5774",
+      "repo_id": "mole-ids/mole",
+      "score": 0,
+      "sites": 14,
+      "url": "https://github.com/mole-ids/mole"
+    }
+  ],
+  "schema_version": "1"
+}
