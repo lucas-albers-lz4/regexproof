@@ -1,0 +1,90 @@
+{
+  "Agenticstiger/forge-cli": {
+    "after": {
+      "exact": 138,
+      "inexact": 131
+    },
+    "before": {
+      "exact": 114,
+      "inexact": 155
+    },
+    "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+    "sites": 435
+  },
+  "MahdiHedhli/vedetta": {
+    "after": {
+      "exact": 37,
+      "inexact": 9
+    },
+    "before": {
+      "exact": 31,
+      "inexact": 15
+    },
+    "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+    "sites": 110
+  },
+  "TracecatHQ/tracecat": {
+    "after": {
+      "exact": 47,
+      "inexact": 27
+    },
+    "before": {
+      "exact": 42,
+      "inexact": 32
+    },
+    "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+    "sites": 115
+  },
+  "airbnb/binaryalert": {
+    "after": {},
+    "before": {},
+    "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+    "sites": 1
+  },
+  "fu351/Doberman-Core": {
+    "after": {
+      "exact": 50,
+      "inexact": 13
+    },
+    "before": {
+      "exact": 47,
+      "inexact": 16
+    },
+    "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+    "sites": 104
+  },
+  "maziyarpanahi/openmed": {
+    "after": {
+      "exact": 437,
+      "inexact": 305
+    },
+    "before": {
+      "exact": 331,
+      "inexact": 411
+    },
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "sites": 1015
+  },
+  "netspooky/inhale": {
+    "after": {
+      "exact": 2
+    },
+    "before": {
+      "exact": 2
+    },
+    "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+    "sites": 3
+  },
+  "panther-labs/panther-analysis": {
+    "after": {
+      "exact": 9,
+      "inexact": 26
+    },
+    "before": {
+      "exact": 6,
+      "inexact": 29
+    },
+    "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+    "sites": 40
+  }
+}

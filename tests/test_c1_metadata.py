@@ -8,6 +8,9 @@ triples with lean NDJSON rows (no AST in rows).
 
 from __future__ import annotations
 
+import re
+import sys
+
 import z3
 
 from regexproof.batch.compile_records import compile_records
@@ -106,13 +109,27 @@ def test_py_re_ascii_flag_mirror_exact():
 
 
 def test_py_re_unicode_default_shorthands_not_exact():
-    # Unicode-default \w/\d/\s are "expanded lightly" — the mirror is not a
+    # Unicode-default \w/\d are "expanded lightly" — the mirror is not a
     # faithful encoding, so mirror_exact must be False (fail-closed for P3).
-    for pat in (r"\w+", r"\d+", r"\s+", r"\w"):
+    for pat in (r"\w+", r"\d+", r"\w"):
         cr = compile_pattern(pat, "", "py_re", "search")
         assert cr.encodable, (pat, cr.unencodable_reason)
         assert cr.declared_domain == "unicode"
         assert cr.mirror_exact is False, pat
+
+
+def test_py_re_whitespace_matches_native_character_language():
+    alphabet = "".join(map(chr, range(sys.maxunicode + 1)))
+    token = z3.String("whitespace_token")
+    for pattern in (r"\s", r"[\s-]"):
+        for flags, native_flags in (("", 0), ("a", re.ASCII)):
+            expected = z3.Union(*[z3.Re(match[0]) for match in re.finditer(pattern, alphabet, native_flags)])
+            compiled = compile_pattern(pattern, flags, "py_re", "fullmatch")
+            assert compiled.mirror_exact is True
+            solver = z3.Solver()
+            solver.set(timeout=5000)
+            solver.add(z3.InRe(token, compiled.mirror) != z3.InRe(token, expected))
+            assert solver.check() == z3.unsat, (pattern, flags)
 
 
 def test_py_re_ascii_classes_still_exact():
@@ -293,8 +310,8 @@ def test_fast_path_wrap_kind_normalizes_to_search_when_wb():
 
 
 def test_py_re_negated_unicode_shorthand_not_exact():
-    # C1 fold (luna re-gate 3): [^\d]/[^\s] unicode mirrors exclude only the
-    # approximate subset — mirror_exact must be False.
+    # Negated Unicode classes are currently bounded to the BMP, so both
+    # forms are inexact even when the excluded whitespace set is exact.
     for pat in (r"[^\d]", r"[^\s]"):
         cr = compile_pattern(pat, "", "py_re", "search")
         assert cr.encodable, (pat, cr.unencodable_reason)

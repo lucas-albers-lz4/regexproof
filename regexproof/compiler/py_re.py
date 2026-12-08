@@ -36,6 +36,15 @@ DEFAULT_MAX_LENGTH = 256
 # Python `.` fails only on `\n` unless DOTALL.
 _PY_LINE_TERMINATORS = frozenset("\n")
 
+_ASCII_WHITESPACE = " \t\n\r\f\v"
+# CPython Unicode whitespace includes the C0 information separators, which
+# are outside the Unicode White_Space property and Python's ASCII mode.
+_UNICODE_WHITESPACE = (
+    _ASCII_WHITESPACE + "\x1c\x1d\x1e\x1f\x85\xa0\u1680"
+    + "".join(chr(code) for code in range(0x2000, 0x200B))
+    + "\u2028\u2029\u202f\u205f\u3000"
+)
+
 
 def _flags_from_string(flags: str) -> int:
     mapping = {
@@ -102,8 +111,8 @@ def compile_py_re(
         # `_apply_wrappers` actually returned (bare body == whole-string).
         meta["fullmatch_shaped"] = mirror is body
         meta["wrap_kind"] = wrap_kind_for_call(call_kind)
-        # Unicode-default \w/\d/\s are expanded "lightly" (py_re.py _word/
-        # _digit/_space) — the mirror is not a faithful encoding of the
+        # Some Unicode forms are expanded "lightly" (for example _word
+        # and _digit) — the mirror is not a faithful encoding of the
         # engine language there, so mirror_exact is False (fail-closed).
         add_compiler_meta(meta, mirror_exact=not ctx.light_unicode_expansion)
         domain = "ascii" if ascii_only else "unicode"
@@ -407,16 +416,6 @@ def _in_class(items, ctx: _Ctx):
                     forbidden.update(ord(c) for c in chars if len(c) == 1)
             elif op is sc.CATEGORY:
                 forbidden |= _category_codes(av, ctx)
-                # C1 fold (luna re-gate): a negated Unicode shorthand
-                # ([^\d] / [^\s] / [^\w]) excludes only the approximate
-                # subset, so the complement mirror is not a faithful
-                # encoding — mirror_exact must be False.
-                if not ctx.ascii_only and av in (
-                    sc.CATEGORY_DIGIT,
-                    sc.CATEGORY_SPACE,
-                    sc.CATEGORY_WORD,
-                ):
-                    ctx.light_unicode_expansion = True
             else:
                 raise Unencodable(f"class-op:{op}")
             continue
@@ -453,8 +452,7 @@ def _category_codes(av, ctx: _Ctx) -> set[int]:
     if av in (sc.CATEGORY_NOT_DIGIT,):
         raise Unencodable("negated-shorthand")
     if av in (sc.CATEGORY_SPACE,):
-        chars = " \t\n\r\f\v" if ctx.ascii_only else " \t\n\r\f\v\u00a0\u3000"
-        return {ord(c) for c in chars}
+        return {ord(c) for c in _space_chars(ctx)}
     if av in (sc.CATEGORY_NOT_SPACE,):
         raise Unencodable("negated-shorthand")
     if av in (sc.CATEGORY_WORD,):
@@ -512,12 +510,12 @@ def _digit(ctx: _Ctx):
     return Union(Range("0", "9"), Re("\u0660"))
 
 
+def _space_chars(ctx: _Ctx) -> str:
+    return _ASCII_WHITESPACE if ctx.ascii_only else _UNICODE_WHITESPACE
+
+
 def _space(ctx: _Ctx):
-    if ctx.ascii_only:
-        return Union(*[Re(c) for c in " \t\n\r\f\v"])
-    ctx.light_unicode_expansion = True
-    # Unicode whitespace incl NBSP
-    return Union(*[Re(c) for c in " \t\n\r\f\v\u00a0\u3000"])
+    return Union(*[Re(char) for char in _space_chars(ctx)])
 
 
 def _word(ctx: _Ctx):

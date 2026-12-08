@@ -1,0 +1,66 @@
+[
+  {
+    "dialect": "ecma",
+    "pattern": "x^y",
+    "compiler_reject": "internal-anchor",
+    "native_acceptance": {
+      "xy": false,
+      "x": false,
+      "y": false
+    }
+  },
+  {
+    "dialect": "ecma",
+    "pattern": "^(?:red$|blue)$",
+    "compiler_reject": "internal-anchor",
+    "native_acceptance": {
+      "red": true,
+      "blue": true,
+      "redx": false
+    }
+  },
+  {
+    "dialect": "re2",
+    "pattern": "^cat|dog$",
+    "compiler_reject": "per-alternative-anchor",
+    "native_acceptance": {
+      "cats": true,
+      "hotdog": true,
+      "scat": false,
+      "dogma": false
+    }
+  },
+  {
+    "dialect": "re2",
+    "pattern": "[x\\D]",
+    "compiler_reject": "negated-shorthand",
+    "native_acceptance": {
+      "x": true,
+      "A": true,
+      "!": true,
+      "7": false
+    }
+  },
+  {
+    "dialect": "re2",
+    "pattern": "[x\\W]",
+    "compiler_reject": "negated-shorthand",
+    "native_acceptance": {
+      "x": true,
+      "A": false,
+      "!": true,
+      "7": false
+    }
+  },
+  {
+    "dialect": "re2",
+    "pattern": "[x\\S]",
+    "compiler_reject": "negated-shorthand",
+    "native_acceptance": {
+      "x": true,
+      "A": true,
+      " ": false,
+      "\t": false
+    }
+  }
+]
