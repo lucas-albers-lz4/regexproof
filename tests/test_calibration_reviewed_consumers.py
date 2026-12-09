@@ -15,7 +15,30 @@ spec.loader.exec_module(review)
 
 def test_checks_bound_fullmatch_call():
     source = ast.parse("import re\nRULE = re.compile(r'\\d')\nRULE.fullmatch(text)")
-    assert review.checked_calls(source, 2, [3], "fullmatch") == "RULE"
+    assert review.checked_calls(
+        source, 2, [3], "fullmatch", expected_column=7, expected_pattern=r"\d"
+    ) == "RULE"
+
+
+def test_rejects_inner_compile_inventory_record():
+    source = ast.parse(
+        "import re\nRULE = re.compile(re.compile(r'\\d').pattern + 'X')\n"
+        "RULE.fullmatch(text)"
+    )
+    inner = source.body[1].value.args[0].left.value
+    with pytest.raises(review.CalibrationError, match="differs from frozen inventory"):
+        review.checked_calls(
+            source, 2, [3], "fullmatch", expected_column=inner.col_offset,
+            expected_pattern=r"\d",
+        )
+
+
+def test_rejects_inventory_pattern_mismatch_at_assigned_call():
+    source = ast.parse("import re\nRULE = re.compile(r'\\d')\nRULE.fullmatch(text)")
+    with pytest.raises(review.CalibrationError, match="differs from frozen inventory"):
+        review.checked_calls(
+            source, 2, [3], "fullmatch", expected_column=7, expected_pattern=r"\w",
+        )
 
 
 @pytest.mark.parametrize(

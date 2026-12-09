@@ -70,7 +70,8 @@ def direct_flags(node: ast.AST) -> str:
 
 def checked_calls(
     source: ast.Module, line: int, consumer_lines: list[int], kind: str,
-    *, expected_flags: str | None = None,
+    *, expected_flags: str | None = None, expected_column: int | None = None,
+    expected_pattern: str | None = None,
 ) -> str:
     declarations = [
         node
@@ -88,6 +89,16 @@ def checked_calls(
     if len(declarations) != 1:
         raise CalibrationError(f"line {line}: expected one module-level re.compile assignment")
     declaration = declarations[0].value
+    pattern_node = declaration.args[0] if declaration.args else None
+    if (
+        (expected_column is not None and declaration.col_offset != expected_column)
+        or (expected_pattern is not None and (
+            not isinstance(pattern_node, ast.Constant)
+            or not isinstance(pattern_node.value, str)
+            or pattern_node.value != expected_pattern
+        ))
+    ):
+        raise CalibrationError("assigned compile call differs from frozen inventory")
     flag_nodes = declaration.args[1:] + [
         kw.value for kw in declaration.keywords if kw.arg == "flags"
     ]
@@ -224,6 +235,8 @@ def measure(inventory: Path, checkouts: Path, reviews: Path) -> dict:
             binding = checked_calls(
                 parsed[filename], record["line"], row["reviewed_consumer_lines"], kind,
                 expected_flags=record.get("flags") or "",
+                expected_column=record["column"],
+                expected_pattern=record["pattern"],
             )
             outcome = {}
             for label, operation in (("inventory", record["call_kind"]), ("reviewed", kind)):
