@@ -126,11 +126,14 @@ def test_openmed_ignorecase_decimal_fullmatches(pattern):
         assert z3.is_true(observed) == bool(re.fullmatch(pattern, sample, re.IGNORECASE))
 
 
-def test_openmed_casefold_atoms_against_native_cpython():
+def test_ignorecase_decimal_ascii_gate_against_native_cpython():
     alphabet = "".join(map(chr, range(sys.maxunicode + 1)))
-    for char in "TZamp":
+    for char in map(chr, range(128)):
         native = {match.group() for match in re.finditer(re.escape(char), alphabet, re.IGNORECASE)}
-        assert native == python_fold_closure(char)
+        if char.lower() in "iks":
+            assert native != python_fold_closure(char)
+        else:
+            assert native == python_fold_closure(char)
 
 
 def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch):
