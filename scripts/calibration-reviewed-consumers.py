@@ -100,7 +100,7 @@ def checked_calls(
     nodes = list(ast.walk(source))
     if any(
         isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names)
-        for node in source.body
+        for node in nodes
     ):
         raise CalibrationError("wildcard import may replace a reviewed binding")
     native_imports = [
@@ -129,6 +129,8 @@ def checked_calls(
         ]
         if len(calls) != 1:
             raise CalibrationError(f"line {consumer}: expected one direct {target.id}.{kind} call")
+        if len(calls[0].args) != 1 or calls[0].keywords or isinstance(calls[0].args[0], ast.Starred):
+            raise CalibrationError(f"line {consumer}: expected one whole-input argument")
     return target.id
 
 

@@ -5,7 +5,9 @@ measurement reads a reviewed list tied to the frozen repository pin,
 zero-based inventory index, source path, and declaration line. It checks
 the exact checkout, verifies the ordered source identities, and confirms
 that each reviewed source line makes a direct fullmatch call on the named
-module-level pattern. Source review remains the authority for which
+module-level pattern. The binding check rejects wildcard imports anywhere
+in the source AST, including nested module-level statements, and accepts only
+whole-input calls with one positional argument. Source review remains the authority for which
 consumers the list covers. Results are per declaration in the reviewed
 scope.
 
