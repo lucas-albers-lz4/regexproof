@@ -24,7 +24,9 @@ from regexproof.mine.calibration import (  # noqa: E402
 )
 
 
-def collect(inventory_path: Path, checkout_root: Path) -> dict:
+def collect(
+    inventory_path: Path, checkout_root: Path, *, sole_reason_sites: str | None = None
+) -> dict:
     artifact = validate_artifact(_strict_load(inventory_path))
     if artifact["failures"] or len(artifact["observations"]) != len(artifact["cohort"]["repos"]):
         raise CalibrationError("the frozen inventory must be complete")
@@ -33,6 +35,7 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
     reasons = Counter()
     sole_reason_by_call_kind: dict[str, Counter] = {}
     repositories = []
+    sites = []
     for expected in artifact["observations"]:
         if expected["dialect_family"] != "py_re":
             continue
@@ -54,7 +57,7 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
             raise CalibrationError(f"{repo_id}: site identities differ from the frozen inventory")
         counts = Counter()
         combinations = Counter()
-        for row in records:
+        for index, row in enumerate(records):
             if row.get("unencodable_reason"):
                 counts["extractor_pre_rejected"] += 1
                 continue
@@ -86,6 +89,18 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
                     sole_reason_by_call_kind.setdefault(categories[0], Counter())[
                         row["call_kind"]
                     ] += 1
+                if sole_reason_sites is not None and categories == [sole_reason_sites]:
+                    sites.append(
+                        {
+                            "repo_id": repo_id,
+                            "pin": expected["pin"],
+                            "inventory_index": index,
+                            "file": row["file"],
+                            "line": row["line"],
+                            "column": row["column"],
+                            "call_kind": row["call_kind"],
+                        }
+                    )
             else:
                 raise CalibrationError(f"{repo_id}: compiler did not explain mirror exactness")
         totals.update(counts)
@@ -97,7 +112,7 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
                 "inexact_reason_combinations": dict(combinations),
             }
         )
-    return {
+    report = {
         "schema_version": "1",
         "cohort_id": artifact["cohort_id"],
         "inventory_sha256": hashlib.sha256(inventory_path.read_bytes()).hexdigest(),
@@ -110,14 +125,31 @@ def collect(inventory_path: Path, checkout_root: Path) -> dict:
         "repositories": repositories,
     }
 
+    if sole_reason_sites is not None:
+        report["site_reason"] = sole_reason_sites
+        report["sites_with_sole_reason"] = sites
+    return report
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inventory", type=Path)
     parser.add_argument("--checkout-root", required=True, type=Path)
+    parser.add_argument(
+        "--sole-reason-sites",
+        metavar="REASON",
+        help="include pinned source locations where REASON is the only exactness limitation",
+    )
     args = parser.parse_args()
     try:
-        print(dumps(collect(args.inventory, args.checkout_root)), end="")
+        print(
+            dumps(
+                collect(
+                    args.inventory, args.checkout_root, sole_reason_sites=args.sole_reason_sites
+                )
+            ),
+            end="",
+        )
     except (CalibrationError, OSError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"{exc}\n")
 

@@ -1,0 +1,108 @@
+[
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 97,
+    "file": "openmed/clinical/temporal_normalizer.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 204,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      369,
+      768
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 113,
+    "file": "openmed/clinical/temporal_normalizer.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 205,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      388
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 116,
+    "file": "openmed/clinical/temporal_normalizer.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 206,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      390
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 117,
+    "file": "openmed/clinical/temporal_normalizer.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 207,
+    "native_accepts": 1,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      398
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 48,
+    "file": "openmed/interop/fhir/sdc_privacy.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 575,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      450
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 49,
+    "file": "openmed/interop/fhir/sdc_privacy.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 576,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      451
+    ],
+    "verified_call_kind": "fullmatch"
+  },
+  {
+    "compiler_mirror_exact": true,
+    "declaration_line": 48,
+    "file": "scripts/manifest/enrich_manifest.py",
+    "inventory_call_kind": "search",
+    "inventory_index": 825,
+    "native_accepts": 3,
+    "native_comparisons": 11,
+    "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+    "repo_id": "maziyarpanahi/openmed",
+    "reviewed_consumer_lines": [
+      381
+    ],
+    "verified_call_kind": "fullmatch"
+  }
+]
