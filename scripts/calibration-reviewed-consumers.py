@@ -98,6 +98,11 @@ def checked_calls(
         raise CalibrationError("declaration flags differ from frozen inventory")
     target = declarations[0].targets[0]
     nodes = list(ast.walk(source))
+    if any(
+        isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names)
+        for node in source.body
+    ):
+        raise CalibrationError("wildcard import may replace a reviewed binding")
     native_imports = [
         alias
         for node in source.body

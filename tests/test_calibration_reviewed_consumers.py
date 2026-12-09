@@ -39,6 +39,21 @@ def test_rejects_rebound_regex_module():
         review.checked_calls(source, 3, [4], "fullmatch")
 
 
+def test_rejects_wildcard_import_that_may_rebind_rule():
+    source = ast.parse(
+        "import re\nRULE = re.compile(r'\\d')\nfrom overrides import *\nRULE.fullmatch(text)"
+    )
+    with pytest.raises(review.CalibrationError, match="wildcard import"):
+        review.checked_calls(source, 2, [4], "fullmatch")
+
+
+def test_allows_unrelated_explicit_import():
+    source = ast.parse(
+        "import re\nRULE = re.compile(r'\\d')\nfrom overrides import OTHER\nRULE.fullmatch(text)"
+    )
+    assert review.checked_calls(source, 2, [4], "fullmatch") == "RULE"
+
+
 @pytest.mark.parametrize("flags", ["FLAGS", "re.I | FLAGS", "re.UNICODE", "0"])
 def test_rejects_unresolved_declaration_flags(flags):
     source = ast.parse(f"import re\nRULE = re.compile(r'\\dX', {flags})\nRULE.fullmatch(text)")
