@@ -99,6 +99,15 @@ def checked_calls(
     target = declarations[0].targets[0]
     nodes = list(ast.walk(source))
     if any(
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "re"
+        and node.attr == "compile"
+        and isinstance(node.ctx, (ast.Store, ast.Del))
+        for node in nodes
+    ):
+        raise CalibrationError("re.compile is modified in the source file")
+    if any(
         isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names)
         for node in nodes
     ):

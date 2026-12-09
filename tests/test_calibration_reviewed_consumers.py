@@ -55,6 +55,13 @@ def test_rejects_nested_wildcard_import_that_may_rebind_rule():
         review.checked_calls(source, 2, [5], "fullmatch")
 
 
+@pytest.mark.parametrize("write", ["re.compile = replacement", "del re.compile"])
+def test_rejects_native_compile_write(write):
+    source = ast.parse("import re\n" + write + "\nRULE = re.compile(r'\\d$')\nRULE.fullmatch(text)")
+    with pytest.raises(review.CalibrationError, match=r"re\.compile is modified"):
+        review.checked_calls(source, 3, [4], "fullmatch")
+
+
 @pytest.mark.parametrize(
     "call",
     ["RULE.fullmatch(text, 1)", "RULE.fullmatch(text, endpos=1)",
