@@ -39,7 +39,10 @@ def test_unicode_decimal_character_language_matches_cpython():
     ("pattern", "samples"),
     [
         (r"(\d{2})-[\dX]", ["\u0662\u0663-\U0001d7dc", "01-X", "1-X", "12-\u2165", "12-\u00b2"]),
-        (r"(?:\d\s|\d{2})", ["\U00011068\u3000", "\u0966\u096d", "\u0660\x1c", "\u2165\u3000", "\x00"]),
+        (
+            r"(?:\d\s|\d{2})",
+            ["\U00011068\u3000", "\u0966\u096d", "\u0660\x1c", "\u2165\u3000", "\x00"],
+        ),
     ],
 )
 def test_unicode_decimal_fullmatch_composition_parity(pattern, samples):
@@ -60,8 +63,21 @@ def test_top_level_anchored_unicode_decimal_matches_cpython(call_kind, start, en
     assert cr.mirror_exact is True
     assert cr.leading_caret is True and cr.trailing_dollar is True
     assert cr.meta["unicode_decimal_alphabet_max"] == 0x2FFFF
-    for sample in ("", "X", "3", "\u0661", "\U0001d7dc\u096d", "X\n", "3\n",
-                   "3\n\n", "3\r\n", "\x003", "\n3", "33x", "333"):
+    for sample in (
+        "",
+        "X",
+        "3",
+        "\u0661",
+        "\U0001d7dc\u096d",
+        "X\n",
+        "3\n",
+        "3\n\n",
+        "3\r\n",
+        "\x003",
+        "\n3",
+        "33x",
+        "333",
+    ):
         observed = z3.simplify(z3.InRe(z3.StringVal(sample), cr.mirror))
         assert z3.is_true(observed) or z3.is_false(observed)
         assert z3.is_true(observed) == bool(native(pattern, sample))
@@ -85,7 +101,6 @@ def test_top_level_anchored_unicode_decimal_matches_cpython(call_kind, start, en
         (r"\d", "", "exec"),
         (r"\d(?:x|$)", "", "search"),
         (r"\d(?:x|$)", "", "fullmatch"),
-        (r"\d$", "", "fullmatch"),
         (r"\d.", "", "fullmatch"),
         (r"\d[^x-z]", "", "fullmatch"),
         (r"\d\w", "", "fullmatch"),
@@ -119,3 +134,13 @@ def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch)
     changed = compiler.compile_pattern(r"\d", cache_stats=changed_stats, **kwargs)
     assert changed.mirror_exact is True
     assert changed_stats == {"misses": 1}
+
+
+@pytest.mark.parametrize("pattern", [r"\d$", r"^\d$", r"\A\d\Z", r"^\d"])
+def test_explicit_outer_anchors_preserve_decimal_fullmatch(pattern):
+    result = compiler.compile_pattern(pattern, "", "py_re", "fullmatch")
+    assert result.mirror_exact is True
+    for sample in ("2", "٢", "𝟚", "2\n", "٢\n", "x2", "", "22"):
+        membership = z3.simplify(z3.InRe(z3.StringVal(sample), result.mirror))
+        assert z3.is_true(membership) or z3.is_false(membership)
+        assert z3.is_true(membership) == bool(re.fullmatch(pattern, sample))

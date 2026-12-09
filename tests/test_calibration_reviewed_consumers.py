@@ -1,0 +1,39 @@
+"""Review measurements must bind a declaration to a real direct call."""
+
+import ast
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+script = Path(__file__).resolve().parents[1] / "scripts/calibration-reviewed-consumers.py"
+spec = importlib.util.spec_from_file_location("calibration_reviewed_consumers", script)
+assert spec and spec.loader
+review = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(review)
+
+
+def test_checks_bound_fullmatch_call():
+    source = ast.parse("import re\nRULE = re.compile(r'\\d')\nRULE.fullmatch(text)")
+    assert review.checked_calls(source, 2, [3], "fullmatch") == "RULE"
+
+
+@pytest.mark.parametrize(
+    ("tail", "reason"),
+    [
+        ("OTHER.fullmatch(text)", "expected one direct"),
+        ("RULE.search(text)", "expected one direct"),
+        ("RULE = custom\nRULE.fullmatch(text)", "another binding"),
+        ("def check(RULE):\n    RULE.fullmatch(text)", "another binding"),
+    ],
+)
+def test_rejects_unrelated_or_shadowed_call(tail, reason):
+    source = ast.parse("import re\nRULE = re.compile(r'\\d')\n" + tail)
+    with pytest.raises(review.CalibrationError, match=reason):
+        review.checked_calls(source, 2, [len(source.body) + (tail.count("\n") > 0)], "fullmatch")
+
+
+def test_rejects_rebound_regex_module():
+    source = ast.parse("import re\nre = custom\nRULE = re.compile(r'\\d')\nRULE.fullmatch(text)")
+    with pytest.raises(review.CalibrationError, match="unique module-level binding"):
+        review.checked_calls(source, 3, [4], "fullmatch")

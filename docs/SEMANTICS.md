@@ -103,8 +103,8 @@ still use a BMP-bounded complement and carry inexact mirror metadata.
 
 Positive CPython Unicode `\d` uses contiguous decimal-digit ranges
 when the pattern body consists of supported positive atoms that fit
-the solver alphabet. This applies to genuine `fullmatch` and to
-`search` or `match` with explicit top-level start and end anchors.
+the solver alphabet. This applies to genuine `fullmatch`, including redundant top-level anchors,
+and to `search` or `match` with explicit top-level start and end anchors.
 For these anchored calls, `$` also permits a final LF and `\Z` requires
 strict end of input. The compiler records U+2FFFF as the solver alphabet's
 upper limit. Native replay must check representability before converting
