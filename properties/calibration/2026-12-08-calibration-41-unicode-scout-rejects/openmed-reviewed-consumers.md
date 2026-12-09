@@ -30,9 +30,15 @@ reproduced 1,201 exact mirrors, 774 inexact mirrors, and 1,032 rejections.
 
 [Reviewed input](openmed-reviewed-consumers.json) · [Prior measurement](openmed-reviewed-consumers-before.json) · [Updated measurement](openmed-reviewed-consumers-after.json)
 
+The checkout root must contain a clean OpenMed checkout named
+`maziyarpanahi--openmed` at the frozen commit
+`353c81a6ef996b4b52eff555560efd2ac86922bf`. For example, clone to
+`/tmp/pinned-checkouts/maziyarpanahi--openmed`, check out that commit in
+detached HEAD state, then use `/tmp/pinned-checkouts` below.
+
 ```sh
 python scripts/calibration-reviewed-consumers.py \
   properties/calibration/2026-12-08-calibration-41-unicode-scout/canonical-observations.json \
-  --checkout-root /path/to/pinned-checkouts \
+  --checkout-root /tmp/pinned-checkouts \
   --reviews properties/calibration/2026-12-08-calibration-41-unicode-scout-rejects/openmed-reviewed-consumers.json
 ```

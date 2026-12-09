@@ -37,3 +37,17 @@ def test_rejects_rebound_regex_module():
     source = ast.parse("import re\nre = custom\nRULE = re.compile(r'\\d')\nRULE.fullmatch(text)")
     with pytest.raises(review.CalibrationError, match="unique module-level binding"):
         review.checked_calls(source, 3, [4], "fullmatch")
+
+
+@pytest.mark.parametrize("flags", ["FLAGS", "re.I | FLAGS", "re.UNICODE", "0"])
+def test_rejects_unresolved_declaration_flags(flags):
+    source = ast.parse(f"import re\nRULE = re.compile(r'\\dX', {flags})\nRULE.fullmatch(text)")
+    with pytest.raises(review.CalibrationError, match="unresolved declaration flags"):
+        review.checked_calls(source, 2, [3], "fullmatch")
+
+
+def test_accepts_direct_flags_only_when_frozen_flags_agree():
+    source = ast.parse("import re\nRULE = re.compile(r'\\dX', re.I | re.S)\nRULE.fullmatch(text)")
+    assert review.checked_calls(source, 2, [3], "fullmatch", expected_flags="is") == "RULE"
+    with pytest.raises(review.CalibrationError, match="flags differ"):
+        review.checked_calls(source, 2, [3], "fullmatch", expected_flags="")

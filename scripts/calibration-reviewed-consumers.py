@@ -52,7 +52,26 @@ def binding_name(node: ast.AST) -> str | None:
     return None
 
 
-def checked_calls(source: ast.Module, line: int, consumer_lines: list[int], kind: str) -> str:
+_DIRECT_FLAGS = {
+    "I": "i", "IGNORECASE": "i", "M": "m", "MULTILINE": "m",
+    "S": "s", "DOTALL": "s", "X": "x", "VERBOSE": "x",
+    "A": "a", "ASCII": "a",
+}
+
+
+def direct_flags(node: ast.AST) -> str:
+    if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+        if node.value.id == "re" and node.attr in _DIRECT_FLAGS:
+            return _DIRECT_FLAGS[node.attr]
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+        return "".join(sorted(set(direct_flags(node.left) + direct_flags(node.right))))
+    raise CalibrationError("unresolved declaration flags")
+
+
+def checked_calls(
+    source: ast.Module, line: int, consumer_lines: list[int], kind: str,
+    *, expected_flags: str | None = None,
+) -> str:
     declarations = [
         node
         for node in source.body
@@ -68,6 +87,15 @@ def checked_calls(source: ast.Module, line: int, consumer_lines: list[int], kind
     ]
     if len(declarations) != 1:
         raise CalibrationError(f"line {line}: expected one module-level re.compile assignment")
+    declaration = declarations[0].value
+    flag_nodes = declaration.args[1:] + [
+        kw.value for kw in declaration.keywords if kw.arg == "flags"
+    ]
+    if len(flag_nodes) > 1 or any(kw.arg is None for kw in declaration.keywords):
+        raise CalibrationError("ambiguous declaration flags")
+    flags = direct_flags(flag_nodes[0]) if flag_nodes else ""
+    if expected_flags is not None and flags != expected_flags:
+        raise CalibrationError("declaration flags differ from frozen inventory")
     target = declarations[0].targets[0]
     nodes = list(ast.walk(source))
     native_imports = [
@@ -178,7 +206,8 @@ def measure(inventory: Path, checkouts: Path, reviews: Path) -> dict:
                     parsed[filename] = ast.parse(source.read(), filename=filename)
             kind = row["verified_call_kind"]
             binding = checked_calls(
-                parsed[filename], record["line"], row["reviewed_consumer_lines"], kind
+                parsed[filename], record["line"], row["reviewed_consumer_lines"], kind,
+                expected_flags=record.get("flags") or "",
             )
             outcome = {}
             for label, operation in (("inventory", record["call_kind"]), ("reviewed", kind)):
