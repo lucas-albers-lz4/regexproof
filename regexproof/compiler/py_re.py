@@ -77,46 +77,58 @@ def python_re_engine_version() -> str:
     return f"{sys.implementation.name}-{minor}/ucd-{unicodedata.unidata_version}"
 
 
-def _decimal_fullmatch_body(pattern: sre_parse.SubPattern) -> bool:
+def _decimal_fullmatch_body(pattern: sre_parse.SubPattern, ignorecase: bool = False) -> bool:
     """Recognize positive bodies whose accepted strings fit the Z3 alphabet."""
+    def bounded_literal(code: int) -> bool:
+        if code > _Z3_ALPHABET_MAX:
+            return False
+        if not ignorecase:
+            return True
+        # The current fold helper omits CPython's extra I/K/S closures.
+        # Permit only audited ASCII atoms until that helper is repaired.
+        return code < 128 and chr(code).lower() not in "iks" and all(
+            ord(ch) <= _Z3_ALPHABET_MAX for ch in python_fold_closure(chr(code))
+        )
+
     for op, value in pattern:
-        if op is sc.LITERAL and value <= _Z3_ALPHABET_MAX:
+        if op is sc.LITERAL and bounded_literal(value):
             continue
         if op is sc.CATEGORY and value in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE):
             continue
         if op is sc.IN and all(
-            (member is sc.LITERAL and arg <= _Z3_ALPHABET_MAX)
-            or (member is sc.RANGE and arg[1] <= _Z3_ALPHABET_MAX)
+            (member is sc.LITERAL and bounded_literal(arg))
+            or (member is sc.RANGE and arg[1] <= _Z3_ALPHABET_MAX
+                and (not ignorecase or all(bounded_literal(code) for code in range(arg[0], arg[1] + 1))))
             or (member is sc.CATEGORY and arg in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE))
             for member, arg in value
         ):
             continue
-        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _decimal_fullmatch_body(value[2]):
+        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _decimal_fullmatch_body(value[2], ignorecase):
             continue
-        if op is sc.BRANCH and all(_decimal_fullmatch_body(branch) for branch in value[1]):
+        if op is sc.BRANCH and all(_decimal_fullmatch_body(branch, ignorecase) for branch in value[1]):
             continue
         if (
             op is sc.SUBPATTERN
             and len(value) == 4
             and not (value[1] or value[2])
-            and _decimal_fullmatch_body(value[3])
+            and _decimal_fullmatch_body(value[3], ignorecase)
         ):
             continue
         return False
     return True
 
 
-def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str) -> bool:
+def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str, ignorecase: bool = False) -> bool:
     """Require a positive body without a wrapper over unrestricted text."""
     if call_kind == "fullmatch":
-        return _decimal_fullmatch_body(pattern)
+        return _decimal_fullmatch_body(pattern, ignorecase)
     if call_kind not in ("search", "match") or len(pattern) < 3:
         return False
     if pattern[0] not in ((sc.AT, sc.AT_BEGINNING), (sc.AT, sc.AT_BEGINNING_STRING)):
         return False
     if pattern[-1] not in ((sc.AT, sc.AT_END), (sc.AT, sc.AT_END_STRING)):
         return False
-    return _decimal_fullmatch_body(pattern[1:-1])
+    return _decimal_fullmatch_body(pattern[1:-1], ignorecase)
 
 
 def compile_py_re(
@@ -154,8 +166,8 @@ def compile_py_re(
             exact_unicode_decimal=(
                 allow_exact_unicode_decimal
                 and sys.implementation.name == "cpython"
-                and not (ascii_only or ignorecase)
-                and _decimal_closed_body(parsed, call_kind)
+                and not ascii_only
+                and _decimal_closed_body(parsed, call_kind, ignorecase)
             ),
         )
         body, meta = _translate(parsed, ctx)

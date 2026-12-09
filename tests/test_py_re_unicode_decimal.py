@@ -79,7 +79,7 @@ def test_top_level_anchored_unicode_decimal_matches_cpython(call_kind, start, en
         (r"^\d.$", "", "search"),
         (r"^\d[^x-z]$", "", "search"),
         (r"^\d\U00030000$", "", "search"),
-        (r"^\d$", "i", "search"),
+        (r"^\d", "i", "search"),
         (r"\d", "", "match"),
         (r"\d", "", "substitution"),
         (r"\d", "", "exec"),
@@ -90,7 +90,9 @@ def test_top_level_anchored_unicode_decimal_matches_cpython(call_kind, start, en
         (r"\d[^x-z]", "", "fullmatch"),
         (r"\d\w", "", "fullmatch"),
         (r"\d(?a:x)", "", "fullmatch"),
-        (r"\dx", "i", "fullmatch"),
+        (r"\d\u00e9", "i", "fullmatch"),
+        (r"\dI", "i", "fullmatch"),
+        (r"\d[A-Z]", "i", "fullmatch"),
         (r"\d\U00030000", "", "fullmatch"),
         (r"\d[\U0002FFFF-\U00030000]", "", "fullmatch"),
     ],
@@ -100,6 +102,27 @@ def test_unicode_decimal_composites_outside_exact_scope(pattern, flags, call_kin
     assert cr.mirror_exact is False
     assert "unicode-decimal" in cr.meta["inexact_reasons"]
     assert "unicode_decimal_alphabet_max" not in cr.meta
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    [
+        r"\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?",
+        r"(?P<hour>0?[1-9]|1[0-2])(?::(?P<minute>[0-5]\d))?\s*(?P<period>a\.?m\.?|p\.?m\.?)",
+    ],
+)
+def test_openmed_ignorecase_decimal_fullmatches(pattern):
+    cr = compiler.compile_pattern(pattern, "i", "py_re", "fullmatch")
+    assert cr.mirror_exact is True
+    samples = (
+        "2024-12-09T10:30Z", "\U00000662\U00000660\U00000662\U00000664-\U00000661\U00000662-\U00000660\U00000669t\U00000661\U00000660:\U00000663\U00000660z",
+        "\U0001d7da\U0001d7d8\U0001d7da\U0001d7dc-\U0001d7d9\U0001d7da-\U0001d7d8\U0001d7e1T\U0001d7d9\U0001d7d8:\U0001d7db\U0001d7d8Z", "2024-12-09T10:30Zx",
+        "9:30 AM", "\U00000669:\U00000663\U00000660 am", "\U0001d7e1:\U0001d7db\U0001d7d8 p.m.", "9:30 A.M.x",
+    )
+    for sample in samples:
+        observed = z3.simplify(z3.InRe(z3.StringVal(sample), cr.mirror))
+        assert z3.is_true(observed) or z3.is_false(observed)
+        assert z3.is_true(observed) == bool(re.fullmatch(pattern, sample, re.IGNORECASE))
 
 
 def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch):
