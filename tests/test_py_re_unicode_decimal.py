@@ -140,7 +140,7 @@ def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch)
 def test_explicit_outer_anchors_preserve_decimal_fullmatch(pattern):
     result = compiler.compile_pattern(pattern, "", "py_re", "fullmatch")
     assert result.mirror_exact is True
-    for sample in ("2", "٢", "𝟚", "2\n", "٢\n", "x2", "", "22"):
+    for sample in ("2", "٢", "\U0001d7da", "2\n", "٢\n", "x2", "", "22"):
         membership = z3.simplify(z3.InRe(z3.StringVal(sample), result.mirror))
         assert z3.is_true(membership) or z3.is_false(membership)
         assert z3.is_true(membership) == bool(re.fullmatch(pattern, sample))
