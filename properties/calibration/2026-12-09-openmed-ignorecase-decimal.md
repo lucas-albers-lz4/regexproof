@@ -13,7 +13,7 @@ The grammar of each declaration is positive and consumes the whole input. Its on
 
 The scan **refuted** the broader claim that every ASCII literal has an exact compiler fold: the current helper omits native `İ` and `ı` for `I/i`, Kelvin sign for `K/k`, and long s for `S/s`. The narrow gate excludes these atoms, including ranges containing them; non-ASCII case-folded literals remain inexact. Search, prefix match, substitution, negation, and unrestricted wrappers remain outside this exact-decimal extension. This is a compiler mirror result, not a product property or a capture-equivalence proof.
 
-Local commands: `pytest -q tests/test_py_re_unicode_decimal.py` (35 passed, pinned CPython 3.12/Z3 5.0.0; broader focused suite 85 passed with `GOCACHE=/tmp/rp-go-build`); `ruff check regexproof/compiler/py_re.py tests/test_py_re_unicode_decimal.py` (passed). Frozen inventories have not been regenerated; their site IDs and search call kinds remain the baseline.
+Local commands: `pytest -q tests/test_py_re_unicode_decimal.py` (36 passed, pinned CPython 3.12/Z3 5.0.0; broader focused suite 86 passed with `GOCACHE=/tmp/rp-go-build`); `ruff check regexproof/compiler/py_re.py tests/test_py_re_unicode_decimal.py` (passed). Frozen inventories have not been regenerated; their site IDs and search call kinds remain the baseline.
 
 ## Frozen inventory recompile
 

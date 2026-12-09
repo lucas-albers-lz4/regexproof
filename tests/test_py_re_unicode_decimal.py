@@ -9,6 +9,7 @@ import pytest
 import z3
 
 import regexproof.compiler as compiler
+from regexproof.compiler.fold import python_fold_closure
 
 
 def test_unicode_decimal_character_language_matches_cpython():
@@ -123,6 +124,13 @@ def test_openmed_ignorecase_decimal_fullmatches(pattern):
         observed = z3.simplify(z3.InRe(z3.StringVal(sample), cr.mirror))
         assert z3.is_true(observed) or z3.is_false(observed)
         assert z3.is_true(observed) == bool(re.fullmatch(pattern, sample, re.IGNORECASE))
+
+
+def test_openmed_casefold_atoms_against_native_cpython():
+    alphabet = "".join(map(chr, range(sys.maxunicode + 1)))
+    for char in "TZamp":
+        native = {match.group() for match in re.finditer(re.escape(char), alphabet, re.IGNORECASE)}
+        assert native == python_fold_closure(char)
 
 
 def test_unicode_decimal_cache_key_includes_python_engine(tmp_path, monkeypatch):
