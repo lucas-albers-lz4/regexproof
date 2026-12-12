@@ -120,15 +120,20 @@ def _decimal_fullmatch_body(pattern: sre_parse.SubPattern, ignorecase: bool = Fa
 
 def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str, ignorecase: bool = False) -> bool:
     """Require a positive body without a wrapper over unrestricted text."""
-    if call_kind == "fullmatch":
-        return _decimal_fullmatch_body(pattern, ignorecase)
-    if call_kind not in ("search", "match") or len(pattern) < 3:
+    starts_at_input = bool(pattern) and pattern[0] in (
+        (sc.AT, sc.AT_BEGINNING), (sc.AT, sc.AT_BEGINNING_STRING)
+    )
+    ends_at_input = bool(pattern) and pattern[-1] in (
+        (sc.AT, sc.AT_END), (sc.AT, sc.AT_END_STRING)
+    )
+    if call_kind != "fullmatch" and (
+        call_kind not in ("search", "match") or not (starts_at_input and ends_at_input)
+    ):
         return False
-    if pattern[0] not in ((sc.AT, sc.AT_BEGINNING), (sc.AT, sc.AT_BEGINNING_STRING)):
-        return False
-    if pattern[-1] not in ((sc.AT, sc.AT_END), (sc.AT, sc.AT_END_STRING)):
-        return False
-    return _decimal_fullmatch_body(pattern[1:-1], ignorecase)
+    # Fullmatch already requires both input edges. Strip only the
+    # redundant outer anchors for the positive-atom eligibility check.
+    body = pattern[int(starts_at_input) : len(pattern) - int(ends_at_input)]
+    return _decimal_fullmatch_body(body, ignorecase)
 
 
 def compile_py_re(
