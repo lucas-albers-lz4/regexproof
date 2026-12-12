@@ -112,6 +112,13 @@ outside input to a Z3 string. CPython minor and Unicode database versions
 participate in the mirror cache key. Calls with unrestricted text padding,
 internal assertions, complements and case folding retain their approximation gates.
 
+Unflagged ECMA membership can lower the positive pairs `[\s\S]` and `[\w\W]`,
+in either order, to the full ASCII character range U+0000–U+007F. This path
+requires ASCII input, a successful original-pattern regexpp parse, and source
+whose escapes and quantifiers the shared parser can interpret. It applies to
+ordinary `search`, `match`, and `fullmatch` mirrors. Capture results, replacement
+output, and flagged expressions stay outside this admission path.
+
 Go can lower `\D`, `\S`, and `\W` inside positive character classes on
 the ASCII input domain. This path uses the original Go pattern for native
 syntax validation and complements the Go shorthand over U+0000–U+007F.
