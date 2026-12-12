@@ -13,7 +13,7 @@ from regexproof.groundtruth.adapters import ReplayVerdict, replay_batch
     ("pattern", "flags"),
     [
         (r"\.tag(?:$|[?#/])", "i"),
-        (r"tag(?:[?#/]|$)", ""),
+        (r"tag(?:$|[?#/])", ""),
         (r"tag(?:[?#/]|$|:)", "i"),
         (r"\.tag(?:$|\s)", "i"),
     ],
@@ -113,3 +113,10 @@ def test_terminal_search_cache_preserves_metadata(tmp_path):
     assert cached.mirror.eq(compiled.mirror)
     assert not compile_pattern(source, "i", domain="unicode", **options).encodable
     assert stats == {"hits": 1, "misses": 2}
+
+
+@pytest.mark.parametrize("source", [r"x(?:a|$)", r"x(?:a|b|$)"])
+def test_eof_last_preserves_a1b_metadata(source):
+    result = compile_pattern(source, "", "ecma", "search")
+    assert result.mirror_exact is True
+    assert "a1b_suffix_bound=128" in result.declared_domain

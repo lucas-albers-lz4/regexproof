@@ -154,6 +154,10 @@ function terminalSearchShape(pattern) {
     (node) => node.type === "Assertion" && node.kind === "end",
   );
   if (ends.length !== 1) return null;
+  // The established A1B path owns D|$ and D1|D2|$ with bounded metadata.
+  // The measured terminal shapes place EOF first or between delimiters.
+  if (branches.length === 2 && branches[0][0] !== ends[0]) return null;
+  if (branches.length === 3 && branches[1][0] !== ends[0]) return null;
   const delimiters = branches.map((branch) => branch[0]).filter((node) => node !== ends[0]);
   if (delimiters.some((node) => !["Character", "CharacterClass", "CharacterSet"].includes(node.type))) return null;
   if (delimiters.some((node) => node.type === "CharacterSet" && (node.kind !== "space" || node.negate))) return null;
