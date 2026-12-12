@@ -132,6 +132,46 @@ function structureReport(pattern) {
     top_level_alternation: pattern.alternatives.length > 1,
     root_search_edge_anchors:
       (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
+    prefix_search: prefixSearchShape(pattern),
+  };
+}
+
+// A single root branch may start with (?:^|D), where D consumes exactly one
+// character. Keep line-delimiter and capture consumers outside this Boolean
+// slice. Report AST slices only; the compiler independently compiles both
+// slices as bare languages. No other assertions may occur in this shape.
+function prefixSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  const group = elements[0];
+  if (group?.type !== "Group" || group.alternatives.length !== 2) return null;
+  const start = group.alternatives[0].elements;
+  const delimiter = group.alternatives[1].elements;
+  if (start.length !== 1 || start[0].type !== "Assertion" || start[0].kind !== "start") return null;
+  if (delimiter.length !== 1 || !["Character", "CharacterClass"].includes(delimiter[0].type)) return null;
+  if (delimiter[0].type === "Character" && [10, 13, 0x2028, 0x2029].includes(delimiter[0].value)) return null;
+  const trailing = elements.at(-1);
+  const strictEnd = trailing?.type === "Assertion" && trailing.kind === "end";
+  const body = elements.slice(1, strictEnd ? -1 : undefined);
+  if (body.length === 0) return null;
+  let otherAnchor = false;
+  let capture = false;
+  visitRegExpAST(pattern, {
+    onAssertionEnter(node) {
+      if ((node.kind === "start" || node.kind === "end")
+        && node !== start[0] && !(strictEnd && node === trailing)) {
+        otherAnchor = true;
+      }
+    },
+    onCapturingGroupEnter() {
+      capture = true;
+    },
+  });
+  if (otherAnchor || capture) return null;
+  return {
+    delimiter: delimiter[0].raw,
+    body: body.map((node) => node.raw).join(""),
+    strict_end: strictEnd,
   };
 }
 
