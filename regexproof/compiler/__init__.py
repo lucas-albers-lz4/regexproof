@@ -309,19 +309,6 @@ def compile_pattern(
             )
             if paired.mirror_exact is True:
                 return finish(paired)
-        # A1B intercepts some terminal `|$)` sources before regexpp can
-        # certify the separate capture-free EOF/delimiter shape.
-        if (
-            dialect == "ecma" and domain == "ascii" and flags in {"", "i"}
-            and call_kind == "search" and pattern.endswith(")")
-            and "(?:" in pattern and ("|$" in pattern or "$|" in pattern)
-        ):
-            terminal = _compile_dialect(
-                pattern, flags, dialect, call_kind,
-                max_length=max_length, domain=domain,
-            )
-            if terminal.mirror_exact is True:
-                return finish(terminal)
         special = try_compile_trailing_alt_dollar(
             pattern,
             flags,
