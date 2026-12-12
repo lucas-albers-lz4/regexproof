@@ -1,90 +1,26 @@
-# Working gracefully with CodeRabbit
+# CodeRabbit reviews
 
-This repo runs CodeRabbit as an automated PR reviewer. The protocol below keeps
-review cycles efficient — one coherent review round over a stable diff, no
-fragmented re-reviews, no findings landing after the gate was declared green.
+CodeRabbit is an advisory reviewer. Merge once required CI and the
+applicable reviewer gates pass. An absent, skipped, rate-limited, pending,
+or unpublished CodeRabbit review does not delay pushing fixes, marking a
+PR ready, or merging it.
 
-## How the repo is configured
+## Using the bot
 
-`.coderabbit.yaml` sets `auto_review.drafts: false`. Consequences:
+Automatic reviews skip drafts because `.coderabbit.yaml` sets
+`auto_review.drafts: false`. Marking a PR ready makes it eligible for
+automatic review. You can request an optional review on a draft or ready
+PR with `@coderabbitai review`, or ask for a full rerun with
+`@coderabbitai full review`. Both use the plan's rolling review allowance.
+Use `@coderabbitai rate limit` if you need to check that allowance.
 
-- **Draft PRs are never automatically reviewed.** Marking the PR **Ready for
-  review** makes it *eligible* for automatic review — it does not guarantee a
-  run when auto-review is paused or the shared review allowance is exhausted.
-- `auto_incremental_review` stays on: every eligible push to a reviewed PR
-  starts a new incremental round covering the commits since the last review
-  (skipped while auto-review is paused or when the plan/rate limit is hit).
-- Manual commands can be used as manual triggers, even on drafts and
-  regardless of auto-review configuration, but they consume the same plan/rate-limit
-  allowance as automatic reviews and are subject to availability:
-  - `@coderabbitai review` — incremental review on demand
-  - `@coderabbitai full review` — full re-review from scratch
-  - `@coderabbitai pause` / `@coderabbitai resume` — stop / restart auto-reviews
-    (auto-pause kicks in after many reviewed commits)
+## Triaging feedback
 
-## The 4 rules
-
-1. **Keep a non-trivial PR in draft until the pre-ready gate is clean.**
-   Push everything, then mark Ready. **Cursor non-trivial:** that gate is
-   **CI green** on the same head, then Luna then Bugbot
-   (`.cursor/rules/pr-bugbot-before-merge.mdc`). **Cursor trivial:** skip
-   Luna/Bugbot; merge after CI green; do not wait for CodeRabbit.
-   **Hermes:** skip Bugbot / Security Review / Cursor model slugs; use
-   Hermes luna/standard-development.
-   A single review over a stable diff is better than three incremental
-   rounds over a moving one — cross-file consistency findings only surface
-   on a complete PR. Do not leave a finished PR in draft: auto-review skips
-   drafts.
-
-2. **After any trigger (marking ready, pushing a fix, `@coderabbitai review`),
-   wait for the round to complete before touching the branch.** CodeRabbit
-   takes ~5–10 min to write a round. The completion signal: record the trigger
-   head SHA and the last CodeRabbit review ID, then poll `pulls/<n>/reviews`
-   until a NEW `COMMENTED` submission from `coderabbitai[bot]` appears with
-   `submitted_at` after your trigger and `commit_id` matching the trigger head
-   — all inline comments of that round land atomically with it, and the
-   walkthrough comment's `updated_at` catches up moments later. Do not accept
-   a human review or an older/stale submission as the completion signal.
-   **Rate limit is a terminal state, not a wait state:** if the bot posts a
-   rate-limit comment and the `Review rate limited` check passes, the trigger
-   head was NOT reviewed — mark it unreviewed and retry `@coderabbitai review`
-   when quota is available instead of polling for a `COMMENTED` submission.
-
-3. **Batch all fixes into ONE push, then wait again.** Each eligible push can
-   spawn a new incremental round (skipped while auto-review is paused or the
-   plan/rate limit is hit). Pushing mid-round fragments the review and can
-   trip auto-pause. Fix → push → wait for the next round → repeat until a
-   round returns no actionable comments. If auto-review is paused, use
-   `@coderabbitai review` (or `@coderabbitai full review` after many rounds)
-   to trigger the round manually.
-
-4. **Declare the gate green only after the last round has fully landed.**
-   For CodeRabbit: check that every finding from the latest round carries a
-   resolution marker (`✅ Addressed in commit <sha>` /
-   `✅ Confirmed as addressed` / `✅ Review thread resolved` / withdrawal) and
-   that no newer review submission exists for your head. **Cursor
-   non-trivial:** Bugbot already ran while the PR was draft
-   (`.cursor/rules/pr-bugbot-before-merge.mdc`). Re-run Luna + Bugbot after
-   a CodeRabbit fix **only after a non-nit push** (any push that would be
-   non-trivial as its own PR; definition in that rule); skip for trivial
-   nits/docs. **Cursor trivial:** Bugbot did not run; do not require it.
-   **Hermes:** do not require Bugbot. Do not merge non-trivial PRs with
-   unresolved Bugbot findings (Cursor) or untriaged `CONFIRMED` comments.
-   Marking the CodeRabbit gate green while a round is still writing is how
-   findings end up landing *after* "all addressed".
-
-## Working from agent tooling (Hermes / Cursor)
-
-When an agent drives the fix loop:
-
-- Trigger the review, then **poll** — do not time-box with a guess. Check
-  `pulls/<n>/reviews` for a new submission before starting any fix.
-- Do not auto-push per-finding as the bot posts comments. Collect the full
-  round, fix in one batch, push once.
-- After the push, re-fetch `pulls/<n>/reviews` + `pulls/<n>/comments` and diff
-  the finding set against the previous round — the bot can open a NEW round
-  with refined findings, not just `Addressed` markers on old ones.
-- Rate limits are plan-specific rolling allowances (e.g. Free 1/hr, Pro 5/hr,
-  Pro+ 10/hr — check the plan's limits). They apply to automatic and manual
-  triggers alike; check remaining quota with `@coderabbitai rate limit` and
-  prefer batching over `@coderabbitai review` spam.
+- Verify available findings against the current diff and batch valid fixes
+  when practical. Rerun the required CI and reviewer gates for changes
+  according to their own rules.
+- If you need to attribute a published bot review to a revision, compare
+  its `commit_id` from `pulls/<n>/reviews` with the PR head SHA.
+- The [Cursor review cycle](../.cursor/rules/pr-bugbot-before-merge.mdc)
+  defines Luna and Bugbot requirements for Cursor sessions. Hermes uses
+  CI and its luna/standard-development review.
