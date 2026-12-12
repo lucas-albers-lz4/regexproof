@@ -36,6 +36,14 @@ _ASCII_CLASS_SOURCE = re.compile(
     r"(?:[^\\]|\\(?:[dDwWsSntr\\.^$*+?()[\]{}|]|x[0-9a-fA-F]{2}))*"
 )
 
+# Go treats leading-zero counts as literal text, and allows a literal "]"
+# as the first class member. Keep the new path within the shared grammar.
+_REPEAT_COUNT = r"(?:0|[1-9][0-9]*)"
+_ASCII_LEADING_I_SOURCE = re.compile(
+    rf"(?:[^\\[{{}}]|\[(?!\^?\])|\{{{_REPEAT_COUNT}(?:,{_REPEAT_COUNT}?)?\}}|"
+    r"\\(?:[dDwWsSntr\\.^$*+?()[\]{}|]|x[0-7][0-9a-fA-F]))*"
+)
+
 _START_OR_LITERAL = re.compile(
     r"\(\?:\^\|([^\\.^$*+?()\[\]{}|]|\\[\\.^$*+?()\[\]{}|])\)"
 )
@@ -179,6 +187,7 @@ def compile_re2(
     max_length: int = DEFAULT_MAX_LENGTH,
     allow_ascii_complemented_classes: bool = False,
     allow_ascii_prefix_alternative: bool = False,
+    allow_ascii_leading_ignorecase: bool = False,
 ) -> CompileResult:
     """Compile a Go-RE2 pattern to a Z3 mirror.
 
@@ -215,6 +224,42 @@ def compile_re2(
         fold_fn=re2_fold_closure,
         case_fold_fn=re2_fold_closure,
     )
+    if (
+        allow_ascii_leading_ignorecase
+        and not flags
+        and call_kind == "search"
+        and len(pattern) <= max_length
+        and pattern.startswith("(?i)")
+        and pattern.isascii()
+        and "\x00" not in pattern
+        and "[:" not in pattern
+    ):
+        body = pattern[len("(?i)") :]
+        if _ASCII_LEADING_I_SOURCE.fullmatch(body) is not None:
+            def validate_leading_ignorecase(_body: str, _flags: str) -> None:
+                gate = parse_with_helper(pattern)
+                _raise_from_gate(gate)
+                if gate.get("ok") is not True:
+                    raise Unencodable("parse-error")
+
+            # The leading directive covers the entire Go expression. Lower
+            # its body with the existing i fold, retaining source and flags
+            # for consumers that replay or index the original expression.
+            compiled = compile_dialect_template(
+                body,
+                "i",
+                call_kind,
+                spec=replace(
+                    spec,
+                    strip_fn=None,
+                    helper_gate_fn=validate_leading_ignorecase,
+                    parse_kwargs={"allow_scoped_i": False},
+                ),
+                max_length=max_length,
+            )
+            if not compiled.encodable or compiled.mirror_exact is True:
+                return replace(compiled, pattern=pattern, flags=flags)
+
     result = compile_dialect_template(
         pattern, flags, call_kind, spec=spec, max_length=max_length
     )

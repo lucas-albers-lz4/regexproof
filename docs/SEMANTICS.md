@@ -125,6 +125,14 @@ syntax validation and complements the Go shorthand over U+0000–U+007F.
 Folded classes and expressions with unsupported escape or POSIX class
 syntax remain outside this admission path.
 
+Go boolean search can lower one leading `(?i)` directive for ASCII input
+and supported ASCII pattern atoms. The compiler validates the original
+expression with Go and applies case folding to the body while retaining
+the original source and flags. The ordinary search wrapper retains Go's
+strict end-of-input `$` behavior. Additional inline modes, Unicode atoms,
+word assertions, ambiguous literal braces, and syntax outside the shared
+parser remain outside this path.
+
 **verified-finding: VF-006** — Unicode-aware Python classes vs ASCII Z3
 mirrors can yield false safety (`\b`) or false findings (`\d`). Declare
 `input_domain` and use `--require-domain` when proving ASCII-only boundaries.
