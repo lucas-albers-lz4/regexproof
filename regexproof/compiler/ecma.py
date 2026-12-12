@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -24,6 +25,16 @@ JS_TERMINATORS = frozenset(["\n", "\r", "\u2028", "\u2029"])
 _ECMA_SPACE_CHARS = " \t\n\r\f\v\u00a0\u2028\u2029"
 DEFAULT_MAX_LENGTH = 256
 HELPER_TIMEOUT_S = 30
+
+# regexpp validates ECMA syntax. The shared parser must also agree with its
+# interpretation of the surrounding pattern before admitting a new mirror.
+# Restrict escapes to their shared meanings, omit word assertions, and avoid
+# legacy shorthand-as-range syntax and ambiguous literal braces.
+_ASCII_PAIR_SOURCE = re.compile(
+    r"(?:[^\\{}]|\{[0-9]+(?:,[0-9]*)?\}|"
+    r"\\(?:[dDwWsS](?!-)|[ntr\\/.^$*+?()[\]{}|\-]|"
+    r"x[0-7][0-9a-fA-F]|u00[0-7][0-9a-fA-F]))*"
+)
 
 
 def _run_regexpp(pattern: str, flags: str) -> dict:
@@ -71,6 +82,7 @@ def compile_ecma(
     call_kind: str = "search",
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
+    allow_ascii_complement_pairs: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
     flags = "".join(sorted(set(flags)))
@@ -124,6 +136,14 @@ def compile_ecma(
             call_kind=call_kind,
             allow_ascii_word_boundary=True,
             space_codes=space_codes_from_chars(_ECMA_SPACE_CHARS),
+            allow_ascii_complement_pairs=(
+                allow_ascii_complement_pairs
+                and not flags
+                and call_kind in {"search", "match", "fullmatch"}
+                and gate.get("ok") is True
+                and pattern.isascii()
+                and _ASCII_PAIR_SOURCE.fullmatch(pattern) is not None
+            ),
         )
         # C1 (luna re-gate 7): respect a lowering-level mirror_exact verdict
         # (mixed \b alternations set False) — the entry defaults True.

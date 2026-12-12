@@ -64,6 +64,7 @@ def _compile_dialect(
     max_length: int,
     domain: str = "ascii",
     allow_exact_unicode_decimal: bool = True,
+    allow_ascii_ecma_complement_pairs: bool = True,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
@@ -77,7 +78,13 @@ def _compile_dialect(
         from regexproof.compiler.ecma import compile_ecma
 
         return compile_ecma(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_ascii_complement_pairs=(
+                allow_ascii_ecma_complement_pairs and domain == "ascii"
+            ),
         )
     if dialect == "re2":
         from regexproof.compiler.re2 import compile_re2
@@ -168,9 +175,11 @@ def compile_pattern(
 
     def compile_bare(pat: str, fl: str, dia: str, ck: str) -> CompileResult:
         # Composite branches use fullmatch to build bodies even for searches.
+        # Keep certifications that require the original source and call kind off.
         return _compile_dialect(
             pat, fl, dia, ck, max_length=max_length, domain=domain,
             allow_exact_unicode_decimal=False,
+            allow_ascii_ecma_complement_pairs=False,
         )
 
     try:

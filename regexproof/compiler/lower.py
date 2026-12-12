@@ -52,6 +52,7 @@ class LowerCtx:
     allow_ascii_word_boundary: bool
     space_codes: frozenset[int]
     allow_ascii_complemented_classes: bool
+    allow_ascii_complement_pairs: bool
 
 
 def lower(
@@ -68,6 +69,7 @@ def lower(
     allow_ascii_word_boundary: bool = False,
     space_codes: frozenset[int] | None = None,
     allow_ascii_complemented_classes: bool = False,
+    allow_ascii_complement_pairs: bool = False,
 ):
     """Lower AST to Z3.
 
@@ -96,6 +98,7 @@ def lower(
         allow_ascii_word_boundary=allow_ascii_word_boundary,
         space_codes=scodes,
         allow_ascii_complemented_classes=allow_ascii_complemented_classes,
+        allow_ascii_complement_pairs=allow_ascii_complement_pairs,
     )
     body = _lower_node(node, ctx, meta, at_start=True, at_end=True)
     if meta["has_internal_anchor"]:
@@ -254,6 +257,7 @@ def _lower_node(node, ctx: LowerCtx, meta, *, at_start, at_end):
             ctx.word,
             space_codes=ctx.space_codes,
             allow_ascii_complemented_classes=ctx.allow_ascii_complemented_classes,
+            allow_ascii_complement_pairs=ctx.allow_ascii_complement_pairs,
         )
     if isinstance(node, sp.Anchor):
         if node.kind == "start":
@@ -433,7 +437,15 @@ def _class(
     *,
     space_codes=_SPACE_CODES,
     allow_ascii_complemented_classes=False,
+    allow_ascii_complement_pairs=False,
 ):
+    if allow_ascii_complement_pairs and not node.negate and tuple(node.chars) in {
+        (r"\s", r"\S"),
+        (r"\S", r"\s"),
+        (r"\w", r"\W"),
+        (r"\W", r"\w"),
+    }:
+        return Range(chr(0), chr(127))
     if node.negate:
         forbidden: set[int] = set()
         for item in node.chars:
