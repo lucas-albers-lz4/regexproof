@@ -220,16 +220,18 @@ _TRAILING_ALT = [
 for dialect in ("py_re", "ecma", "re2", "pcre"):
     for pat, ck, acc, rej in _TRAILING_ALT:
         _add(dialect, pat, "", ck, acc, rej)
-    _add(
-        dialect,
-        r"^a|b",
-        "",
-        "search",
-        [],
-        [],
-        category="reject",
-        expect_unencodable="per-alternative-anchor",
-    )
+    if dialect != "ecma":
+        _add(
+            dialect,
+            r"^a|b",
+            "",
+            "search",
+            [],
+            [],
+            category="reject",
+            expect_unencodable="per-alternative-anchor",
+        )
+_add("ecma", r"^a|b", "", "search", ["ax", "xb"], ["", "xa"])
 
 # --- caret-in-X ^X(?:R|$) (#103) ---
 _CARET_IN_X = [

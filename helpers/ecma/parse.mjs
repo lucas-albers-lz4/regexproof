@@ -4,7 +4,7 @@
  * Usage: node parse.mjs <pattern> <flags>
  * Prints JSON {ok, ast_type} or {ok:false, error, unencodable_reason}.
  */
-import { parseRegExpLiteral } from "regexpp";
+import { parseRegExpLiteral, visitRegExpAST } from "regexpp";
 
 const pattern = process.argv[2] ?? "";
 const flags = process.argv[3] ?? "";
@@ -129,5 +129,28 @@ function structureReport(pattern) {
       };
     }),
     top_level_alternation: pattern.alternatives.length > 1,
+    root_search_edge_anchors: hasOnlyRootSearchEdgeAnchors(pattern),
   };
+}
+
+function hasOnlyRootSearchEdgeAnchors(pattern) {
+  if (pattern.alternatives.length < 2) return false;
+  const edges = new Set();
+  for (const { elements } of pattern.alternatives) {
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    if (first?.type === "Assertion" && first.kind === "start") edges.add(first);
+    if (last?.type === "Assertion" && last.kind === "end") edges.add(last);
+  }
+  if (!edges.size) return false;
+
+  let onlyEdges = true;
+  visitRegExpAST(pattern, {
+    onAssertionEnter(node) {
+      if ((node.kind === "start" || node.kind === "end") && !edges.has(node)) {
+        onlyEdges = false;
+      }
+    },
+  });
+  return onlyEdges;
 }

@@ -18,9 +18,13 @@ def _membership(mirror, s: str) -> bool:
     return solver.check() == sat
 
 
-def test_per_alternative_anchor_rejected_not_hoisted():
+def test_per_alternative_anchor_never_hoisted():
     """^a|b must never silently compile as ^(a|b) under search."""
-    for dialect in ("ecma", "pcre", "re2"):
+    ecma = compile_pattern("^a|b", "", "ecma", "search")
+    assert ecma.mirror_exact is True
+    assert _membership(ecma.mirror, "xb")
+    assert not _membership(ecma.mirror, "xa")
+    for dialect in ("pcre", "re2"):
         cr = compile_pattern("^a|b", "", dialect, "search")
         assert not cr.encodable, dialect
         assert cr.unencodable_reason == "per-alternative-anchor", (

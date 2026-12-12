@@ -13,12 +13,13 @@ from regexproof.compiler.base import (
     CompileResult,
     Unencodable,
     add_compiler_meta,
+    composite_meta,
     helper_gate_missing,
 )
 from regexproof.compiler.fold import js_nonsu_fold_closure
 from regexproof.compiler.lower import lower, space_codes_from_chars
 from regexproof.compiler.pcre_strip import strip_language_transparent
-from regexproof.compiler.simple_parse import parse_pattern
+from regexproof.compiler.simple_parse import Alt, parse_pattern
 
 HELPER = Path(__file__).resolve().parents[2] / "helpers" / "ecma"
 JS_TERMINATORS = frozenset(["\n", "\r", "\u2028", "\u2029"])
@@ -30,7 +31,7 @@ HELPER_TIMEOUT_S = 30
 # interpretation of the surrounding pattern before admitting a new mirror.
 # Restrict escapes to their shared meanings, omit word assertions, and avoid
 # legacy shorthand-as-range syntax and ambiguous literal braces.
-_ASCII_PAIR_SOURCE = re.compile(
+_ASCII_SHARED_SOURCE = re.compile(
     r"(?:[^\\{}]|\{[0-9]+(?:,[0-9]*)?\}|"
     r"\\(?:[dDwWsS](?!-)|[ntr\\/.^$*+?()[\]{}|\-]|"
     r"x[0-7][0-9a-fA-F]|u00[0-7][0-9a-fA-F]))*"
@@ -76,6 +77,40 @@ def _raise_from_gate(gate: dict) -> None:
     raise Unencodable("parse-error")
 
 
+def _lower_root_search(ast, structure, lower_options):
+    """Union the independently search-wrapped languages of native root branches."""
+    native_branches = structure.get("alternatives", ())
+    if (
+        not isinstance(ast, Alt)
+        or structure.get("root_search_edge_anchors") is not True
+        or len(native_branches) != len(ast.items)
+    ):
+        raise Unencodable("per-alternative-anchor")
+
+    mirrors = []
+    metas = []
+    for branch, native in zip(ast.items, native_branches, strict=True):
+        mirror, meta = lower(branch, **lower_options)
+        if (
+            meta["leading_caret"] != bool(native.get("leading_anchor"))
+            or meta["trailing_dollar"] != bool(native.get("trailing_anchor"))
+            or meta["word_boundary_wrap"]
+            or meta.get("mirror_exact", True) is not True
+        ):
+            raise Unencodable("per-alternative-anchor")
+        mirrors.append(mirror)
+        metas.append(meta)
+
+    meta = composite_meta(
+        leading_caret=all(branch["leading_caret"] for branch in metas),
+        trailing_dollar=all(branch["trailing_dollar"] for branch in metas),
+        word_boundary_wrap=False,
+        wrap_kind="search",
+        mirror_exact=True,
+    )
+    return Union(*mirrors), meta
+
+
 def compile_ecma(
     pattern: str,
     flags: str = "",
@@ -83,6 +118,7 @@ def compile_ecma(
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
     allow_ascii_complement_pairs: bool = False,
+    allow_ascii_root_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
     flags = "".join(sorted(set(flags)))
@@ -124,8 +160,15 @@ def compile_ecma(
             raise Unencodable("parse-error")
         ignorecase = "i" in flags
         fold = js_nonsu_fold_closure if ignorecase else None
-        mirror, meta = lower(
-            ast,
+        shared_ascii_source = (
+            (allow_ascii_complement_pairs or allow_ascii_root_search)
+            and not flags
+            and call_kind in {"search", "match", "fullmatch"}
+            and gate.get("ok") is True
+            and pattern.isascii()
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
+        lower_options = dict(
             fold=fold,
             case_fold=js_nonsu_fold_closure,
             dot_terminators=JS_TERMINATORS,
@@ -137,14 +180,23 @@ def compile_ecma(
             allow_ascii_word_boundary=True,
             space_codes=space_codes_from_chars(_ECMA_SPACE_CHARS),
             allow_ascii_complement_pairs=(
-                allow_ascii_complement_pairs
-                and not flags
-                and call_kind in {"search", "match", "fullmatch"}
-                and gate.get("ok") is True
-                and pattern.isascii()
-                and _ASCII_PAIR_SOURCE.fullmatch(pattern) is not None
+                allow_ascii_complement_pairs and shared_ascii_source
             ),
         )
+        try:
+            mirror, meta = lower(ast, **lower_options)
+        except Unencodable as exc:
+            if (
+                exc.reason != "per-alternative-anchor"
+                or not allow_ascii_root_search
+                or not shared_ascii_source
+                or call_kind != "search"
+            ):
+                raise
+            try:
+                mirror, meta = _lower_root_search(ast, gate.get("structure", {}), lower_options)
+            except Unencodable:
+                raise exc from None
         # C1 (luna re-gate 7): respect a lowering-level mirror_exact verdict
         # (mixed \b alternations set False) — the entry defaults True.
         add_compiler_meta(meta, mirror_exact=bool(meta.get("mirror_exact", True)))

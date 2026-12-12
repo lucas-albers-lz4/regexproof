@@ -28,7 +28,7 @@ TOYS_ENCODE = [
 ]
 
 REJECT_CONTROLS = [
-    ("^a|b", "search", ("per-alternative-anchor",)),
+    ("(?:^a|b)", "search", ("per-alternative-anchor",)),
     # Mid-pattern $: py_re BRANCH → per-alternative-anchor; others → internal-anchor.
     ("a(?:$|b)c", "search", ("internal-anchor", "per-alternative-anchor")),
     ("(?:^|a)", "search", ("per-alternative-anchor",)),
@@ -149,7 +149,7 @@ def test_gitleaks_boundary_ids_encode(rid_prefix):
 
 def test_fix_wave_caret_alt_still_locked():
     """Regression lock from test_fix_wave_p2 — must not regress."""
-    for dialect in ("re2", "ecma", "pcre", "py_re"):
+    for dialect in ("re2", "pcre", "py_re"):
         cr = compile_pattern("^a|b", dialect=dialect, call_kind="search")
         assert cr.unencodable_reason == "per-alternative-anchor"
 
