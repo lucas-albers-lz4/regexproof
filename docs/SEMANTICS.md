@@ -48,6 +48,12 @@ original regexpp AST must confirm that every anchor is the first `^` or last
 flagged expressions, and result shapes other than Boolean search stay outside
 this path.
 
+ECMA Boolean `search` over ASCII also accepts the single `m` flag when regexpp
+confirms a single root branch with a direct leading `^`, trailing `$`, or both.
+The exact body is wrapped with input or line edges. Under ASCII, `^` can follow
+CR or LF and `$` can precede CR or LF. The resulting language is search-shaped
+even when the source has both assertions.
+
 ## What carries over 1:1 (membership questions)
 
 | Feature | Z3 encoding |
