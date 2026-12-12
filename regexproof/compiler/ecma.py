@@ -150,6 +150,44 @@ def _lower_multiline_search(ast, structure, lower_options):
     )
 
 
+def _lower_prefix_search(structure, *, max_length):
+    """Search an exact body at input start or after one consumed delimiter."""
+    if not isinstance(structure, dict):
+        raise Unencodable("per-alternative-anchor")
+    shape = structure.get("prefix_search")
+    if not isinstance(shape, dict):
+        raise Unencodable("per-alternative-anchor")
+    delimiter = shape.get("delimiter")
+    body = shape.get("body")
+    strict_end = shape.get("strict_end")
+    if not isinstance(delimiter, str) or not delimiter or not isinstance(body, str) or not body:
+        raise Unencodable("per-alternative-anchor")
+    if not isinstance(strict_end, bool):
+        raise Unencodable("per-alternative-anchor")
+
+    def bare(source):
+        result = compile_ecma(
+            source, "", "fullmatch", max_length=max_length,
+            allow_ascii_complement_pairs=True,
+        )
+        if result.mirror_exact is not True or result.fullmatch_shaped is not True:
+            raise Unencodable("per-alternative-anchor")
+        return result.mirror
+
+    delimiter_mirror = bare(delimiter)
+    body_mirror = bare(body)
+    padding = Star(any_char())
+    tail = body_mirror if strict_end else Concat(body_mirror, padding)
+    mirror = Union(tail, Concat(padding, delimiter_mirror, tail))
+    return mirror, composite_meta(
+        leading_caret=False,
+        trailing_dollar=strict_end,
+        word_boundary_wrap=False,
+        wrap_kind="search",
+        mirror_exact=True,
+    )
+
+
 def compile_ecma(
     pattern: str,
     flags: str = "",
@@ -159,6 +197,7 @@ def compile_ecma(
     allow_ascii_complement_pairs: bool = False,
     allow_ascii_root_search: bool = False,
     allow_ascii_multiline_search: bool = False,
+    allow_ascii_prefix_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
     multiline_only = flags == "m"
@@ -215,7 +254,7 @@ def compile_ecma(
         ignorecase = "i" in flags
         fold = js_nonsu_fold_closure if ignorecase else None
         shared_ascii_source = (
-            (allow_ascii_complement_pairs or allow_ascii_root_search)
+            (allow_ascii_complement_pairs or allow_ascii_root_search or allow_ascii_prefix_search)
             and not flags
             and call_kind in {"search", "match", "fullmatch"}
             and gate.get("ok") is True
@@ -243,17 +282,24 @@ def compile_ecma(
             try:
                 mirror, meta = lower(ast, **lower_options)
             except Unencodable as exc:
-                if (
-                    exc.reason != "per-alternative-anchor"
-                    or not allow_ascii_root_search
-                    or not shared_ascii_source
-                    or call_kind != "search"
-                ):
+                if exc.reason != "per-alternative-anchor" or not shared_ascii_source or call_kind != "search":
                     raise
-                try:
-                    mirror, meta = _lower_root_search(ast, gate.get("structure", {}), lower_options)
-                except Unencodable:
-                    raise exc from None
+                structure = gate.get("structure", {})
+                if allow_ascii_root_search:
+                    try:
+                        mirror, meta = _lower_root_search(ast, structure, lower_options)
+                    except Unencodable:
+                        if not allow_ascii_prefix_search:
+                            raise exc from None
+                    else:
+                        structure = None
+                elif not allow_ascii_prefix_search:
+                    raise
+                if structure is not None:
+                    try:
+                        mirror, meta = _lower_prefix_search(structure, max_length=max_length)
+                    except Unencodable:
+                        raise exc from None
         # C1 (luna re-gate 7): respect a lowering-level mirror_exact verdict
         # (mixed \b alternations set False) — the entry defaults True.
         add_compiler_meta(meta, mirror_exact=bool(meta.get("mirror_exact", True)))

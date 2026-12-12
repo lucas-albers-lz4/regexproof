@@ -67,6 +67,7 @@ def _compile_dialect(
     allow_ascii_ecma_complement_pairs: bool = True,
     allow_ascii_ecma_root_search: bool = True,
     allow_ascii_ecma_multiline_search: bool = True,
+    allow_ascii_ecma_prefix_search: bool = True,
     allow_ascii_re2_leading_ignorecase: bool = True,
     allow_ascii_re2_leading_dotall: bool = True,
 ) -> CompileResult:
@@ -91,6 +92,7 @@ def _compile_dialect(
             ),
             allow_ascii_root_search=allow_ascii_ecma_root_search and domain == "ascii",
             allow_ascii_multiline_search=allow_ascii_ecma_multiline_search and domain == "ascii",
+            allow_ascii_prefix_search=allow_ascii_ecma_prefix_search and domain == "ascii",
         )
     if dialect == "re2":
         from regexproof.compiler.re2 import compile_re2
@@ -194,6 +196,7 @@ def compile_pattern(
             allow_ascii_ecma_complement_pairs=False,
             allow_ascii_ecma_root_search=False,
             allow_ascii_ecma_multiline_search=False,
+            allow_ascii_ecma_prefix_search=False,
             allow_ascii_re2_leading_ignorecase=False,
             allow_ascii_re2_leading_dotall=False,
         )
