@@ -150,6 +150,16 @@ def _lower_multiline_search(ast, structure, lower_options):
     )
 
 
+def _exact_bare_fragment(source, *, max_length):
+    result = compile_ecma(
+        source, "", "fullmatch", max_length=max_length,
+        allow_ascii_complement_pairs=True,
+    )
+    if result.mirror_exact is not True or result.fullmatch_shaped is not True:
+        raise Unencodable("per-alternative-anchor")
+    return result.mirror
+
+
 def _lower_prefix_search(structure, *, max_length):
     """Search an exact body at input start or after one consumed delimiter."""
     if not isinstance(structure, dict):
@@ -165,23 +175,47 @@ def _lower_prefix_search(structure, *, max_length):
     if not isinstance(strict_end, bool):
         raise Unencodable("per-alternative-anchor")
 
-    def bare(source):
-        result = compile_ecma(
-            source, "", "fullmatch", max_length=max_length,
-            allow_ascii_complement_pairs=True,
-        )
-        if result.mirror_exact is not True or result.fullmatch_shaped is not True:
-            raise Unencodable("per-alternative-anchor")
-        return result.mirror
-
-    delimiter_mirror = bare(delimiter)
-    body_mirror = bare(body)
+    delimiter_mirror = _exact_bare_fragment(delimiter, max_length=max_length)
+    body_mirror = _exact_bare_fragment(body, max_length=max_length)
     padding = Star(any_char())
     tail = body_mirror if strict_end else Concat(body_mirror, padding)
     mirror = Union(tail, Concat(padding, delimiter_mirror, tail))
     return mirror, composite_meta(
         leading_caret=False,
         trailing_dollar=strict_end,
+        word_boundary_wrap=False,
+        wrap_kind="search",
+        mirror_exact=True,
+    )
+
+
+def _lower_suffix_search(structure, *, max_length):
+    """Search a bare body between start/delimiter and delimiter/EOF edges."""
+    if not isinstance(structure, dict):
+        raise Unencodable("per-alternative-anchor")
+    shape = structure.get("suffix_search")
+    if not isinstance(shape, dict):
+        raise Unencodable("per-alternative-anchor")
+    left = shape.get("prefix_delimiter")
+    body = shape.get("body")
+    right = shape.get("suffix_delimiters")
+    if not isinstance(left, str) or not left or not isinstance(body, str) or not body:
+        raise Unencodable("per-alternative-anchor")
+    if not isinstance(right, list) or len(right) not in (1, 2):
+        raise Unencodable("per-alternative-anchor")
+    if any(not isinstance(value, str) or not value for value in right):
+        raise Unencodable("per-alternative-anchor")
+
+    left_mirror = _exact_bare_fragment(left, max_length=max_length)
+    body_mirror = _exact_bare_fragment(body, max_length=max_length)
+    right_mirrors = [_exact_bare_fragment(value, max_length=max_length) for value in right]
+    right_mirror = right_mirrors[0] if len(right_mirrors) == 1 else Union(*right_mirrors)
+    padding = Star(any_char())
+    prefix = Union(Re(""), Concat(padding, left_mirror))
+    suffix = Union(Re(""), Concat(right_mirror, padding))
+    return Concat(prefix, body_mirror, suffix), composite_meta(
+        leading_caret=False,
+        trailing_dollar=False,
         word_boundary_wrap=False,
         wrap_kind="search",
         mirror_exact=True,
@@ -198,6 +232,7 @@ def compile_ecma(
     allow_ascii_root_search: bool = False,
     allow_ascii_multiline_search: bool = False,
     allow_ascii_prefix_search: bool = False,
+    allow_ascii_suffix_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
     multiline_only = flags == "m"
@@ -254,7 +289,10 @@ def compile_ecma(
         ignorecase = "i" in flags
         fold = js_nonsu_fold_closure if ignorecase else None
         shared_ascii_source = (
-            (allow_ascii_complement_pairs or allow_ascii_root_search or allow_ascii_prefix_search)
+            (
+                allow_ascii_complement_pairs or allow_ascii_root_search
+                or allow_ascii_prefix_search or allow_ascii_suffix_search
+            )
             and not flags
             and call_kind in {"search", "match", "fullmatch"}
             and gate.get("ok") is True
@@ -284,22 +322,27 @@ def compile_ecma(
             except Unencodable as exc:
                 if exc.reason != "per-alternative-anchor" or not shared_ascii_source or call_kind != "search":
                     raise
-                structure = gate.get("structure", {})
+                structure = gate.get("structure")
+                if not isinstance(structure, dict):
+                    structure = {}
+                mirror = None
                 if allow_ascii_root_search:
                     try:
                         mirror, meta = _lower_root_search(ast, structure, lower_options)
                     except Unencodable:
-                        if not allow_ascii_prefix_search:
-                            raise exc from None
-                    else:
-                        structure = None
-                elif not allow_ascii_prefix_search:
-                    raise
-                if structure is not None:
+                        pass
+                if mirror is None and allow_ascii_prefix_search:
                     try:
                         mirror, meta = _lower_prefix_search(structure, max_length=max_length)
                     except Unencodable:
-                        raise exc from None
+                        pass
+                if mirror is None and allow_ascii_suffix_search:
+                    try:
+                        mirror, meta = _lower_suffix_search(structure, max_length=max_length)
+                    except Unencodable:
+                        pass
+                if mirror is None:
+                    raise exc from None
         # C1 (luna re-gate 7): respect a lowering-level mirror_exact verdict
         # (mixed \b alternations set False) — the entry defaults True.
         add_compiler_meta(meta, mirror_exact=bool(meta.get("mirror_exact", True)))

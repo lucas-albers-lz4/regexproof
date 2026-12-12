@@ -133,6 +133,7 @@ function structureReport(pattern) {
     root_search_edge_anchors:
       (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
     prefix_search: prefixSearchShape(pattern),
+    suffix_search: suffixSearchShape(pattern),
   };
 }
 
@@ -172,6 +173,47 @@ function prefixSearchShape(pattern) {
     delimiter: delimiter[0].raw,
     body: body.map((node) => node.raw).join(""),
     strict_end: strictEnd,
+  };
+}
+
+// The terminal group consumes one delimiter character or asserts strict EOF.
+// Keep the exact observed branch order D|$ and D|$|D; no captures, repeated
+// assertions, or interior edge assertions are admitted.
+function suffixSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  if (elements.length < 3) return null;
+  const first = elements[0];
+  const last = elements.at(-1);
+  if (first?.type !== "Group" || first.alternatives.length !== 2 || last?.type !== "Group") return null;
+  const start = first.alternatives[0].elements;
+  const left = first.alternatives[1].elements;
+  if (start.length !== 1 || start[0].type !== "Assertion" || start[0].kind !== "start") return null;
+  if (left.length !== 1 || !["Character", "CharacterClass"].includes(left[0].type)) return null;
+  if (left[0].type === "Character" && [10, 13, 0x2028, 0x2029].includes(left[0].value)) return null;
+  if (![2, 3].includes(last.alternatives.length)) return null;
+  const branches = last.alternatives.map((alt) => alt.elements);
+  if (branches.some((branch) => branch.length !== 1)) return null;
+  const end = branches[1][0];
+  if (end.type !== "Assertion" || end.kind !== "end") return null;
+  const right = branches.filter((_, index) => index !== 1).map((branch) => branch[0]);
+  if (right.some((node) => !["Character", "CharacterClass", "CharacterSet"].includes(node.type))) return null;
+  if (right.some((node) => node.type === "CharacterSet" && (node.kind !== "space" || node.negate))) return null;
+  let otherAnchor = false;
+  let capture = false;
+  visitRegExpAST(pattern, {
+    onAssertionEnter(node) {
+      if ((node.kind === "start" || node.kind === "end") && node !== start[0] && node !== end) {
+        otherAnchor = true;
+      }
+    },
+    onCapturingGroupEnter() { capture = true; },
+  });
+  if (otherAnchor || capture) return null;
+  return {
+    prefix_delimiter: left[0].raw,
+    body: elements.slice(1, -1).map((node) => node.raw).join(""),
+    suffix_delimiters: right.map((node) => node.raw),
   };
 }
 
