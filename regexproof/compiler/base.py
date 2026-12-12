@@ -307,7 +307,7 @@ def compile_dialect_template(
                 Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_")
             )
         )
-        terminators = spec.terminators or frozenset(["\n"])
+        terminators = spec.terminators if spec.terminators is not None else frozenset(["\n"])
         mirror, meta = lower(
             ast,
             fold=fold,
