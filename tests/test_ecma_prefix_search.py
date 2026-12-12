@@ -19,6 +19,7 @@ from regexproof.groundtruth.adapters import ReplayVerdict, replay_batch
         r"(?:^|[^\w.])(?:AB|BA)\s*`",
         r"(?:^|\x00)\^[AB]\$",
         r"(?:^|[ \t])A[\s\S]B$",
+        r"(?:^|:)tag$",
     ],
 )
 def test_ecma_prefix_search_matches_node_ascii(pattern):
@@ -35,6 +36,7 @@ def test_ecma_prefix_search_matches_node_ascii(pattern):
     samples = [
         "", "AB", "xAB", "@AB", "x@AB", "x@ABx", "x/ABC", "A\nB",
         "x\rAB", "x\x00^A$", "x A C", "A B", "x@AB\n", "x@AB\r",
+        "tag", "x:tag", "x:tag\n",
     ]
     samples.extend(f"left{chr(code)}AB" for code in range(128))
     for sample, replay in zip(samples, replay_batch(pattern, "", "ecma", "search", samples), strict=True):

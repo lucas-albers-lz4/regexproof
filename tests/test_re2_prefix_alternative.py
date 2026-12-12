@@ -56,7 +56,6 @@ def test_go_prefix_alternative_matches_native_search(pattern, delimiter, word):
         (r"(?:^|:)tag$", "m", "re2", "search", "ascii"),
         (r"(?:^|:)tag$", "", "re2", "search", "unicode"),
         (r"(?:^|:)tag$", "", "re2", "fullmatch", "ascii"),
-        (r"(?:^|:)tag$", "", "ecma", "search", "ascii"),
     ],
 )
 def test_go_prefix_alternative_preserves_out_of_scope_rejections(
