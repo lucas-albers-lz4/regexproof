@@ -65,6 +65,7 @@ def _compile_dialect(
     domain: str = "ascii",
     allow_exact_unicode_decimal: bool = True,
     allow_ascii_ecma_complement_pairs: bool = True,
+    allow_ascii_re2_leading_ignorecase: bool = True,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
@@ -96,6 +97,9 @@ def _compile_dialect(
             max_length=max_length,
             allow_ascii_complemented_classes=domain == "ascii",
             allow_ascii_prefix_alternative=domain == "ascii",
+            allow_ascii_leading_ignorecase=(
+                allow_ascii_re2_leading_ignorecase and domain == "ascii"
+            ),
         )
     if dialect == "pcre":
         from regexproof.compiler.pcre import compile_pcre
@@ -180,6 +184,7 @@ def compile_pattern(
             pat, fl, dia, ck, max_length=max_length, domain=domain,
             allow_exact_unicode_decimal=False,
             allow_ascii_ecma_complement_pairs=False,
+            allow_ascii_re2_leading_ignorecase=False,
         )
 
     try:
