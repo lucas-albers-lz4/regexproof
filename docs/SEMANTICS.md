@@ -141,6 +141,11 @@ strict end-of-input `$` behavior. Additional inline modes, Unicode atoms,
 word assertions, ambiguous literal braces, and syntax outside the shared
 parser remain outside this path.
 
+Go Boolean search also supports one leading `(?s)` on the same ASCII source
+profile. The original Go expression passes native parsing, and each wildcard
+matches every ASCII character, including LF. Literal dots, character classes,
+anchor handling, and the original source and flags retain their usual meanings.
+
 **verified-finding: VF-006** — Unicode-aware Python classes vs ASCII Z3
 mirrors can yield false safety (`\b`) or false findings (`\d`). Declare
 `input_domain` and use `--require-domain` when proving ASCII-only boundaries.

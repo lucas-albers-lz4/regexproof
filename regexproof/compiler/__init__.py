@@ -67,6 +67,7 @@ def _compile_dialect(
     allow_ascii_ecma_complement_pairs: bool = True,
     allow_ascii_ecma_root_search: bool = True,
     allow_ascii_re2_leading_ignorecase: bool = True,
+    allow_ascii_re2_leading_dotall: bool = True,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
@@ -101,6 +102,9 @@ def _compile_dialect(
             allow_ascii_prefix_alternative=domain == "ascii",
             allow_ascii_leading_ignorecase=(
                 allow_ascii_re2_leading_ignorecase and domain == "ascii"
+            ),
+            allow_ascii_leading_dotall=(
+                allow_ascii_re2_leading_dotall and domain == "ascii"
             ),
         )
     if dialect == "pcre":
@@ -188,6 +192,7 @@ def compile_pattern(
             allow_ascii_ecma_complement_pairs=False,
             allow_ascii_ecma_root_search=False,
             allow_ascii_re2_leading_ignorecase=False,
+            allow_ascii_re2_leading_dotall=False,
         )
 
     try:

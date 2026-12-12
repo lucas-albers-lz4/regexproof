@@ -39,7 +39,7 @@ _ASCII_CLASS_SOURCE = re.compile(
 # Go treats leading-zero counts as literal text, and allows a literal "]"
 # as the first class member. Keep the new path within the shared grammar.
 _REPEAT_COUNT = r"(?:0|[1-9][0-9]*)"
-_ASCII_LEADING_I_SOURCE = re.compile(
+_ASCII_LEADING_MODE_SOURCE = re.compile(
     rf"(?:[^\\[{{}}]|\[(?!\^?\])|\{{{_REPEAT_COUNT}(?:,{_REPEAT_COUNT}?)?\}}|"
     r"\\(?:[dDwWsSntr\\.^$*+?()[\]{}|]|x[0-7][0-9a-fA-F]))*"
 )
@@ -188,13 +188,14 @@ def compile_re2(
     allow_ascii_complemented_classes: bool = False,
     allow_ascii_prefix_alternative: bool = False,
     allow_ascii_leading_ignorecase: bool = False,
+    allow_ascii_leading_dotall: bool = False,
 ) -> CompileResult:
     """Compile a Go-RE2 pattern to a Z3 mirror.
 
     Fail-closed on residual ``x`` (``x-flag-unstripped``) and ``s``
     (``s-flag``). Verbose ``(?x)`` must be stripped at extraction via
-    ``strip_verbose_x``; Nosey Parker ``(?s)`` / lifted ``s`` records are
-    unencodable until a rust_regex or helper-``s`` path lands — never silent.
+    ``strip_verbose_x``. The ASCII Go search path supports a single leading
+    ``(?s)`` directive in native source.
     """
 
     def flag_reject(fl: str) -> None:
@@ -224,41 +225,44 @@ def compile_re2(
         fold_fn=re2_fold_closure,
         case_fold_fn=re2_fold_closure,
     )
+    directive = pattern[:4]
+    ignorecase = allow_ascii_leading_ignorecase and directive == "(?i)"
+    dotall = allow_ascii_leading_dotall and directive == "(?s)"
+    body = pattern[4:]
     if (
-        allow_ascii_leading_ignorecase
+        (ignorecase or dotall)
         and not flags
         and call_kind == "search"
         and len(pattern) <= max_length
-        and pattern.startswith("(?i)")
         and pattern.isascii()
         and "\x00" not in pattern
         and "[:" not in pattern
+        and _ASCII_LEADING_MODE_SOURCE.fullmatch(body) is not None
     ):
-        body = pattern[len("(?i)") :]
-        if _ASCII_LEADING_I_SOURCE.fullmatch(body) is not None:
-            def validate_leading_ignorecase(_body: str, _flags: str) -> None:
-                gate = parse_with_helper(pattern)
-                _raise_from_gate(gate)
-                if gate.get("ok") is not True:
-                    raise Unencodable("parse-error")
+        def validate_original_mode(_body: str, _flags: str) -> None:
+            gate = parse_with_helper(pattern)
+            _raise_from_gate(gate)
+            if gate.get("ok") is not True:
+                raise Unencodable("parse-error")
 
-            # The leading directive covers the entire Go expression. Lower
-            # its body with the existing i fold, retaining source and flags
-            # for consumers that replay or index the original expression.
-            compiled = compile_dialect_template(
-                body,
-                "i",
-                call_kind,
-                spec=replace(
-                    spec,
-                    strip_fn=None,
-                    helper_gate_fn=validate_leading_ignorecase,
-                    parse_kwargs={"allow_scoped_i": False},
-                ),
-                max_length=max_length,
-            )
-            if not compiled.encodable or compiled.mirror_exact is True:
-                return replace(compiled, pattern=pattern, flags=flags)
+        # A leading directive covers the entire Go expression. Dot-all
+        # removes the wildcard's LF exclusion. Keep the original source and
+        # flags for replay and indexing.
+        compiled = compile_dialect_template(
+            body,
+            "i" if ignorecase else "",
+            call_kind,
+            spec=replace(
+                spec,
+                terminators=frozenset() if dotall else RE2_TERMINATORS,
+                strip_fn=None,
+                helper_gate_fn=validate_original_mode,
+                parse_kwargs={"allow_scoped_i": False},
+            ),
+            max_length=max_length,
+        )
+        if not compiled.encodable or compiled.mirror_exact is True:
+            return replace(compiled, pattern=pattern, flags=flags)
 
     result = compile_dialect_template(
         pattern, flags, call_kind, spec=spec, max_length=max_length
