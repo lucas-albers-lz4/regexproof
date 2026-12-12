@@ -134,6 +134,41 @@ function structureReport(pattern) {
       (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
     prefix_search: prefixSearchShape(pattern),
     suffix_search: suffixSearchShape(pattern),
+    terminal_search: terminalSearchShape(pattern),
+  };
+}
+
+// Boolean search with one terminal noncapturing group containing exactly one
+// strict EOF assertion and one or two single-character consuming alternatives.
+// The group may order those branches either way. Captures and every other
+// input-edge assertion remain outside this shape.
+function terminalSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  if (elements.length < 2) return null;
+  const last = elements.at(-1);
+  if (last?.type !== "Group" || ![2, 3].includes(last.alternatives.length)) return null;
+  const branches = last.alternatives.map((alt) => alt.elements);
+  if (branches.some((branch) => branch.length !== 1)) return null;
+  const ends = branches.map((branch) => branch[0]).filter(
+    (node) => node.type === "Assertion" && node.kind === "end",
+  );
+  if (ends.length !== 1) return null;
+  const delimiters = branches.map((branch) => branch[0]).filter((node) => node !== ends[0]);
+  if (delimiters.some((node) => !["Character", "CharacterClass", "CharacterSet"].includes(node.type))) return null;
+  if (delimiters.some((node) => node.type === "CharacterSet" && (node.kind !== "space" || node.negate))) return null;
+  let otherAnchor = false;
+  let capture = false;
+  visitRegExpAST(pattern, {
+    onAssertionEnter(node) {
+      if ((node.kind === "start" || node.kind === "end") && node !== ends[0]) otherAnchor = true;
+    },
+    onCapturingGroupEnter() { capture = true; },
+  });
+  if (otherAnchor || capture) return null;
+  return {
+    body: elements.slice(0, -1).map((node) => node.raw).join(""),
+    delimiters: delimiters.map((node) => node.raw),
   };
 }
 

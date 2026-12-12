@@ -69,6 +69,7 @@ def _compile_dialect(
     allow_ascii_ecma_multiline_search: bool = True,
     allow_ascii_ecma_prefix_search: bool = True,
     allow_ascii_ecma_suffix_search: bool = True,
+    allow_ascii_ecma_terminal_search: bool = True,
     allow_ascii_re2_leading_ignorecase: bool = True,
     allow_ascii_re2_leading_dotall: bool = True,
 ) -> CompileResult:
@@ -95,6 +96,7 @@ def _compile_dialect(
             allow_ascii_multiline_search=allow_ascii_ecma_multiline_search and domain == "ascii",
             allow_ascii_prefix_search=allow_ascii_ecma_prefix_search and domain == "ascii",
             allow_ascii_suffix_search=allow_ascii_ecma_suffix_search and domain == "ascii",
+            allow_ascii_terminal_search=allow_ascii_ecma_terminal_search and domain == "ascii",
         )
     if dialect == "re2":
         from regexproof.compiler.re2 import compile_re2
@@ -200,6 +202,7 @@ def compile_pattern(
             allow_ascii_ecma_multiline_search=False,
             allow_ascii_ecma_prefix_search=False,
             allow_ascii_ecma_suffix_search=False,
+            allow_ascii_ecma_terminal_search=False,
             allow_ascii_re2_leading_ignorecase=False,
             allow_ascii_re2_leading_dotall=False,
         )
@@ -306,6 +309,19 @@ def compile_pattern(
             )
             if paired.mirror_exact is True:
                 return finish(paired)
+        # A1B intercepts some terminal `|$)` sources before regexpp can
+        # certify the separate capture-free EOF/delimiter shape.
+        if (
+            dialect == "ecma" and domain == "ascii" and flags in {"", "i"}
+            and call_kind == "search" and pattern.endswith(")")
+            and "(?:" in pattern and ("|$" in pattern or "$|" in pattern)
+        ):
+            terminal = _compile_dialect(
+                pattern, flags, dialect, call_kind,
+                max_length=max_length, domain=domain,
+            )
+            if terminal.mirror_exact is True:
+                return finish(terminal)
         special = try_compile_trailing_alt_dollar(
             pattern,
             flags,

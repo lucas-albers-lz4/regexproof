@@ -54,6 +54,14 @@ The exact body is wrapped with input or line edges. Under ASCII, `^` can follow
 CR or LF and `$` can precede CR or LF. The resulting language is search-shaped
 even when the source has both assertions.
 
+Unflagged or `i`-only ECMA Boolean `search` over ASCII can also lower a final
+noncapturing group with one strict `$` branch and one or two single-character
+delimiter branches. regexpp must confirm one root branch, no captures, and no
+other input-edge assertions. The body and delimiters are compiled as exact
+bare fragments under the original case-fold flag; the search mirror joins
+the body to either EOF or a consumed delimiter and trailing text. Other call
+kinds and flags remain outside this lowering.
+
 ## What carries over 1:1 (membership questions)
 
 | Feature | Z3 encoding |
