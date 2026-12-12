@@ -7,12 +7,13 @@ import re
 import subprocess
 from pathlib import Path
 
-from z3 import Range, Re, Union
+from z3 import Concat, Range, Re, Star, Union
 
 from regexproof.compiler.base import (
     CompileResult,
     Unencodable,
     add_compiler_meta,
+    any_char,
     composite_meta,
     helper_gate_missing,
 )
@@ -38,13 +39,16 @@ _ASCII_SHARED_SOURCE = re.compile(
 )
 
 
-def _run_regexpp(pattern: str, flags: str) -> dict:
+def _run_regexpp(pattern: str, flags: str, *, multiline_search: bool = False) -> dict:
     parse_js = HELPER / "parse.mjs"
     if not parse_js.is_file():
         return helper_gate_missing("node")
+    args = ["node", str(parse_js), pattern, flags]
+    if multiline_search:
+        args.append("--ascii-multiline-search")
     try:
         proc = subprocess.run(
-            ["node", str(parse_js), pattern, flags],
+            args,
             capture_output=True,
             text=True,
             shell=False,
@@ -111,6 +115,41 @@ def _lower_root_search(ast, structure, lower_options):
     return Union(*mirrors), meta
 
 
+def _lower_multiline_search(ast, structure, lower_options):
+    native_branches = structure.get("alternatives", ())
+    if len(native_branches) != 1 or structure.get("root_search_edge_anchors") is not True:
+        raise Unencodable("m-flag")
+    native = native_branches[0]
+    leading = bool(native.get("leading_anchor"))
+    trailing = bool(native.get("trailing_anchor"))
+    try:
+        body, meta = lower(ast, **{**lower_options, "call_kind": "fullmatch"})
+    except Unencodable:
+        raise Unencodable("m-flag") from None
+    if (
+        not (leading or trailing)
+        or meta["leading_caret"] != leading
+        or meta["trailing_dollar"] != trailing
+        or not meta["fullmatch_shaped"]
+        or meta.get("mirror_exact", True) is not True
+    ):
+        raise Unencodable("m-flag")
+
+    # On ASCII, lines may begin after CR or LF and end before CR or LF.
+    # Either assertion also accepts at its corresponding input edge.
+    padding = Star(any_char())
+    line_terminator = Union(Re("\r"), Re("\n"))
+    prefix = Union(Re(""), Concat(padding, line_terminator)) if leading else padding
+    suffix = Union(Re(""), Concat(line_terminator, padding)) if trailing else padding
+    return Concat(prefix, body, suffix), composite_meta(
+        leading_caret=False,
+        trailing_dollar=False,
+        word_boundary_wrap=False,
+        wrap_kind="search",
+        mirror_exact=True,
+    )
+
+
 def compile_ecma(
     pattern: str,
     flags: str = "",
@@ -119,20 +158,31 @@ def compile_ecma(
     max_length: int = DEFAULT_MAX_LENGTH,
     allow_ascii_complement_pairs: bool = False,
     allow_ascii_root_search: bool = False,
+    allow_ascii_multiline_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
+    multiline_only = flags == "m"
     flags = "".join(sorted(set(flags)))
     try:
         if len(pattern) > max_length:
             raise Unencodable("pattern-too-long")
+        multiline_search = (
+            allow_ascii_multiline_search
+            and multiline_only
+            and call_kind == "search"
+            and pattern.isascii()
+            and "\x00" not in pattern
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
         for f in flags:
             # Explicit reject-list — never silently ASCII-approximate these.
-            # Triage: m → rewrite/IndexOf (LOOKBEHIND_REWRITE); u/v → Unicode
-            # stock-Z3 limit; g/y → stateful (lastIndex) — not language membership.
+            # u/v → Unicode stock-Z3 limit; g/y → lastIndex state.
             if f in "uv":
                 raise Unencodable(f"{f}-flag")
             if f == "m":
-                raise Unencodable("m-flag")
+                if not multiline_search:
+                    raise Unencodable("m-flag")
+                continue
             if f in "gy":
                 raise Unencodable("stateful")
             if f == "d" and not indices_search:
@@ -152,11 +202,15 @@ def compile_ecma(
             unicode_escapes=True,
             allow_braced=("u" in flags or "v" in flags),
         )
-        gate = _run_regexpp(pattern, flags)
+        gate = (
+            _run_regexpp(pattern, flags, multiline_search=True)
+            if multiline_search
+            else _run_regexpp(pattern, flags)
+        )
         # regexpp is a required capability gate (#172 fail-closed) — never
         # soft-open on missing node / timeout.
         _raise_from_gate(gate)
-        if indices_search and gate.get("ok") is not True:
+        if (indices_search or multiline_search) and gate.get("ok") is not True:
             raise Unencodable("parse-error")
         ignorecase = "i" in flags
         fold = js_nonsu_fold_closure if ignorecase else None
@@ -180,23 +234,26 @@ def compile_ecma(
             allow_ascii_word_boundary=True,
             space_codes=space_codes_from_chars(_ECMA_SPACE_CHARS),
             allow_ascii_complement_pairs=(
-                allow_ascii_complement_pairs and shared_ascii_source
+                allow_ascii_complement_pairs and (shared_ascii_source or multiline_search)
             ),
         )
-        try:
-            mirror, meta = lower(ast, **lower_options)
-        except Unencodable as exc:
-            if (
-                exc.reason != "per-alternative-anchor"
-                or not allow_ascii_root_search
-                or not shared_ascii_source
-                or call_kind != "search"
-            ):
-                raise
+        if multiline_search:
+            mirror, meta = _lower_multiline_search(ast, gate.get("structure", {}), lower_options)
+        else:
             try:
-                mirror, meta = _lower_root_search(ast, gate.get("structure", {}), lower_options)
-            except Unencodable:
-                raise exc from None
+                mirror, meta = lower(ast, **lower_options)
+            except Unencodable as exc:
+                if (
+                    exc.reason != "per-alternative-anchor"
+                    or not allow_ascii_root_search
+                    or not shared_ascii_source
+                    or call_kind != "search"
+                ):
+                    raise
+                try:
+                    mirror, meta = _lower_root_search(ast, gate.get("structure", {}), lower_options)
+                except Unencodable:
+                    raise exc from None
         # C1 (luna re-gate 7): respect a lowering-level mirror_exact verdict
         # (mixed \b alternations set False) — the entry defaults True.
         add_compiler_meta(meta, mirror_exact=bool(meta.get("mirror_exact", True)))

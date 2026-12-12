@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
  * ECMA regex parse helper via regexpp (Phase 1).
- * Usage: node parse.mjs <pattern> <flags>
+ * Usage: node parse.mjs <pattern> <flags> [--ascii-multiline-search]
  * Prints JSON {ok, ast_type} or {ok:false, error, unencodable_reason}.
  */
 import { parseRegExpLiteral, visitRegExpAST } from "regexpp";
 
 const pattern = process.argv[2] ?? "";
 const flags = process.argv[3] ?? "";
+const multilineSearch = flags === "m" && process.argv[4] === "--ascii-multiline-search";
 
 const rejectFlags = new Set(["u", "v", "m", "g", "y"]);
 for (const f of flags) {
-  if (rejectFlags.has(f)) {
+  if (rejectFlags.has(f) && !(f === "m" && multilineSearch)) {
     console.log(
       JSON.stringify({
         ok: false,
@@ -129,12 +130,12 @@ function structureReport(pattern) {
       };
     }),
     top_level_alternation: pattern.alternatives.length > 1,
-    root_search_edge_anchors: hasOnlyRootSearchEdgeAnchors(pattern),
+    root_search_edge_anchors:
+      (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
   };
 }
 
 function hasOnlyRootSearchEdgeAnchors(pattern) {
-  if (pattern.alternatives.length < 2) return false;
   const edges = new Set();
   for (const { elements } of pattern.alternatives) {
     const first = elements[0];
