@@ -86,6 +86,8 @@ that head). Luna and Bugbot are required only here, not on trivial PRs.
 6. Triage actionable CodeRabbit findings already available. If a fix
    changes the head, apply steps 2–4 as appropriate. CodeRabbit is
    advisory and its timing does not block the merge.
+   Classify findings as CONFIRMED, DISMISS, or FOLD. Verify suggested
+   patches before applying them, and honor human `REQUEST_CHANGES`.
    See [CodeRabbit reviews](../../docs/CODERABBIT.md).
 7. Merge when **CI is green on the merge head**, Luna and Bugbot are clean
    on this head or the last non-nit head, and Security is clean if it ran.

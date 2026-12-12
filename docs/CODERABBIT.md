@@ -12,7 +12,9 @@ Automatic reviews skip drafts because `.coderabbit.yaml` sets
 automatic review. You can request an optional review on a draft or ready
 PR with `@coderabbitai review`, or ask for a full rerun with
 `@coderabbitai full review`. Both use the plan's rolling review allowance.
-Use `@coderabbitai rate limit` if you need to check that allowance.
+Use `@coderabbitai rate limit` to check the allowance and
+`@coderabbitai pause` or `@coderabbitai resume` to control automatic
+reviews. Eligible pushes can trigger incremental reviews.
 
 ## Triaging feedback
 
