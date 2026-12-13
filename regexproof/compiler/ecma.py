@@ -189,6 +189,30 @@ def _lower_prefix_search(structure, *, max_length):
     )
 
 
+def _lower_captured_prefix_search(structure, *, max_length):
+    """Union independently exact i-folded start and underscore search arms."""
+    if not isinstance(structure, dict):
+        raise Unencodable("per-alternative-anchor")
+    shape = structure.get("captured_prefix_search")
+    if not isinstance(shape, dict):
+        raise Unencodable("per-alternative-anchor")
+    body = shape.get("body")
+    if not isinstance(body, str) or not body or not body.isascii() or not body.isalpha():
+        raise Unencodable("per-alternative-anchor")
+    children = tuple(
+        compile_ecma(source, "i", "search", max_length=max_length)
+        for source in (f"^{body}$", f"_{body}$")
+    )
+    if not all(child.mirror_exact is True and child.declared_domain == "ascii"
+               and child.wrap_kind == "search" for child in children):
+        raise Unencodable("per-alternative-anchor")
+    return Union(*(child.mirror for child in children)), composite_meta(
+        leading_caret=False, trailing_dollar=True, word_boundary_wrap=False,
+        wrap_kind="search", mirror_exact=True,
+        components=tuple(child.meta or {} for child in children),
+    )
+
+
 def _lower_suffix_search(structure, *, max_length):
     """Search a bare body between start/delimiter and delimiter/EOF edges."""
     if not isinstance(structure, dict):
@@ -298,6 +322,7 @@ def compile_ecma(
     allow_ascii_root_search: bool = False,
     allow_ascii_multiline_search: bool = False,
     allow_ascii_prefix_search: bool = False,
+    allow_ascii_captured_prefix_search: bool = False,
     allow_ascii_suffix_search: bool = False,
     allow_ascii_terminal_search: bool = False,
     allow_ascii_captured_terminal_search: bool = False,
@@ -401,6 +426,15 @@ def compile_ecma(
             and "\x00" not in pattern
             and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
         )
+        captured_prefix_ascii_source = (
+            allow_ascii_captured_prefix_search
+            and flags == "i"
+            and call_kind == "search"
+            and gate.get("ok") is True
+            and pattern.isascii()
+            and "\x00" not in pattern
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
         nested_suffix_ascii_source = (
             allow_ascii_nested_suffix_search
             and not flags
@@ -434,6 +468,7 @@ def compile_ecma(
                 if exc.reason != "per-alternative-anchor" or not (
                     shared_ascii_source or root_ascii_source or terminal_ascii_source
                     or captured_terminal_ascii_source or nested_suffix_ascii_source
+                    or captured_prefix_ascii_source
                 ) or call_kind != "search":
                     raise
                 structure = gate.get("structure")
@@ -448,6 +483,13 @@ def compile_ecma(
                 if mirror is None and shared_ascii_source and allow_ascii_prefix_search:
                     try:
                         mirror, meta = _lower_prefix_search(structure, max_length=max_length)
+                    except Unencodable:
+                        pass
+                if mirror is None and captured_prefix_ascii_source:
+                    try:
+                        mirror, meta = _lower_captured_prefix_search(
+                            structure, max_length=max_length,
+                        )
                     except Unencodable:
                         pass
                 if mirror is None and shared_ascii_source and allow_ascii_suffix_search:

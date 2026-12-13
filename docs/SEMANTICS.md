@@ -75,6 +75,13 @@ fragments must compile under the original case fold. Other flags, result
 consumers, domains, delimiter forms and anchor placements remain outside this
 profile.
 
+For `i`-only ASCII Boolean `search`, regexpp may also confirm the exact
+source form `(^|_)body$` with one captured prefix and a nonempty ASCII-letter
+body. Each branch is independently parsed with the original case fold as
+`^body$` or `_body$`, and their exact search mirrors are unioned. The prefix
+capture is discarded for membership; other captures, prefix forms, flags,
+domains and result-consuming calls remain outside this path.
+
 Unflagged ECMA Boolean `search` over ASCII also admits the native-validated
 root-start form `^body(\/?$|\?)` when the body contains only literal
 characters and the displayed suffix is the sole capture and only nested
