@@ -187,6 +187,45 @@ def _simple_root_alternatives(pattern: str) -> tuple[str, str] | None:
     return left, right
 
 
+def _start_or_slash_body(pattern: str, parsed: sre_parse.SubPattern) -> str | None:
+    """Recognize a single source-level ``(^|/)body$`` search profile.
+
+    The prefix group is the only capture. Check the original parsed shape,
+    since factoring a different source expression can produce a similar AST.
+    Nested groups, branch-local anchors and inline flags stay on the ordinary
+    conservative path.
+    """
+    prefix = "(^|/)"
+    if not (pattern.startswith(prefix) and pattern.endswith("$")):
+        return None
+    body = pattern[len(prefix):-1]
+    if not body or any(char in body for char in "()|^$"):
+        return None
+    if parsed.state.groups != 2 or len(parsed) < 2:
+        return None
+    first_op, first_arg = parsed[0]
+    if first_op is not sc.SUBPATTERN or len(first_arg) != 4:
+        return None
+    group, add_flags, del_flags, group_body = first_arg
+    if (group, add_flags, del_flags) != (1, 0, 0):
+        return None
+    if len(group_body) != 1 or group_body[0][0] is not sc.BRANCH:
+        return None
+    _, branches = group_body[0][1]
+    if [list(branch) for branch in branches] != [
+        [(sc.AT, sc.AT_BEGINNING)],
+        [(sc.LITERAL, ord("/"))],
+    ]:
+        return None
+    if parsed[-1] != (sc.AT, sc.AT_END):
+        return None
+    if any(op is sc.AT for op, _ in parsed[1:-1]):
+        return None
+    # The source has no additional groups or anchors. The original CPython
+    # parse above has already checked syntax and the final-dollar semantics.
+    return body
+
+
 def compile_py_re(
     pattern: str,
     flags: str = "",
@@ -231,6 +270,28 @@ def compile_py_re(
                             word_boundary_wrap=False, wrap_kind="search",
                             mirror_exact=True,
                             components=tuple(child.meta or {} for child in children),
+                        ),
+                    )
+            body_source = _start_or_slash_body(pattern, parsed)
+            if body_source is not None:
+                child = compile_py_re(
+                    body_source, "", "fullmatch", max_length=max_length,
+                    allow_exact_unicode_decimal=False,
+                )
+                if child.mirror_exact is True and child.declared_domain == "unicode":
+                    final_lf = python_trailing_dollar(child.mirror)
+                    mirror = Union(
+                        final_lf,
+                        Concat(Star(any_char()), Re("/"), final_lf),
+                    )
+                    return CompileResult(
+                        mirror=mirror, unencodable_reason=None,
+                        dialect="py_re", call_kind=call_kind, flags=flags,
+                        pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=False, trailing_dollar=True,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True, components=(child.meta or {},),
                         ),
                     )
         ascii_only = bool(effective & re.ASCII)
