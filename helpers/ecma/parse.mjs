@@ -134,6 +134,7 @@ function structureReport(pattern) {
       (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
     root_search_capture_free: hasNoCaptures(pattern),
     prefix_search: prefixSearchShape(pattern),
+    captured_prefix_search: capturedPrefixSearchShape(pattern),
     suffix_search: suffixSearchShape(pattern),
     terminal_search: terminalSearchShape(pattern),
     captured_terminal_search: capturedTerminalSearchShape(pattern),
@@ -298,6 +299,23 @@ function prefixSearchShape(pattern) {
     body: body.map((node) => node.raw).join(""),
     strict_end: strictEnd,
   };
+}
+
+// The pinned Boolean i-only captured prefix has one literal underscore arm,
+// a literal ASCII letter body and a strict terminal end assertion. Report
+// the body only after regexpp validates the complete original expression.
+function capturedPrefixSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  if (elements.length < 3) return null;
+  const group = elements[0];
+  const end = elements.at(-1);
+  if (group?.type !== "CapturingGroup" || group.raw !== "(^|_)" ||
+      end?.type !== "Assertion" || end.kind !== "end" || end.raw !== "$") return null;
+  const body = elements.slice(1, -1);
+  if (!body.every((node) => node.type === "Character" && node.raw.length === 1 &&
+      ((node.value >= 65 && node.value <= 90) || (node.value >= 97 && node.value <= 122)))) return null;
+  return { body: body.map((node) => node.raw).join("") };
 }
 
 // The terminal group consumes one delimiter character or asserts strict EOF.
