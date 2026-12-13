@@ -103,6 +103,13 @@ for any cross-dialect “same pattern” claim.
 Python's terminal `$` can match before a final LF under search or match.
 Fullmatch still requires the entire input, and `\Z` requires strict EOF.
 The Python compiler rejects multiline mode, including the inline flag.
+For unflagged Boolean search, two source-level alternatives with independent
+`^` and `$` edges can be search-wrapped separately and unioned. This path
+requires CPython to parse the original expression and each group-free arm,
+and each arm must have an exact Unicode mirror. It preserves final-LF `$`
+behavior; groups, complex escapes, extra alternatives, other flags, and
+non-search calls remain outside the profile. CPython's factored parse tree
+alone does not establish where the source-level alternatives began.
 
 ## `\d` / `\s` / `\w` and line terminators
 
