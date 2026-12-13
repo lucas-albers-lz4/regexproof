@@ -45,8 +45,11 @@ root alternatives. Each branch is search-wrapped independently, then the
 compiler takes their union. An empty branch matches at every position. The
 original regexpp AST must confirm that every anchor is the first `^` or last
 `$` of a root branch. Anchors inside groups, anchors in the middle of a branch,
-flagged expressions, and result shapes other than Boolean search stay outside
-this path.
+and result shapes other than Boolean search stay outside this path.
+
+The single `i` flag is also supported for this root-alternative path when
+regexpp confirms no captures. Each branch retains the original non-`u` case
+folding. Other flags and non-search calls remain outside this path.
 
 ECMA Boolean `search` over ASCII also accepts the single `m` flag when regexpp
 confirms a single root branch with a direct leading `^`, trailing `$`, or both.
