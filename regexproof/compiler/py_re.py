@@ -187,21 +187,43 @@ def _simple_root_alternatives(pattern: str) -> tuple[str, str] | None:
     return left, right
 
 
-def _start_or_slash_body(pattern: str, parsed: sre_parse.SubPattern) -> str | None:
-    """Recognize a single source-level ``(^|/)body$`` search profile.
+def _literal_capture_body(pattern: sre_parse.SubPattern) -> bool:
+    """Allow captures and alternation of literals, with no body assertions."""
+    for op, value in pattern:
+        if op is sc.LITERAL:
+            continue
+        if op is sc.SUBPATTERN:
+            group, add_flags, del_flags, body = value
+            if group is None or add_flags or del_flags or not _literal_capture_body(body):
+                return False
+            continue
+        if op is sc.BRANCH:
+            if not all(_literal_capture_body(branch) for branch in value[1]):
+                return False
+            continue
+        return False
+    return True
 
-    The prefix group is the only capture. Check the original parsed shape,
-    since factoring a different source expression can produce a similar AST.
-    Nested groups, branch-local anchors and inline flags stay on the ordinary
-    conservative path.
+
+def _start_or_delimiter_body(
+    pattern: str, parsed: sre_parse.SubPattern,
+) -> tuple[str, str] | None:
+    """Recognize source-level ``(^|D)body$`` for literal D `/` or `_`.
+
+    Check the original parsed shape, since factoring another source expression
+    can produce a similar AST. Body captures are ignored for Boolean search;
+    only literal and grouped-literal alternatives are eligible.
     """
-    prefix = "(^|/)"
-    if not (pattern.startswith(prefix) and pattern.endswith("$")):
+    if not pattern.endswith("$"):
         return None
+    delimiter = next((d for d in "/_" if pattern.startswith(f"(^|{d})")), None)
+    if delimiter is None:
+        return None
+    prefix = f"(^|{delimiter})"
     body = pattern[len(prefix):-1]
-    if not body or any(char in body for char in "()|^$"):
+    if not body or "(?" in body:
         return None
-    if parsed.state.groups != 2 or len(parsed) < 2:
+    if len(parsed) < 3:
         return None
     first_op, first_arg = parsed[0]
     if first_op is not sc.SUBPATTERN or len(first_arg) != 4:
@@ -214,16 +236,14 @@ def _start_or_slash_body(pattern: str, parsed: sre_parse.SubPattern) -> str | No
     _, branches = group_body[0][1]
     if [list(branch) for branch in branches] != [
         [(sc.AT, sc.AT_BEGINNING)],
-        [(sc.LITERAL, ord("/"))],
+        [(sc.LITERAL, ord(delimiter))],
     ]:
         return None
     if parsed[-1] != (sc.AT, sc.AT_END):
         return None
-    if any(op is sc.AT for op, _ in parsed[1:-1]):
+    if not _literal_capture_body(parsed[1:-1]):
         return None
-    # The source has no additional groups or anchors. The original CPython
-    # parse above has already checked syntax and the final-dollar semantics.
-    return body
+    return delimiter, body
 
 
 def compile_py_re(
@@ -272,8 +292,9 @@ def compile_py_re(
                             components=tuple(child.meta or {} for child in children),
                         ),
                     )
-            body_source = _start_or_slash_body(pattern, parsed)
-            if body_source is not None:
+            prefix_body = _start_or_delimiter_body(pattern, parsed)
+            if prefix_body is not None:
+                delimiter, body_source = prefix_body
                 child = compile_py_re(
                     body_source, "", "fullmatch", max_length=max_length,
                     allow_exact_unicode_decimal=False,
@@ -282,7 +303,7 @@ def compile_py_re(
                     final_lf = python_trailing_dollar(child.mirror)
                     mirror = Union(
                         final_lf,
-                        Concat(Star(any_char()), Re("/"), final_lf),
+                        Concat(Star(any_char()), Re(delimiter), final_lf),
                     )
                     return CompileResult(
                         mirror=mirror, unencodable_reason=None,
