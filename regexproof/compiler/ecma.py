@@ -259,6 +259,35 @@ def _lower_terminal_search(structure, *, max_length, flags):
     )
 
 
+def _lower_nested_suffix_search(structure, *, max_length):
+    """Union two native-validated Boolean branches of a captured suffix."""
+    if not isinstance(structure, dict):
+        raise Unencodable("per-alternative-anchor")
+    shape = structure.get("nested_suffix_search")
+    if not isinstance(shape, dict):
+        raise Unencodable("per-alternative-anchor")
+    body = shape.get("body")
+    slash = shape.get("slash")
+    question = shape.get("question")
+    if not all(isinstance(value, str) and value for value in (body, slash, question)):
+        raise Unencodable("per-alternative-anchor")
+
+    # The helper admits character-only body elements and exactly the two
+    # observed suffix arms. Reparse each independent branch with regexpp and
+    # demand an exact search mirror before discarding the capture.
+    branches = (f"^{body}{slash}?$", f"^{body}{question}")
+    results = [compile_ecma(source, "", "search", max_length=max_length) for source in branches]
+    if any(result.mirror_exact is not True for result in results):
+        raise Unencodable("per-alternative-anchor")
+    return Union(*(result.mirror for result in results)), composite_meta(
+        leading_caret=True,
+        trailing_dollar=False,
+        word_boundary_wrap=False,
+        wrap_kind="search",
+        mirror_exact=True,
+    )
+
+
 def compile_ecma(
     pattern: str,
     flags: str = "",
@@ -271,6 +300,7 @@ def compile_ecma(
     allow_ascii_prefix_search: bool = False,
     allow_ascii_suffix_search: bool = False,
     allow_ascii_terminal_search: bool = False,
+    allow_ascii_nested_suffix_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
     multiline_only = flags == "m"
@@ -361,6 +391,15 @@ def compile_ecma(
             and "\x00" not in pattern
             and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
         )
+        nested_suffix_ascii_source = (
+            allow_ascii_nested_suffix_search
+            and not flags
+            and call_kind == "search"
+            and gate.get("ok") is True
+            and pattern.isascii()
+            and "\x00" not in pattern
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
         lower_options = dict(
             fold=fold,
             case_fold=js_nonsu_fold_closure,
@@ -382,7 +421,10 @@ def compile_ecma(
             try:
                 mirror, meta = lower(ast, **lower_options)
             except Unencodable as exc:
-                if exc.reason != "per-alternative-anchor" or not (shared_ascii_source or root_ascii_source or terminal_ascii_source) or call_kind != "search":
+                if exc.reason != "per-alternative-anchor" or not (
+                    shared_ascii_source or root_ascii_source or terminal_ascii_source
+                    or nested_suffix_ascii_source
+                ) or call_kind != "search":
                     raise
                 structure = gate.get("structure")
                 if not isinstance(structure, dict):
@@ -407,6 +449,13 @@ def compile_ecma(
                     try:
                         mirror, meta = _lower_terminal_search(
                             structure, max_length=max_length, flags=flags,
+                        )
+                    except Unencodable:
+                        pass
+                if mirror is None and nested_suffix_ascii_source:
+                    try:
+                        mirror, meta = _lower_nested_suffix_search(
+                            structure, max_length=max_length,
                         )
                     except Unencodable:
                         pass
