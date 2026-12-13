@@ -67,6 +67,16 @@ bare fragments under the original case-fold flag; the search mirror joins
 the body to either EOF or a consumed delimiter and trailing text. Other call
 kinds and flags remain outside this lowering.
 
+Unflagged ECMA Boolean `search` over ASCII also admits the native-validated
+root-start form `^body(\/?$|\?)` when the body contains only literal
+characters and the displayed suffix is the sole capture and only nested
+assertion. The compiler separately parses and lowers the optional-slash
+end branch and the question-mark continuation branch, then unions their
+search languages. The capture is discarded only because the caller asks a
+Boolean question. Other capture placements, flags, call kinds and domains
+remain conservative. This is compile-only membership coverage, not a claim
+about cache-policy safety or the subject's provenance.
+
 ## What carries over 1:1 (membership questions)
 
 | Feature | Z3 encoding |

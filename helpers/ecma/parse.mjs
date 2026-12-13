@@ -136,6 +136,7 @@ function structureReport(pattern) {
     prefix_search: prefixSearchShape(pattern),
     suffix_search: suffixSearchShape(pattern),
     terminal_search: terminalSearchShape(pattern),
+    nested_suffix_search: nestedSuffixSearchShape(pattern),
   };
 }
 
@@ -145,6 +146,46 @@ function hasNoCaptures(pattern) {
     onCapturingGroupEnter() { capture = true; },
   });
   return !capture;
+}
+
+// Boolean root-start search with the observed capturing suffix
+// (optional slash + EOF) | question mark. The capture is discarded only by
+// the Boolean compiler path. Keep body and suffix structure character-only
+// so the branch projections cannot change precedence or assertion scope.
+function nestedSuffixSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  if (elements.length < 3) return null;
+  const start = elements[0];
+  const group = elements.at(-1);
+  if (start?.type !== "Assertion" || start.kind !== "start"
+      || group?.type !== "CapturingGroup" || group.alternatives.length !== 2) return null;
+  const body = elements.slice(1, -1);
+  if (body.some((node) => node.type !== "Character")) return null;
+  const left = group.alternatives[0].elements;
+  const right = group.alternatives[1].elements;
+  if (left.length !== 2 || right.length !== 1) return null;
+  const optional = left[0];
+  const end = left[1];
+  const question = right[0];
+  if (optional.type !== "Quantifier" || optional.min !== 0 || optional.max !== 1
+      || optional.element?.type !== "Character" || optional.element.value !== 47
+      || end.type !== "Assertion" || end.kind !== "end"
+      || question.type !== "Character" || question.value !== 63) return null;
+  let captures = 0;
+  let otherAssertion = false;
+  visitRegExpAST(pattern, {
+    onCapturingGroupEnter() { captures++; },
+    onAssertionEnter(node) {
+      if (node !== start && node !== end) otherAssertion = true;
+    },
+  });
+  if (captures !== 1 || otherAssertion) return null;
+  return {
+    body: body.map((node) => node.raw).join(""),
+    slash: optional.element.raw,
+    question: question.raw,
+  };
 }
 
 // Boolean search with one terminal noncapturing group containing exactly one
