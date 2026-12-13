@@ -67,6 +67,14 @@ bare fragments under the original case-fold flag; the search mirror joins
 the body to either EOF or a consumed delimiter and trailing text. Other call
 kinds and flags remain outside this lowering.
 
+For an `i`-only Boolean `search`, a final captured `([?#/]|$)` or `(\?|$)`
+may use the same delimiter-or-EOF language when regexpp confirms one root
+branch, a single-character delimiter arm, and no other assertions. Captures
+in the body are ignored only for membership; the exact body and delimiter
+fragments must compile under the original case fold. Other flags, result
+consumers, domains, delimiter forms and anchor placements remain outside this
+profile.
+
 Unflagged ECMA Boolean `search` over ASCII also admits the native-validated
 root-start form `^body(\/?$|\?)` when the body contains only literal
 characters and the displayed suffix is the sole capture and only nested

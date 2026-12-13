@@ -222,11 +222,11 @@ def _lower_suffix_search(structure, *, max_length):
     )
 
 
-def _lower_terminal_search(structure, *, max_length, flags):
+def _lower_terminal_search(structure, *, max_length, flags, shape_key="terminal_search"):
     """Search an exact body followed by one delimiter or strict EOF."""
     if not isinstance(structure, dict):
         raise Unencodable("per-alternative-anchor")
-    shape = structure.get("terminal_search")
+    shape = structure.get(shape_key)
     if not isinstance(shape, dict):
         raise Unencodable("per-alternative-anchor")
     body = shape.get("body")
@@ -300,6 +300,7 @@ def compile_ecma(
     allow_ascii_prefix_search: bool = False,
     allow_ascii_suffix_search: bool = False,
     allow_ascii_terminal_search: bool = False,
+    allow_ascii_captured_terminal_search: bool = False,
     allow_ascii_nested_suffix_search: bool = False,
 ) -> CompileResult:
     indices_search = flags == "d" and call_kind == "search"
@@ -391,6 +392,15 @@ def compile_ecma(
             and "\x00" not in pattern
             and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
         )
+        captured_terminal_ascii_source = (
+            allow_ascii_captured_terminal_search
+            and flags == "i"
+            and call_kind == "search"
+            and gate.get("ok") is True
+            and pattern.isascii()
+            and "\x00" not in pattern
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
         nested_suffix_ascii_source = (
             allow_ascii_nested_suffix_search
             and not flags
@@ -423,7 +433,7 @@ def compile_ecma(
             except Unencodable as exc:
                 if exc.reason != "per-alternative-anchor" or not (
                     shared_ascii_source or root_ascii_source or terminal_ascii_source
-                    or nested_suffix_ascii_source
+                    or captured_terminal_ascii_source or nested_suffix_ascii_source
                 ) or call_kind != "search":
                     raise
                 structure = gate.get("structure")
@@ -449,6 +459,14 @@ def compile_ecma(
                     try:
                         mirror, meta = _lower_terminal_search(
                             structure, max_length=max_length, flags=flags,
+                        )
+                    except Unencodable:
+                        pass
+                if mirror is None and captured_terminal_ascii_source:
+                    try:
+                        mirror, meta = _lower_terminal_search(
+                            structure, max_length=max_length, flags=flags,
+                            shape_key="captured_terminal_search",
                         )
                     except Unencodable:
                         pass

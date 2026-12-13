@@ -70,6 +70,7 @@ def _compile_dialect(
     allow_ascii_ecma_prefix_search: bool = True,
     allow_ascii_ecma_suffix_search: bool = True,
     allow_ascii_ecma_terminal_search: bool = True,
+    allow_ascii_ecma_captured_terminal_search: bool = True,
     allow_ascii_ecma_nested_suffix_search: bool = True,
     allow_ascii_re2_leading_ignorecase: bool = True,
     allow_ascii_re2_leading_dotall: bool = True,
@@ -98,6 +99,9 @@ def _compile_dialect(
             allow_ascii_prefix_search=allow_ascii_ecma_prefix_search and domain == "ascii",
             allow_ascii_suffix_search=allow_ascii_ecma_suffix_search and domain == "ascii",
             allow_ascii_terminal_search=allow_ascii_ecma_terminal_search and domain == "ascii",
+            allow_ascii_captured_terminal_search=(
+                allow_ascii_ecma_captured_terminal_search and domain == "ascii"
+            ),
             allow_ascii_nested_suffix_search=(
                 allow_ascii_ecma_nested_suffix_search and domain == "ascii"
             ),
@@ -207,6 +211,7 @@ def compile_pattern(
             allow_ascii_ecma_prefix_search=False,
             allow_ascii_ecma_suffix_search=False,
             allow_ascii_ecma_terminal_search=False,
+            allow_ascii_ecma_captured_terminal_search=False,
             allow_ascii_ecma_nested_suffix_search=False,
             allow_ascii_re2_leading_ignorecase=False,
             allow_ascii_re2_leading_dotall=False,
