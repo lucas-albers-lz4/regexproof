@@ -173,6 +173,67 @@ def _boolean_search_consumers(tree: ast.AST) -> dict[ast.Call, list[dict[str, in
             for call in calls:
                 if literal_multiline_compile(call):
                     result[call] = sites
+
+    # A direct re.search call has no reusable match object when its immediate
+    # consumer is the builtin bool. Require an unshadowed, literal native re
+    # import and literal multiline flags before sharing the membership gate.
+    native_re = sum(
+        alias.name == "re" and alias.asname is None
+        for stmt in getattr(tree, "body", ()) if isinstance(stmt, ast.Import)
+        for alias in stmt.names
+    ) == 1
+    def opaque_name_binding(node: ast.AST, name: str) -> bool:
+        return (
+            (isinstance(node, ast.ExceptHandler) and node.name == name)
+            or (isinstance(node, (ast.MatchAs, ast.MatchStar)) and node.name == name)
+            or (isinstance(node, ast.MatchMapping) and node.rest == name)
+        )
+
+    re_shadowed = any(
+        (isinstance(node, ast.Name) and node.id == "re"
+        and isinstance(node.ctx, (ast.Store, ast.Del)))
+        or (isinstance(node, ast.arg) and node.arg == "re")
+        or (isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        and node.name == "re")
+        or (isinstance(node, (ast.Import, ast.ImportFrom))
+        and any((alias.asname or alias.name.split(".", 1)[0]) == "re"
+                and not (isinstance(node, ast.Import) and alias.name == "re"
+                         and alias.asname is None)
+                for alias in node.names))
+        or (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+            and node.value.id == "re" and node.attr in {"search", "M", "MULTILINE"}
+            and isinstance(node.ctx, (ast.Store, ast.Del)))
+        or opaque_name_binding(node, "re")
+        for node in ast.walk(tree)
+    )
+    opaque_import = any(
+        isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names)
+        for node in ast.walk(tree)
+    )
+    bool_shadowed = "bool" in shadowed_builtins or any(
+        (isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        and node.name == "bool") or opaque_name_binding(node, "bool")
+        for node in ast.walk(tree)
+    )
+    if native_re and not re_shadowed and not bool_shadowed and not opaque_import:
+        for call in (node for node in ast.walk(tree) if isinstance(node, ast.Call)):
+            if not (
+                isinstance(call.func, ast.Attribute) and call.func.attr == "search"
+                and isinstance(call.func.value, ast.Name) and call.func.value.id == "re"
+                and len(call.args) == 3 and not call.keywords
+                and isinstance(call.args[0], ast.Constant)
+                and isinstance(call.args[0].value, str)
+                and isinstance(call.args[2], ast.Attribute)
+                and isinstance(call.args[2].value, ast.Name)
+                and call.args[2].value.id == "re"
+                and call.args[2].attr in {"M", "MULTILINE"}
+            ):
+                continue
+            parent = parents.get(call)
+            if (isinstance(parent, ast.Call) and isinstance(parent.func, ast.Name)
+                    and parent.func.id == "bool" and parent.args == [call]
+                    and not parent.keywords):
+                result[call] = [{"line": call.lineno, "column": call.col_offset}]
     return result
 
 
@@ -246,7 +307,7 @@ def extract_python(source: str, *, repo: str, file: str) -> list[dict[str, Any]]
                 unencodable_reason=reason,
                 extra_fields=(
                     {"consumer_use": "boolean_search", "consumer_sites": boolean_consumers[node]}
-                    if method == "compile" and node in boolean_consumers else None
+                    if method in {"compile", "search"} and node in boolean_consumers else None
                 ),
             )
         )
