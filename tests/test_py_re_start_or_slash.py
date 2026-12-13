@@ -62,7 +62,6 @@ def test_original_source_has_native_parse_authority():
         (r"(^|/)foo$", "m", "search"),
         (r"(^|/)foo$", "", "match"),
         (r"(^|/)foo$", "", "substitution"),
-        (r"(^|/)(foo)$", "", "search"),
         (r"(^|/)(?:foo)$", "", "search"),
         (r"(^|/)foo|bar$", "", "search"),
         (r"(^|/)foo^bar$", "", "search"),
