@@ -72,6 +72,19 @@ def _normalize_flags(flags: str) -> str:
     return "".join(sorted(set(flags.lower())))
 
 
+def _contains_anchor(parsed: sre_parse.SubPattern | list) -> bool:
+    for op, value in parsed:
+        if op is sc.AT:
+            return True
+        if op is sc.SUBPATTERN and _contains_anchor(value[-1]):
+            return True
+        if op is sc.BRANCH and any(_contains_anchor(arm) for arm in value[1]):
+            return True
+        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _contains_anchor(value[2]):
+            return True
+    return False
+
+
 def python_re_engine_version() -> str:
     """Version Python parser and Unicode database inputs to a cached mirror."""
     minor = f"{sys.version_info.major}.{sys.version_info.minor}"
@@ -253,12 +266,13 @@ def compile_py_re(
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
     allow_exact_unicode_decimal: bool = True,
+    boolean_search_use: bool = False,
 ) -> CompileResult:
     flags = _normalize_flags(flags)
     try:
         if len(pattern) > max_length:
             raise Unencodable("pattern-too-long")
-        if "m" in flags:
+        if "m" in flags and not boolean_search_use:
             raise Unencodable("m-flag")
         flag_bits = _flags_from_string(flags)
         # VERBOSE: let sre_parse preprocess whitespace/comments.
@@ -268,6 +282,28 @@ def compile_py_re(
         parsed = sre_parse.parse(pattern, flag_bits, state=state)
         effective = int(getattr(state, "flags", flag_bits) or flag_bits)
         if effective & re.MULTILINE:
+            if (
+                flags == "m" and boolean_search_use and call_kind == "search"
+                and pattern.startswith("^") and parsed
+                and parsed[0] == (sc.AT, sc.AT_BEGINNING)
+                and not _contains_anchor(parsed[1:])
+            ):
+                child = compile_py_re(
+                    pattern[1:], "", "fullmatch", max_length=max_length,
+                    allow_exact_unicode_decimal=False,
+                )
+                if child.mirror_exact is True and child.declared_domain == "unicode":
+                    prefix = Union(Re(""), Concat(Star(any_char()), Re("\n")))
+                    return CompileResult(
+                        mirror=Concat(prefix, child.mirror, Star(any_char())),
+                        unencodable_reason=None, dialect="py_re", call_kind=call_kind,
+                        flags=flags, pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=False, trailing_dollar=False,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True, components=(child.meta or {},),
+                        ),
+                    )
             raise Unencodable("m-flag")
         if not flags and call_kind == "search":
             arms = _simple_root_alternatives(pattern)

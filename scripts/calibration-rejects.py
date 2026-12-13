@@ -93,6 +93,7 @@ def measure_repo(checkout: Path, observation: dict) -> dict:
             "call_kind": record["call_kind"],
             "domain": record.get("domain") or DEFAULT_DOMAIN,
             "shell_flags": record.get("shell_flags"),
+            "boolean_search_use": record.get("consumer_use") == "boolean_search",
         }, sort_keys=True))
         if category == "encodable":
             mirror_certification[reason] += 1

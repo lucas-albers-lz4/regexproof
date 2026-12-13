@@ -91,6 +91,7 @@ def _compile_one_record(
             shell_flags=rec.get("shell_flags"),
             cache=cache,
             cache_stats=local_cache_stats,
+            boolean_search_use=rec.get("consumer_use") == "boolean_search",
         )
     except MemoryError as exc:
         raise BudgetBreached(
