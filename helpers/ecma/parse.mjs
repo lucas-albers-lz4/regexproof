@@ -132,10 +132,19 @@ function structureReport(pattern) {
     top_level_alternation: pattern.alternatives.length > 1,
     root_search_edge_anchors:
       (multilineSearch || pattern.alternatives.length > 1) && hasOnlyRootSearchEdgeAnchors(pattern),
+    root_search_capture_free: hasNoCaptures(pattern),
     prefix_search: prefixSearchShape(pattern),
     suffix_search: suffixSearchShape(pattern),
     terminal_search: terminalSearchShape(pattern),
   };
+}
+
+function hasNoCaptures(pattern) {
+  let capture = false;
+  visitRegExpAST(pattern, {
+    onCapturingGroupEnter() { capture = true; },
+  });
+  return !capture;
 }
 
 // Boolean search with one terminal noncapturing group containing exactly one

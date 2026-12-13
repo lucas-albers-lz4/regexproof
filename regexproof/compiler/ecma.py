@@ -337,6 +337,21 @@ def compile_ecma(
             and pattern.isascii()
             and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
         )
+        root_ascii_source = (
+            allow_ascii_root_search
+            and flags in {"", "i"}
+            and call_kind == "search"
+            and gate.get("ok") is True
+            and (
+                not flags
+                or (
+                    isinstance(gate.get("structure"), dict)
+                    and gate["structure"].get("root_search_capture_free") is True
+                )
+            )
+            and pattern.isascii()
+            and _ASCII_SHARED_SOURCE.fullmatch(pattern) is not None
+        )
         terminal_ascii_source = (
             allow_ascii_terminal_search
             and flags in {"", "i"}
@@ -367,13 +382,13 @@ def compile_ecma(
             try:
                 mirror, meta = lower(ast, **lower_options)
             except Unencodable as exc:
-                if exc.reason != "per-alternative-anchor" or not (shared_ascii_source or terminal_ascii_source) or call_kind != "search":
+                if exc.reason != "per-alternative-anchor" or not (shared_ascii_source or root_ascii_source or terminal_ascii_source) or call_kind != "search":
                     raise
                 structure = gate.get("structure")
                 if not isinstance(structure, dict):
                     structure = {}
                 mirror = None
-                if shared_ascii_source and allow_ascii_root_search:
+                if root_ascii_source:
                     try:
                         mirror, meta = _lower_root_search(ast, structure, lower_options)
                     except Unencodable:
