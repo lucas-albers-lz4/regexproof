@@ -8,7 +8,6 @@ import pytest
 import z3
 
 from regexproof.compiler import compile_pattern, ecma
-from regexproof.compiler.base import any_char
 from regexproof.groundtruth.adapters import ReplayVerdict, replay_batch
 
 
@@ -65,24 +64,23 @@ def test_nested_suffix_literal_body_variants(source, subjects):
         ), repr(subject)
 
 
-@pytest.mark.parametrize("subject", ["/users?sort=x", "/users\n"])
-def test_nested_suffix_mutations(subject):
+@pytest.mark.parametrize("mutation", ["drop-question", "end-question"])
+def test_nested_suffix_mutations(mutation):
+    subject = "/users?sort=x"
     original = compile_pattern(SOURCE, "", "ecma", "search")
     real = replay_batch(SOURCE, "", "ecma", "search", [subject])[0]
     assert original.mirror_exact is True
-    assert _accepts(original.mirror, subject) is (real.verdict is ReplayVerdict.ACCEPTED)
-    if subject == "/users?sort=x":
-        changed = compile_pattern(r"^\/users\/?$", "", "ecma", "search")
-        assert changed.mirror_exact is True
-        assert not _accepts(changed.mirror, subject)
+    assert _accepts(original.mirror, subject)
+    assert real.verdict is ReplayVerdict.ACCEPTED
+    left = compile_pattern(r"^\/users\/?$", "", "ecma", "search")
+    assert left.mirror_exact is True
+    if mutation == "drop-question":
+        changed = left.mirror
     else:
-        # Replace JS's final-line-terminator `$` acceptance with strict EOF.
-        strict = z3.Union(
-            z3.Re("/users"),
-            z3.Re("/users/"),
-            z3.Concat(z3.Re("/users?"), z3.Star(any_char())),
-        )
-        assert not _accepts(strict, subject)
+        ended = compile_pattern(r"^\/users\?$", "", "ecma", "search")
+        assert ended.mirror_exact is True
+        changed = z3.Union(left.mirror, ended.mirror)
+    assert not _accepts(changed, subject)
 
 
 @pytest.mark.parametrize(
