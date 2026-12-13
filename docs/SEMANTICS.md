@@ -111,6 +111,14 @@ behavior; groups, complex escapes, extra alternatives, other flags, and
 non-search calls remain outside the profile. CPython's factored parse tree
 alone does not establish where the source-level alternatives began.
 
+Unflagged Python `search` also recognizes the source shape `(^|/)body$`
+when CPython confirms the exact prefix group, it is the sole capture,
+and `body` has no groups, alternatives or anchors. The body must compile
+exactly over Unicode. The mirror unions the input-start body with the
+slash-prefixed search branch; each keeps Python's final-LF `$` behavior.
+Other flags and call kinds remain outside this path. This is Boolean
+membership only; it does not mirror capture values.
+
 ## `\d` / `\s` / `\w` and line terminators
 
 Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
