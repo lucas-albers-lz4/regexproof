@@ -26,6 +26,7 @@ from regexproof.compiler.base import (
     Unencodable,
     add_compiler_meta,
     any_char,
+    composite_meta,
     python_trailing_dollar,
     repeat_z3,
     wrap_call_kind,
@@ -136,6 +137,56 @@ def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str, ignoreca
     return _decimal_fullmatch_body(body, ignorecase)
 
 
+def _simple_root_alternatives(pattern: str) -> tuple[str, str] | None:
+    """Find two source-level anchored arms without relying on parser factoring.
+
+    CPython's parser can hoist a shared ``^`` and character class across arms.
+    This deliberately small source gate excludes groups, inline flags and
+    complex escapes. The original expression and each arm are parsed again
+    by CPython before any mirror is certified.
+    """
+    if any(ch in pattern for ch in "()"):
+        return None
+    in_class = False
+    escaped = False
+    separators: list[int] = []
+    for index, char in enumerate(pattern):
+        if escaped:
+            if char not in r"[]\.^$-+?{}|":
+                return None
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == "[" and not in_class:
+            in_class = True
+        elif char == "]" and in_class:
+            in_class = False
+        elif char == "|" and not in_class:
+            separators.append(index)
+    if escaped or in_class or len(separators) != 1:
+        return None
+    left, right = pattern[: separators[0]], pattern[separators[0] + 1 :]
+    if not all(arm.startswith("^") and arm.endswith("$") and len(arm) > 2
+               for arm in (left, right)):
+        return None
+    # Internal source anchors remain on the existing rejection path. An
+    # escaped anchor or a class member is already handled by the arm parser.
+    for arm in (left, right):
+        in_class = escaped = False
+        for index, char in enumerate(arm):
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == "[" and not in_class:
+                in_class = True
+            elif char == "]" and in_class:
+                in_class = False
+            elif not in_class and char in "^$" and index not in (0, len(arm) - 1):
+                return None
+    return left, right
+
+
 def compile_py_re(
     pattern: str,
     flags: str = "",
@@ -159,6 +210,29 @@ def compile_py_re(
         effective = int(getattr(state, "flags", flag_bits) or flag_bits)
         if effective & re.MULTILINE:
             raise Unencodable("m-flag")
+        if not flags and call_kind == "search":
+            arms = _simple_root_alternatives(pattern)
+            if arms is not None:
+                children = tuple(
+                    compile_py_re(arm, "", "search", max_length=max_length,
+                                  allow_exact_unicode_decimal=False)
+                    for arm in arms
+                )
+                if all(child.mirror_exact is True and child.declared_domain == "unicode"
+                       and child.leading_caret is True and child.trailing_dollar is True
+                       for child in children):
+                    return CompileResult(
+                        mirror=Union(*(child.mirror for child in children)),
+                        unencodable_reason=None,
+                        dialect="py_re", call_kind=call_kind, flags=flags,
+                        pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=True, trailing_dollar=True,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True,
+                            components=tuple(child.meta or {} for child in children),
+                        ),
+                    )
         ascii_only = bool(effective & re.ASCII)
         ignorecase = bool(effective & re.IGNORECASE)
         dotall = bool(effective & re.DOTALL)
