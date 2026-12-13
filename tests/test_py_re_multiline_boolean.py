@@ -50,6 +50,42 @@ def test_mixed_flag_list_tags_only_literal_multiline_members():
 
 
 @pytest.mark.parametrize(
+    "source,expected",
+    [
+        ('import re\nx = bool(re.search(r"^a", text, re.M))', True),
+        ('import re\nx = bool(re.search(r"^a", text, re.MULTILINE))', True),
+        ('import re\nx = re.search(r"^a", text, re.M)', False),
+        ('import re\nx = re.search(r"^a", text, re.M).group(0)', False),
+        ('import re\nx = bool(re.search(r"^a", text, re.M | re.I))', False),
+        ('import re\nx = bool(re.search(pattern, text, re.M))', False),
+        ('import re\nx = bool(re.search(r"^a", text, flags=re.M))', False),
+        ('import re\nbool = lambda x: x\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\ndef f(re): return bool(re.search(r"^a", text, re.M))', False),
+        ('import re as regex\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\nfrom other import re\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\ndef bool(x): return x\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\ndef re(): pass\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\nfrom other import *\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\nre.search = custom\nx = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\ntry: pass\nexcept Exception as re: '\
+         'x = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\ntry: pass\nexcept Exception as bool: '\
+         'x = bool(re.search(r"^a", text, re.M))', False),
+        ('import re\nmatch value:\n case re: '\
+         'x = bool(re.search(r"^a", text, re.M))', False),
+    ],
+)
+def test_direct_boolean_search_tag_is_fail_closed(source, expected):
+    records = extract_python(source, repo="fixture/test", file="fixture.py")
+    assert len(records) == 1
+    assert (records[0].get("consumer_use") == "boolean_search") is expected
+    if expected:
+        assert records[0]["consumer_sites"] == [
+            {"line": records[0]["line"], "column": records[0]["column"]}
+        ]
+
+
+@pytest.mark.parametrize(
     "source,subjects",
     [
         (r"^BREAKING(?: CHANGE|-CHANGE):",

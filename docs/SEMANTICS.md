@@ -131,8 +131,10 @@ The Python compiler rejects multiline mode by default, including the inline
 flag. A scoped exception accepts an explicit `re.M` or `re.MULTILINE` Python
 `re.compile` declaration only when the extractor records source-local Boolean
 `search` consumers. The AST gate accepts direct `if` or `bool(...)` use and a
-literal list consumed only by `any(p.search(...) for p in patterns)`; aliases,
-rebinding, match-result use and mixed consumers remain untagged. This
+literal list consumed only by `any(p.search(...) for p in patterns)`. It also
+accepts literal `bool(re.search(pattern, subject, re.M))` calls with an
+unshadowed native `re` import and builtin `bool`; `re.MULTILINE` is equivalent.
+Aliases, rebinding, match-result use and mixed consumers remain untagged. This
 `consumer_use` field does not enter the canonical ID and is a use assumption,
 not proof about dynamic imports. The compiler independently requires exactly
 the `m` flag, a CPython-parsed leading `^`, no other anchors and an exact
