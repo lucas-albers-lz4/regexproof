@@ -45,6 +45,19 @@
       "description": "Encoding domain; defaults to ascii when absent (schema v1 compat)"
     },
     "context_snippet": { "type": "string", "maxLength": 500 },
+    "consumer_use": { "type": "string", "enum": ["boolean_search"] },
+    "consumer_sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line", "column"],
+        "additionalProperties": false,
+        "properties": {
+          "line": { "type": "integer", "minimum": 1 },
+          "column": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
     "unencodable_reason": {
       "type": "string",
       "description": "Present when the site cannot be compiled; never folded into regex_id"

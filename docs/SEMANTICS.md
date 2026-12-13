@@ -127,7 +127,19 @@ for any cross-dialect “same pattern” claim.
 
 Python's terminal `$` can match before a final LF under search or match.
 Fullmatch still requires the entire input, and `\Z` requires strict EOF.
-The Python compiler rejects multiline mode, including the inline flag.
+The Python compiler rejects multiline mode by default, including the inline
+flag. A scoped exception accepts an explicit `re.M` or `re.MULTILINE` Python
+`re.compile` declaration only when the extractor records source-local Boolean
+`search` consumers. The AST gate accepts direct `if` or `bool(...)` use and a
+literal list consumed only by `any(p.search(...) for p in patterns)`; aliases,
+rebinding, match-result use and mixed consumers remain untagged. This
+`consumer_use` field does not enter the canonical ID and is a use assumption,
+not proof about dynamic imports. The compiler independently requires exactly
+the `m` flag, a CPython-parsed leading `^`, no other anchors and an exact
+Unicode fullmatch mirror for the body. It permits the match to begin at input
+start or just after LF, then permits any suffix. CR is not a Python line-start
+edge. Other multiline forms stay rejected. This is Boolean membership only;
+captures and match spans are not mirrored.
 For unflagged Boolean search, two source-level alternatives with independent
 `^` and `$` edges can be search-wrapped separately and unioned. This path
 requires CPython to parse the original expression and each group-free arm,

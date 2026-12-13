@@ -60,6 +60,7 @@ def mirror_cache_key(
     z3_version: str,
     max_length: int | None = None,
     engine_version: str | None = None,
+    boolean_search_use: bool = False,
 ) -> str:
     """Hash the complete post-normalization compile-input tuple."""
     encoded = canonical_length_prefixed(
@@ -74,6 +75,7 @@ def mirror_cache_key(
             z3_version,
             max_length,
             engine_version,
+            boolean_search_use,
         )
     )
     return hashlib.sha256(encoded).hexdigest()

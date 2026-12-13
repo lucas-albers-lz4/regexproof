@@ -75,6 +75,7 @@ def _compile_dialect(
     allow_ascii_ecma_nested_suffix_search: bool = True,
     allow_ascii_re2_leading_ignorecase: bool = True,
     allow_ascii_re2_leading_dotall: bool = True,
+    boolean_search_use: bool = False,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
@@ -83,6 +84,7 @@ def _compile_dialect(
             call_kind=call_kind,
             max_length=max_length,
             allow_exact_unicode_decimal=allow_exact_unicode_decimal,
+            boolean_search_use=boolean_search_use,
         )
     if dialect == "ecma":
         from regexproof.compiler.ecma import compile_ecma
@@ -184,6 +186,7 @@ def compile_pattern(
     cache: Any | None = None,
     cache_dir: str | None = None,
     cache_stats: dict[str, int] | None = None,
+    boolean_search_use: bool = False,
 ):
     """Dispatch to a dialect compiler. Never use z3.Re(pattern_string).
 
@@ -251,6 +254,7 @@ def compile_pattern(
                 z3.get_version_string(),
                 max_length,
                 engine_version,
+                boolean_search_use,
             )
             artifact = cache.get(cache_key)
             if artifact is not None:
@@ -342,6 +346,7 @@ def compile_pattern(
                 call_kind,
                 max_length=max_length,
                 domain=domain,
+                boolean_search_use=boolean_search_use,
             )
         )
     except Unencodable as exc:
