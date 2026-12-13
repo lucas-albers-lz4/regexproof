@@ -136,6 +136,7 @@ function structureReport(pattern) {
     prefix_search: prefixSearchShape(pattern),
     suffix_search: suffixSearchShape(pattern),
     terminal_search: terminalSearchShape(pattern),
+    captured_terminal_search: capturedTerminalSearchShape(pattern),
     nested_suffix_search: nestedSuffixSearchShape(pattern),
   };
 }
@@ -223,6 +224,40 @@ function terminalSearchShape(pattern) {
   return {
     body: elements.slice(0, -1).map((node) => node.raw).join(""),
     delimiters: delimiters.map((node) => node.raw),
+  };
+}
+
+// A Boolean-only captured terminal D|$ group. The observed i-flag callers
+// use [? # /] or a literal question mark as D. Other assertions are outside
+// this profile; captures in the body are harmless only to Boolean membership.
+function capturedTerminalSearchShape(pattern) {
+  if (pattern.alternatives.length !== 1) return null;
+  const elements = pattern.alternatives[0].elements;
+  if (elements.length < 2) return null;
+  const group = elements.at(-1);
+  if (group?.type !== "CapturingGroup" || group.alternatives.length !== 2) return null;
+  const left = group.alternatives[0].elements;
+  const right = group.alternatives[1].elements;
+  if (left.length !== 1 || right.length !== 1) return null;
+  const delimiter = left[0];
+  const end = right[0];
+  const routeClass = delimiter.type === "CharacterClass" && !delimiter.negate
+    && delimiter.elements.length === 3
+    && delimiter.elements.every((node) => node.type === "Character")
+    && new Set(delimiter.elements.map((node) => node.value)).size === 3
+    && delimiter.elements.every((node) => [35, 47, 63].includes(node.value));
+  if (!routeClass && !(delimiter.type === "Character" && delimiter.value === 63)) return null;
+  if (end.type !== "Assertion" || end.kind !== "end") return null;
+  let otherAssertion = false;
+  visitRegExpAST(pattern, {
+    onAssertionEnter(node) {
+      if (node !== end) otherAssertion = true;
+    },
+  });
+  if (otherAssertion) return null;
+  return {
+    body: elements.slice(0, -1).map((node) => node.raw).join(""),
+    delimiters: [delimiter.raw],
   };
 }
 
