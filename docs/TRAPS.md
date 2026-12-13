@@ -308,11 +308,11 @@ Never treat TIMEOUT/`unknown` as a pass when probing a lengthened cap.
 
 ## 22. ECMA flags `m` / `u` / `v` / sticky (`g`/`y`/`d`) — reject, do not approximate
 
-JS RegExp flags beyond `i`/`s` are **explicit rejects** in `compile_ecma`:
+JS RegExp flags require their own native semantics in `compile_ecma`:
 
 | Flag | Reason | Triage |
 |---|---|---|
-| `m` | `^`/`$` become line-anchored | Rewrite (IndexOf/split) or LOOKBEHIND_REWRITE notes |
+| `m` | `^`/`$` become line-anchored | Admit only the single-branch ASCII Boolean search profile with direct root-edge assertions; reject other shapes |
 | `u` / `v` | Unicode / Unicode-sets mode | Stock Z3 ASCII domain — route to triage, not silent BMP approx |
 | `g` / `y` | Stateful `lastIndex` | `stateful` — not a regular language question |
 | `d` | `hasIndices` match metadata | Admit `d` alone for boolean `search`. Other call kinds and combinations remain rejected. |
@@ -378,8 +378,10 @@ eliminate the under-approximation.
 
 - `^a|b` must not compile as `^(a|b)`. Shared `at_start`/`meta` across `Alt`
   branches caused search under-approx (`xb` accepted by real engines,
-  rejected by the mirror). Reject `per-alternative-anchor` (parity with
-  `py_re`) until per-alt wraps exist.
+  rejected by the mirror). The narrow ECMA ASCII Boolean search path now wraps
+  each regexpp-confirmed root branch independently and unions the results;
+  its `i`-only extension also requires no captures. Python and unsupported
+  ECMA shapes still reject `per-alternative-anchor`.
 - `strip_atomic_and_possessive("a}+")` must preserve `a}+` — `}` is a
   possessive closer only after a real `{n,m}` brace, not after a literal
   `}`. Same guard for lazy `}?`.
