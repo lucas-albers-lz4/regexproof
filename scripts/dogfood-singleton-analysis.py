@@ -34,6 +34,7 @@ import json
 import re
 import subprocess
 import sys
+import tokenize
 from collections import Counter, namedtuple
 from pathlib import Path
 
@@ -110,6 +111,31 @@ def _filtered(rel: str) -> bool:
     return any(part.startswith(".") and part != ".gitignore" for part in parts)
 
 
+_COOKIECUTTER_VAR = re.compile(r"\{\{\s*cookiecutter\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
+
+
+def _unrendered_cookiecutter_source(path: Path, root: Path) -> bool:
+    """Recognize unrendered path substitutions declared by a template root."""
+    if _COOKIECUTTER_VAR.search(str(path.relative_to(root))) is None:
+        return False
+    for parent in path.parents:
+        config = parent / "cookiecutter.json"
+        if not config.is_symlink() and config.is_file():
+            try:
+                values = (
+                    json.loads(config.read_text(encoding="utf-8"))
+                    if config.stat().st_size <= MAX_FILE_BYTES
+                    else None
+                )
+            except (OSError, ValueError):
+                return False
+            variables = set(_COOKIECUTTER_VAR.findall(str(path.relative_to(parent))))
+            return isinstance(values, dict) and bool(variables) and variables <= values.keys()
+        if parent == root:
+            break
+    return False
+
+
 def _classify(rel: str, first_line: str, *, dir_mode: bool) -> str | None:
     """Return 'py' | 'js' | 'go' | 'sh' | None for a repo-relative path."""
     ext = Path(rel).suffix.lower()
@@ -131,7 +157,7 @@ def _classify(rel: str, first_line: str, *, dir_mode: bool) -> str | None:
 
 
 def extract_repo(name: str, path: str, *, dir_mode: bool = False,
-                 exts: set[str] | None = None) -> RepoScan:
+                 exts: set[str] | None = None, shell_only: bool = False) -> RepoScan:
     """Extract all regex-site records from one repo.
 
     dir_mode selects the full OpenWrt shell surface (*.sh, *.bash, *.init,
@@ -139,12 +165,17 @@ def extract_repo(name: str, path: str, *, dir_mode: bool = False,
     .sh only, as before.
     exts (normalized, dot-prefixed) restricts the walk to those suffixes and
     disables init.d/shebang sniffing.  Files larger than MAX_FILE_BYTES are
-    skipped (counted in oversized_files), never read.
+    skipped (counted in oversized_files), without parsing. In shell-only
+    mode, classify the path or perform a bounded shebang check before applying
+    the full-file cap, so other dialects and assets cannot block the scan.
+    In a Python-only scan, a path containing a Cookiecutter variable declared
+    in its enclosing template configuration is unrendered.
     """
     records: list[dict] = []
     per_file: list[tuple[str, int]] = []
     scanned = oversized = 0
     walk_root = Path(path)
+    python_scope = exts == {".py"}
     if walk_root.name == "staged_probes":
         # Never walk staged probes (CI guard #559) — return a consistent
         # RepoScan (the namedtuple, not a bare tuple).
@@ -158,17 +189,26 @@ def extract_repo(name: str, path: str, *, dir_mode: bool = False,
         if exts is not None and p.suffix.lower() not in exts:
             continue
         try:
-            size = p.stat().st_size
+            kind = _classify(rel, "", dir_mode=dir_mode)
+            if shell_only and kind is None:
+                with p.open(encoding="utf-8", errors="replace") as handle:
+                    kind = _classify(rel, handle.readline(MAX_FILE_BYTES + 1), dir_mode=dir_mode)
+            if shell_only and kind != "sh":
+                continue
+            if python_scope and _unrendered_cookiecutter_source(p, walk_root):
+                continue
+            if p.stat().st_size > MAX_FILE_BYTES:
+                oversized += 1
+                continue
+            if kind == "py":
+                with tokenize.open(p) as handle:
+                    src = handle.read()
+            else:
+                src = p.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        if size > MAX_FILE_BYTES:
-            oversized += 1  # documented skip — never read, cannot OOM
-            continue
-        try:
-            src = p.read_text(encoding="utf-8", errors="replace")
-        except OSError:
-            continue
-        kind = _classify(rel, src.split("\n", 1)[0], dir_mode=dir_mode)
+        if kind is None:
+            kind = _classify(rel, src.split("\n", 1)[0], dir_mode=dir_mode)
         if kind is None:
             continue
         scanned += 1

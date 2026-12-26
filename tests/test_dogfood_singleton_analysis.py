@@ -330,3 +330,63 @@ def test_single_quote_backslash_is_literal():
     still closes the string, and a later grep is a real site."""
     assert dsa.extract_shell_patterns("echo 'x\\'; grep 'foo' f") == ["foo"]
     assert dsa.extract_shell_patterns('echo "a\\""; grep \'foo\' f') == ["foo"]
+
+
+def test_shell_only_scope_skips_other_languages_before_size_or_parse(tmp_path, monkeypatch):
+    _write_fixture(tmp_path)
+    monkeypatch.setattr(dsa, "MAX_FILE_BYTES", 128)
+    (tmp_path / "oversized.json").write_bytes(b" " * 256)
+    (tmp_path / "broken.js").write_bytes(b" " * 256)
+    (tmp_path / "broken.py").write_text("def ):", encoding="utf-8")
+    (tmp_path / "oversized-tool").write_bytes(b"#!/bin/sh\n" + b"#" * 256)
+    scan = dsa.extract_repo("t", str(tmp_path), dir_mode=True, shell_only=True)
+    assert scan.oversized_files == 1
+    assert dict(scan.per_file) == {key: count for key, count in _FIXTURE_COUNTS.items()
+                                  if key != "x.py"}
+
+
+def test_python_inventory_respects_bom_and_source_encoding(tmp_path):
+    (tmp_path / "bom.py").write_bytes(b'\xef\xbb\xbfimport re\nre.compile("bom")\n')
+    (tmp_path / "latin.py").write_bytes(b'# coding: latin-1\nimport re\nre.compile("caf\xe9")\n')
+    scan = dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+    assert [row["pattern"] for row in scan.records] == ["bom", "café"]
+
+
+
+def test_skips_configured_cookiecutter_template_paths_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(dsa, "MAX_FILE_BYTES", 160)
+    template = tmp_path / "plugin"
+    template.mkdir()
+    (template / "cookiecutter.json").write_text('{"project": "demo"}', encoding="utf-8")
+    unrendered = template / "{{ cookiecutter.project }}"
+    unrendered.mkdir()
+    (unrendered / "impl.py").write_text("{{ cookiecutter.project }}\n" * 20, encoding="utf-8")
+    (template / "source.py").write_text('import re\nre.compile("real")\n', encoding="utf-8")
+    (template / "oversized.py").write_text("# actual source\n" * 20, encoding="utf-8")
+
+    result = dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+
+    assert [(row["file"], row["pattern"]) for row in result.records] == [
+        ("plugin/source.py", "real")
+    ]
+    assert result.scanned_files == 1
+    assert result.oversized_files == 1
+
+
+@pytest.mark.parametrize("config", [None, "{broken", '{"different": "demo"}'])
+def test_unverified_cookiecutter_paths_preserve_syntax_failures(tmp_path, config):
+    if config is not None:
+        (tmp_path / "cookiecutter.json").write_text(config, encoding="utf-8")
+    invalid = tmp_path / "{{cookiecutter.project}}.py"
+    invalid.write_text("def invalid syntax:\n", encoding="utf-8")
+
+    with pytest.raises(SyntaxError):
+        dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})
+
+
+def test_configured_template_root_does_not_hide_other_syntax_failures(tmp_path):
+    (tmp_path / "cookiecutter.json").write_text('{"project": "demo"}', encoding="utf-8")
+    (tmp_path / "ordinary.py").write_text("def invalid syntax:\n", encoding="utf-8")
+
+    with pytest.raises(SyntaxError):
+        dsa.extract_repo("t", str(tmp_path), dir_mode=True, exts={".py"})

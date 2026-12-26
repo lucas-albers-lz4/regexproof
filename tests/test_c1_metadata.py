@@ -8,6 +8,9 @@ triples with lean NDJSON rows (no AST in rows).
 
 from __future__ import annotations
 
+import re
+import sys
+
 import z3
 
 from regexproof.batch.compile_records import compile_records
@@ -106,13 +109,27 @@ def test_py_re_ascii_flag_mirror_exact():
 
 
 def test_py_re_unicode_default_shorthands_not_exact():
-    # Unicode-default \w/\d/\s are "expanded lightly" — the mirror is not a
+    # Unicode-default \w/\d are "expanded lightly" — the mirror is not a
     # faithful encoding, so mirror_exact must be False (fail-closed for P3).
-    for pat in (r"\w+", r"\d+", r"\s+", r"\w"):
+    for pat in (r"\w+", r"\d+", r"\w"):
         cr = compile_pattern(pat, "", "py_re", "search")
         assert cr.encodable, (pat, cr.unencodable_reason)
         assert cr.declared_domain == "unicode"
         assert cr.mirror_exact is False, pat
+
+
+def test_py_re_whitespace_matches_native_character_language():
+    alphabet = "".join(map(chr, range(sys.maxunicode + 1)))
+    token = z3.String("whitespace_token")
+    for pattern in (r"\s", r"[\s-]"):
+        for flags, native_flags in (("", 0), ("a", re.ASCII)):
+            expected = z3.Union(*[z3.Re(match[0]) for match in re.finditer(pattern, alphabet, native_flags)])
+            compiled = compile_pattern(pattern, flags, "py_re", "fullmatch")
+            assert compiled.mirror_exact is True
+            solver = z3.Solver()
+            solver.set(timeout=5000)
+            solver.add(z3.InRe(token, compiled.mirror) != z3.InRe(token, expected))
+            assert solver.check() == z3.unsat, (pattern, flags)
 
 
 def test_py_re_ascii_classes_still_exact():
@@ -293,8 +310,8 @@ def test_fast_path_wrap_kind_normalizes_to_search_when_wb():
 
 
 def test_py_re_negated_unicode_shorthand_not_exact():
-    # C1 fold (luna re-gate 3): [^\d]/[^\s] unicode mirrors exclude only the
-    # approximate subset — mirror_exact must be False.
+    # Negated Unicode classes are currently bounded to the BMP, so both
+    # forms are inexact even when the excluded whitespace set is exact.
     for pat in (r"[^\d]", r"[^\s]"):
         cr = compile_pattern(pat, "", "py_re", "search")
         assert cr.encodable, (pat, cr.unencodable_reason)
@@ -371,16 +388,10 @@ def test_yara_wide_match_is_prefix_anchored():
     assert cr2.wrap_kind == "search"
 
 
-def test_scoped_ascii_group_mirror_is_faithful():
-    # C1 (luna re-gate 5 refuted): (?a:...) applies the ASCII scoping to the
-    # child lowering (py_re.py:261-266) — the engine is equally ASCII-limited
-    # under the scoped flag, so mirror_exact=True is faithful. Refuted with
-    # the probe: (?a:.) / (?a:[^x]) / (?a:\w+) / x(?a:.)y all encodable with
-    # the ASCII-limited mirror and mirror_exact=True.
-    for pat in (r"(?a:.)", r"(?a:[^x])", r"(?a:\w+)", r"x(?a:.)y"):
-        cr = compile_pattern(pat, "", "py_re", "search")
-        assert cr.encodable, pat
-        assert cr.mirror_exact is True, pat
+def test_scoped_ascii_shorthand_stays_exact_in_unicode_input():
+    result = compile_pattern(r"(?a:\w+)", "", "py_re", "search")
+    assert result.encodable and result.mirror_exact is True
+    assert result.declared_domain == "unicode"
 
 
 def test_wb_suffix_branch_reflects_actual_xr_shape():
@@ -423,3 +434,32 @@ def test_nested_mixed_alternation_propagates_verdicts():
     assert cr.encodable, cr.unencodable_reason
     assert cr.fullmatch_shaped is False, cr.fullmatch_shaped
     assert cr.mirror_exact is False, cr.mirror_exact
+
+
+def test_python_inexact_attribution_survives_nested_and_composite_lowering():
+    result = compile_pattern(r"^(?:\w+\d|$)", "", "py_re", "search")
+    assert result.encodable and result.mirror_exact is False
+    assert result.meta["inexact_reasons"] == ["unicode-decimal", "unicode-word"]
+    nested = compile_pattern(r"(?i:\w)[^a-z].", "", "py_re", "fullmatch")
+    assert nested.encodable and nested.mirror_exact is False
+    assert nested.meta["inexact_reasons"] == [
+        "unicode-dot", "unicode-negated-class", "unicode-word",
+    ]
+
+
+def test_python_terminal_anchor_matches_cpython_for_each_call_kind():
+    for pattern in (r"label$", r"label\Z", r"^label$", r"^label\Z"):
+        for call_kind in ("match", "search", "fullmatch"):
+            compiled = compile_pattern(pattern, "", "py_re", call_kind)
+            assert compiled.mirror_exact is True
+            for value in ("label", "label\n", "label\r\n", "other label", "other label\n", ""):
+                member = z3.simplify(z3.InRe(z3.StringVal(value), compiled.mirror))
+                expected = getattr(re, call_kind)(pattern, value) is not None
+                assert z3.is_true(member) if expected else z3.is_false(member), (
+                    pattern, call_kind, value,
+                )
+
+
+def test_python_inline_multiline_stays_outside_terminal_lowering():
+    result = compile_pattern(r"(?m)^label$", "", "py_re", "search")
+    assert result.unencodable_reason == "m-flag"

@@ -1,0 +1,174 @@
+{
+  "canonicalization_version": "dogfood-singleton-analysis-v1",
+  "cohort_id": "2026-12-07-calibration-30-r4",
+  "cohort_totals": {
+    "dialect_family_count": 4,
+    "new_reject_buckets": [
+      "backref",
+      "embedded-nul",
+      "empty-class",
+      "gnu-extension",
+      "gnu-word-boundary",
+      "inline-flag",
+      "internal-anchor",
+      "lookaround",
+      "m-flag",
+      "negated-class",
+      "negated-shorthand",
+      "parse-error",
+      "pattern-too-long",
+      "per-alternative-anchor",
+      "unclosed-group",
+      "unicode-not-literal",
+      "unsupported-syntax",
+      "word-boundary"
+    ],
+    "novel_sites": 14852,
+    "properties_accepted": 0,
+    "properties_asked": 0,
+    "properties_filed": 0,
+    "properties_ground_truthed": 0,
+    "properties_sat": 0,
+    "repo_count": 30,
+    "sites": 16501
+  },
+  "compiler_stop": false,
+  "families": {
+    "ecma": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "json-editor/json-editor",
+        "magiclabs/magic-js",
+        "grcengineering/gigachad-grc",
+        "xibosignage/xibo-cms",
+        "profbernardoj/everclaw-community-branches",
+        "greydragon888/real-router",
+        "visulima/visulima",
+        "SveltyCMS/SveltyCMS"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [
+            "internal-anchor"
+          ],
+          "novel_sites": 2274,
+          "novelty_rate": "0.891065830721",
+          "repo_id": "visulima/visulima",
+          "sites": 2552
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 1628,
+          "novelty_rate": "0.746104491292",
+          "repo_id": "SveltyCMS/SveltyCMS",
+          "sites": 2182
+        }
+      ],
+      "trailing_two_novelty_rate": "0.824250105619"
+    },
+    "go_re": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "h0tak88r/AutoAR",
+        "chainguard-dev/malcontent",
+        "open-horizon/anax",
+        "snyk/snyk-ls",
+        "Mininglamp-OSS/octo-server",
+        "stateset/stateset-icommerce",
+        "kubilitics/kubilitics",
+        "praetorian-inc/titus"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 14,
+          "novelty_rate": "1",
+          "repo_id": "kubilitics/kubilitics",
+          "sites": 14
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 92,
+          "novelty_rate": "0.958333333333",
+          "repo_id": "praetorian-inc/titus",
+          "sites": 96
+        }
+      ],
+      "trailing_two_novelty_rate": "0.963636363636"
+    },
+    "posix-shell": {
+      "compiler_stop": false,
+      "repo_count": 6,
+      "repo_ids": [
+        "mycelium0/mycelium",
+        "melodic-software/claude-code-plugins",
+        "marcusquinn/aidevops",
+        "Leviticus-Triage/llm-honeypot-intelligence",
+        "prakashgbid/caia",
+        "deslicer/mcp-for-splunk"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 65,
+          "novelty_rate": "0.677083333333",
+          "repo_id": "prakashgbid/caia",
+          "sites": 96
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 36,
+          "novelty_rate": "0.818181818182",
+          "repo_id": "deslicer/mcp-for-splunk",
+          "sites": 44
+        }
+      ],
+      "trailing_two_novelty_rate": "0.721428571429"
+    },
+    "py_re": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "netspooky/inhale",
+        "TracecatHQ/tracecat",
+        "Agenticstiger/forge-cli",
+        "airbnb/binaryalert",
+        "panther-labs/panther-analysis",
+        "fu351/Doberman-Core",
+        "MahdiHedhli/vedetta",
+        "maziyarpanahi/openmed"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 109,
+          "novelty_rate": "0.990909090909",
+          "repo_id": "MahdiHedhli/vedetta",
+          "sites": 110
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 846,
+          "novelty_rate": "0.833497536946",
+          "repo_id": "maziyarpanahi/openmed",
+          "sites": 1015
+        }
+      ],
+      "trailing_two_novelty_rate": "0.848888888889"
+    }
+  },
+  "manifest_digest": "404d1b78bdb2a5eb7a5c1895ea5a4d6fa01365820e3a9d04319fc21d562df5ca",
+  "product_denominator": 0,
+  "product_denominator_met": false,
+  "schema_version": "1",
+  "target_denominator": 0,
+  "target_denominator_met": false,
+  "thresholds": {
+    "compiler_novelty_rate_strictly_below": "0.03",
+    "product_denominator": 50,
+    "target_denominator": 100,
+    "trailing_repos": 2
+  }
+}

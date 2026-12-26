@@ -24,9 +24,73 @@ Taxonomy source of truth: `regexproof/kinds.py` (`CALL_KINDS`, `DIALECTS`,
 unsat. Use `prefix_match()` / compiler `call_kind` wrappers
 (`regexproof/compiler/base.py`, `lower.py`).
 
+ECMAScript's `d` flag records match indices. Boolean `search` with `d`
+alone uses the ordinary membership language and retains the flag for
+native parsing and replay. Index-bearing result shapes and flag
+combinations remain outside this compiler path.
+
 Anchors `^` / `$` in the pattern are stripped into metadata and combined with
 `call_kind` — do **not** equate “has `^`” with full-string membership when the
 call is `search` or `match`.
+
+Go ASCII search supports the unflagged start-or-delimiter form
+`(?:^|L)S$` when `L` is one literal and `S` is a supported anchor-free
+suffix. The mirror is the union of `S` and `ASCII*·L·S`. Go's final
+`$` requires the actual end of input. This lowering validates the original
+pattern natively and reports a search-shaped mirror with no global start
+anchor.
+
+Unflagged ECMA Boolean `search` over ASCII can lower anchors at the edges of
+root alternatives. Each branch is search-wrapped independently, then the
+compiler takes their union. An empty branch matches at every position. The
+original regexpp AST must confirm that every anchor is the first `^` or last
+`$` of a root branch. Anchors inside groups, anchors in the middle of a branch,
+and result shapes other than Boolean search stay outside this path.
+
+The single `i` flag is also supported for this root-alternative path when
+regexpp confirms no captures. Each branch retains the original non-`u` case
+folding. Other flags and non-search calls remain outside this path.
+
+ECMA Boolean `search` over ASCII also accepts the single `m` flag when regexpp
+confirms a single root branch with a direct leading `^`, trailing `$`, or both.
+The exact body is wrapped with input or line edges. Under ASCII, `^` can follow
+CR or LF and `$` can precede CR or LF. The resulting language is search-shaped
+even when the source has both assertions.
+
+Unflagged or `i`-only ECMA Boolean `search` over ASCII can also lower a final
+noncapturing group with strict `$` first and one single-character delimiter,
+or a three-way `D1|$|D2` group. The established A1B `D|$` and `D1|D2|$`
+profiles retain their bounded metadata. regexpp must
+confirm one root branch, no captures, and no
+other input-edge assertions. The body and delimiters are compiled as exact
+bare fragments under the original case-fold flag; the search mirror joins
+the body to either EOF or a consumed delimiter and trailing text. Other call
+kinds and flags remain outside this lowering.
+
+For an `i`-only Boolean `search`, a final captured `([?#/]|$)` or `(\?|$)`
+may use the same delimiter-or-EOF language when regexpp confirms one root
+branch, a single-character delimiter arm, and no other assertions. Captures
+in the body are ignored only for membership; the exact body and delimiter
+fragments must compile under the original case fold. Other flags, result
+consumers, domains, delimiter forms and anchor placements remain outside this
+profile.
+
+For `i`-only ASCII Boolean `search`, regexpp may also confirm the exact
+source form `(^|_)body$` with one captured prefix and a nonempty ASCII-letter
+body. Each branch is independently parsed with the original case fold as
+`^body$` or `_body$`, and their exact search mirrors are unioned. The prefix
+capture is discarded for membership; other captures, prefix forms, flags,
+domains and result-consuming calls remain outside this path.
+
+Unflagged ECMA Boolean `search` over ASCII also admits the native-validated
+root-start form `^body(\/?$|\?)` when the body contains only literal
+characters and the displayed suffix is the sole capture and only nested
+assertion. The compiler separately parses and lowers the optional-slash
+end branch and the question-mark continuation branch, then unions their
+search languages. The capture is discarded only because the caller asks a
+Boolean question. Other capture placements, flags, call kinds and domains
+remain conservative. This is compile-only membership coverage, not a claim
+about cache-policy safety or the subject's provenance.
 
 ## What carries over 1:1 (membership questions)
 
@@ -61,6 +125,40 @@ for any cross-dialect “same pattern” claim.
 **verified-finding: VF-005** — a containment proof against `Re("bot")` under
 `re.I` is a silently narrower language; use `ci()` / dialect fold tables.
 
+Python's terminal `$` can match before a final LF under search or match.
+Fullmatch still requires the entire input, and `\Z` requires strict EOF.
+The Python compiler rejects multiline mode by default, including the inline
+flag. A scoped exception accepts an explicit `re.M` or `re.MULTILINE` Python
+`re.compile` declaration only when the extractor records source-local Boolean
+`search` consumers. The AST gate accepts direct `if` or `bool(...)` use and a
+literal list consumed only by `any(p.search(...) for p in patterns)`. It also
+accepts literal `bool(re.search(pattern, subject, re.M))` calls with an
+unshadowed native `re` import and builtin `bool`; `re.MULTILINE` is equivalent.
+Aliases, rebinding, match-result use and mixed consumers remain untagged. This
+`consumer_use` field does not enter the canonical ID and is a use assumption,
+not proof about dynamic imports. The compiler independently requires exactly
+the `m` flag, a CPython-parsed leading `^`, no other anchors and an exact
+Unicode fullmatch mirror for the body. It permits the match to begin at input
+start or just after LF, then permits any suffix. CR is not a Python line-start
+edge. Other multiline forms stay rejected. This is Boolean membership only;
+captures and match spans are not mirrored.
+For unflagged Boolean search, two source-level alternatives with independent
+`^` and `$` edges can be search-wrapped separately and unioned. This path
+requires CPython to parse the original expression and each group-free arm,
+and each arm must have an exact Unicode mirror. It preserves final-LF `$`
+behavior; groups, complex escapes, extra alternatives, other flags, and
+non-search calls remain outside the profile. CPython's factored parse tree
+alone does not establish where the source-level alternatives began.
+
+Unflagged Python `search` also recognizes the source shape `(^|D)body$`
+for `D` equal to `/` or `_` when CPython confirms the exact prefix group.
+The body may contain capturing groups and alternatives of literal characters,
+but no assertions, flags, repetitions, or other operators. The body must
+compile exactly over Unicode. The mirror unions the input-start body with the
+delimiter-prefixed search branch; each keeps Python's final-LF `$` behavior.
+Other flags and call kinds remain outside this path. This is Boolean
+membership only; it does not mirror capture values.
+
 ## `\d` / `\s` / `\w` and line terminators
 
 Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
@@ -70,10 +168,57 @@ Compilers expand shorthands to dialect alphabets (see `py_re.py`, `ecma.py`,
 |---|---|---|---|
 | `\d` | `[0-9]` when domain is ASCII; Unicode digits otherwise (state domain!) | `[0-9]` in common subset | `[0-9]` |
 | `\w` | ASCII word or Unicode word per flags / domain | JS word class per flags | RE2/PCRE word class in subset |
-| `\s` | whitespace incl. dialect-specific | JS whitespace | dialect whitespace |
+| `\s` | CPython whitespace, six characters under `re.ASCII` | JS whitespace | dialect whitespace |
 | `.` terminators | `\n` (`_PY_LINE_TERMINATORS`) | `\n`, `\r`, U+2028, U+2029 (`JS_TERMINATORS`) | `\n` (`RE2_TERMINATORS` / `PCRE_TERMINATORS`) |
 | `[^…]` negated class | ASCII/BMP **range complement** (not `Star(Complement)` — [TRAPS #1](TRAPS.md#1-complement-is-language-complement-not-char-class-negation)) | same | same |
 | Scoped `(?i:…)` | via `sre` flag bits when modeled | **reject** `inline-flag` (JS has no scoped flags) | encode via `Folded` + dialect `case_fold` |
+
+Python's scoped ASCII flag changes shorthand categories and folding.
+Wildcard and complemented-class bounds use the declared input domain.
+For ASCII input that domain is U+0000–U+007F, including NUL.
+A scoped Unicode case-fold override within ASCII input retains inexact
+metadata pending full native fold parity.
+
+Positive Python `\s` and classes containing it include the CPython Unicode
+whitespace set by default, including U+001C–U+001F. Negated Unicode classes
+still use a BMP-bounded complement and carry inexact mirror metadata.
+
+Positive CPython Unicode `\d` uses contiguous decimal-digit ranges
+when the pattern body consists of supported positive atoms that fit
+the solver alphabet. This applies to genuine `fullmatch`, including redundant top-level anchors,
+and to `search` or `match` with explicit top-level start and end anchors.
+For anchored `search` and `match` calls, `$` also permits a final LF and `\Z` requires
+strict end of input. The compiler records U+2FFFF as the solver alphabet's
+upper limit. Native replay must check representability before converting
+outside input to a Z3 string. CPython minor and Unicode database versions
+participate in the mirror cache key. Calls with unrestricted text padding,
+internal assertions, complements and case folding retain their approximation gates.
+
+Unflagged ECMA membership can lower the positive pairs `[\s\S]` and `[\w\W]`,
+in either order, to the full ASCII character range U+0000–U+007F. This path
+requires ASCII input, a successful original-pattern regexpp parse, and source
+whose escapes and quantifiers the shared parser can interpret. It applies to
+ordinary `search`, `match`, and `fullmatch` mirrors. Capture results, replacement
+output, and flagged expressions stay outside this admission path.
+
+Go can lower `\D`, `\S`, and `\W` inside positive character classes on
+the ASCII input domain. This path uses the original Go pattern for native
+syntax validation and complements the Go shorthand over U+0000–U+007F.
+Folded classes and expressions with unsupported escape or POSIX class
+syntax remain outside this admission path.
+
+Go boolean search can lower one leading `(?i)` directive for ASCII input
+and supported ASCII pattern atoms. The compiler validates the original
+expression with Go and applies case folding to the body while retaining
+the original source and flags. The ordinary search wrapper retains Go's
+strict end-of-input `$` behavior. Additional inline modes, Unicode atoms,
+word assertions, ambiguous literal braces, and syntax outside the shared
+parser remain outside this path.
+
+Go Boolean search also supports one leading `(?s)` on the same ASCII source
+profile. The original Go expression passes native parsing, and each wildcard
+matches every ASCII character, including LF. Literal dots, character classes,
+anchor handling, and the original source and flags retain their usual meanings.
 
 **verified-finding: VF-006** — Unicode-aware Python classes vs ASCII Z3
 mirrors can yield false safety (`\b`) or false findings (`\d`). Declare

@@ -51,7 +51,7 @@ def test_p1_p2_goldens_still_green():
     assert compile_pattern("x{1}", "", "ecma", "fullmatch").encodable
     assert compile_pattern("a*?", "", "pcre", "fullmatch").encodable
     assert (
-        compile_pattern("^a|b", "", "ecma", "search").unencodable_reason
+        compile_pattern("^a|b", "", "ecma", "fullmatch").unencodable_reason
         == "per-alternative-anchor"
     )
     assert compile_pattern("(?i:ab)", "", "py_re", "fullmatch").encodable

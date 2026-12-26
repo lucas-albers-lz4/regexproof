@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "00c7f6fc3fb20b1656827f8a8e85e603c7f4a77d",
+      "repo_id": "l3montree-dev/devguard",
+      "score": 0,
+      "sites": 47,
+      "url": "https://github.com/l3montree-dev/devguard"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "14917fd0f8753933083fd379a7f9a0cc90bcc473",
+      "repo_id": "pass-culture/pass-culture-main",
+      "score": 0,
+      "sites": 1914,
+      "url": "https://github.com/pass-culture/pass-culture-main"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "go_re",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "eb5356d56e914552d6b1c8dc822f19bd6f0e5774",
+      "repo_id": "mole-ids/mole",
+      "score": 0,
+      "sites": 14,
+      "url": "https://github.com/mole-ids/mole"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "fbde2b23cefb5d6a423576c63256e07e18c49218",
+      "repo_id": "WangWilly/OctopusBeak",
+      "score": 0,
+      "sites": 1308,
+      "url": "https://github.com/WangWilly/OctopusBeak"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "ecma",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "bc10e311028d5e72752de97187ff690b2095f466",
+      "repo_id": "lintendo/Axhub-Make",
+      "score": 0,
+      "sites": 2994,
+      "url": "https://github.com/lintendo/Axhub-Make"
+    },
+    {
+      "boundary_family": "boundary-candidate",
+      "dialect_family": "py_re",
+      "duplicate_of": null,
+      "fork": false,
+      "partial": false,
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield",
+      "score": 0,
+      "sites": 6,
+      "url": "https://github.com/Rizzy1857/SentryShield"
+    }
+  ]
+}

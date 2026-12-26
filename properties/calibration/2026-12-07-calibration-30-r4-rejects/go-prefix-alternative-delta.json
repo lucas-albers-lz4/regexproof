@@ -1,0 +1,199 @@
+{
+  "baseline_compiler_revision": "c64e3e79096475de64689ab204e4be24ad256825",
+  "compiler_fingerprint": "39c06ff7175e2fab2ce3430ab192314d98e968470dbc120e1ece65df42297243",
+  "compiler_revision": "db36e9745dc7c6cb206b92d1924efc7c2a067f94",
+  "go_toolchain": "go version go1.27.4 linux/amd64",
+  "manifest_digest": "404d1b78bdb2a5eb7a5c1895ea5a4d6fa01365820e3a9d04319fc21d562df5ca",
+  "operational_failures": 0,
+  "python_version": "3.12.3",
+  "repositories": [
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 5,
+          "pattern-too-long": 1
+        },
+        "encodable": 27,
+        "mirror_certification": {
+          "exact": 27
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 5,
+          "pattern-too-long": 1
+        },
+        "encodable": 27,
+        "mirror_certification": {
+          "exact": 27
+        }
+      },
+      "pin": "01cd447ad3b1acfed7e0680596c2c74458a4cf06",
+      "repo_id": "h0tak88r/AutoAR",
+      "sites": 33
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 13,
+        "mirror_certification": {
+          "exact": 13
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 13,
+        "mirror_certification": {
+          "exact": 13
+        }
+      },
+      "pin": "ea3e83e24676a1678a9522141da29b636c9451ab",
+      "repo_id": "chainguard-dev/malcontent",
+      "sites": 15
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 22,
+        "mirror_certification": {
+          "exact": 22
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 22,
+        "mirror_certification": {
+          "exact": 22
+        }
+      },
+      "pin": "2f3fa5a506d6565fa68858b7963450567ddda114",
+      "repo_id": "open-horizon/anax",
+      "sites": 24
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 14
+        },
+        "encodable": 21,
+        "mirror_certification": {
+          "exact": 21
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 14
+        },
+        "encodable": 21,
+        "mirror_certification": {
+          "exact": 21
+        }
+      },
+      "pin": "1cf40fcabd330a1fe4e8eb9493b15a99a392e17f",
+      "repo_id": "snyk/snyk-ls",
+      "sites": 35
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 34
+        },
+        "encodable": 113,
+        "mirror_certification": {
+          "exact": 110,
+          "inexact": 3
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 34,
+          "per-alternative-anchor": 2
+        },
+        "encodable": 111,
+        "mirror_certification": {
+          "exact": 108,
+          "inexact": 3
+        }
+      },
+      "pin": "d3daa912a04d17f78df2d0c059a111cafff75534",
+      "repo_id": "Mininglamp-OSS/octo-server",
+      "sites": 147
+    },
+    {
+      "after": {
+        "compiler_rejections": {},
+        "encodable": 4,
+        "mirror_certification": {
+          "exact": 4
+        }
+      },
+      "before": {
+        "compiler_rejections": {},
+        "encodable": 4,
+        "mirror_certification": {
+          "exact": 4
+        }
+      },
+      "pin": "06a61c4fa83b902f9f436daa29289323011d99cd",
+      "repo_id": "stateset/stateset-icommerce",
+      "sites": 4
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 12,
+        "mirror_certification": {
+          "exact": 12
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 2
+        },
+        "encodable": 12,
+        "mirror_certification": {
+          "exact": 12
+        }
+      },
+      "pin": "788d4d0760dfaec214bd1fd4b363391ac6c5a7a7",
+      "repo_id": "kubilitics/kubilitics",
+      "sites": 14
+    },
+    {
+      "after": {
+        "compiler_rejections": {
+          "inline-flag": 60
+        },
+        "encodable": 36,
+        "mirror_certification": {
+          "exact": 36
+        }
+      },
+      "before": {
+        "compiler_rejections": {
+          "inline-flag": 60
+        },
+        "encodable": 36,
+        "mirror_certification": {
+          "exact": 36
+        }
+      },
+      "pin": "57b733f5ed04a59b03514f229c3052ace7473d50",
+      "repo_id": "praetorian-inc/titus",
+      "sites": 96
+    }
+  ],
+  "schema_version": "1",
+  "site_identities_reconciled": 368,
+  "z3_version": "5.0.0"
+}

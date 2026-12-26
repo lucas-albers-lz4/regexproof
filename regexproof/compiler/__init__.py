@@ -9,7 +9,7 @@ from typing import Any
 
 from regexproof.compiler.base import CompileResult, Unencodable
 from regexproof.compiler.caret_in_x import try_compile_caret_in_x
-from regexproof.compiler.py_re import compile_py_re
+from regexproof.compiler.py_re import compile_py_re, python_re_engine_version
 from regexproof.compiler.trailing_alt_dollar import try_compile_trailing_alt_dollar
 
 def compiler_source_fingerprint() -> str:
@@ -63,22 +63,71 @@ def _compile_dialect(
     *,
     max_length: int,
     domain: str = "ascii",
+    allow_exact_unicode_decimal: bool = True,
+    allow_ascii_ecma_complement_pairs: bool = True,
+    allow_ascii_ecma_root_search: bool = True,
+    allow_ascii_ecma_multiline_search: bool = True,
+    allow_ascii_ecma_prefix_search: bool = True,
+    allow_ascii_ecma_captured_prefix_search: bool = True,
+    allow_ascii_ecma_suffix_search: bool = True,
+    allow_ascii_ecma_terminal_search: bool = True,
+    allow_ascii_ecma_captured_terminal_search: bool = True,
+    allow_ascii_ecma_nested_suffix_search: bool = True,
+    allow_ascii_re2_leading_ignorecase: bool = True,
+    allow_ascii_re2_leading_dotall: bool = True,
+    boolean_search_use: bool = False,
 ) -> CompileResult:
     if dialect == "py_re":
         return compile_py_re(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_exact_unicode_decimal=allow_exact_unicode_decimal,
+            boolean_search_use=boolean_search_use,
         )
     if dialect == "ecma":
         from regexproof.compiler.ecma import compile_ecma
 
         return compile_ecma(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_ascii_complement_pairs=(
+                allow_ascii_ecma_complement_pairs and domain == "ascii"
+            ),
+            allow_ascii_root_search=allow_ascii_ecma_root_search and domain == "ascii",
+            allow_ascii_multiline_search=allow_ascii_ecma_multiline_search and domain == "ascii",
+            allow_ascii_prefix_search=allow_ascii_ecma_prefix_search and domain == "ascii",
+            allow_ascii_captured_prefix_search=(
+                allow_ascii_ecma_captured_prefix_search and domain == "ascii"
+            ),
+            allow_ascii_suffix_search=allow_ascii_ecma_suffix_search and domain == "ascii",
+            allow_ascii_terminal_search=allow_ascii_ecma_terminal_search and domain == "ascii",
+            allow_ascii_captured_terminal_search=(
+                allow_ascii_ecma_captured_terminal_search and domain == "ascii"
+            ),
+            allow_ascii_nested_suffix_search=(
+                allow_ascii_ecma_nested_suffix_search and domain == "ascii"
+            ),
         )
     if dialect == "re2":
         from regexproof.compiler.re2 import compile_re2
 
         return compile_re2(
-            pattern, flags=flags, call_kind=call_kind, max_length=max_length
+            pattern,
+            flags=flags,
+            call_kind=call_kind,
+            max_length=max_length,
+            allow_ascii_complemented_classes=domain == "ascii",
+            allow_ascii_prefix_alternative=domain == "ascii",
+            allow_ascii_leading_ignorecase=(
+                allow_ascii_re2_leading_ignorecase and domain == "ascii"
+            ),
+            allow_ascii_leading_dotall=(
+                allow_ascii_re2_leading_dotall and domain == "ascii"
+            ),
         )
     if dialect == "pcre":
         from regexproof.compiler.pcre import compile_pcre
@@ -137,6 +186,7 @@ def compile_pattern(
     cache: Any | None = None,
     cache_dir: str | None = None,
     cache_stats: dict[str, int] | None = None,
+    boolean_search_use: bool = False,
 ):
     """Dispatch to a dialect compiler. Never use z3.Re(pattern_string).
 
@@ -157,8 +207,22 @@ def compile_pattern(
         cache = MirrorCache(cache_dir)
 
     def compile_bare(pat: str, fl: str, dia: str, ck: str) -> CompileResult:
+        # Composite branches use fullmatch to build bodies even for searches.
+        # Keep certifications that require the original source and call kind off.
         return _compile_dialect(
-            pat, fl, dia, ck, max_length=max_length, domain=domain
+            pat, fl, dia, ck, max_length=max_length, domain=domain,
+            allow_exact_unicode_decimal=False,
+            allow_ascii_ecma_complement_pairs=False,
+            allow_ascii_ecma_root_search=False,
+            allow_ascii_ecma_multiline_search=False,
+            allow_ascii_ecma_prefix_search=False,
+            allow_ascii_ecma_captured_prefix_search=False,
+            allow_ascii_ecma_suffix_search=False,
+            allow_ascii_ecma_terminal_search=False,
+            allow_ascii_ecma_captured_terminal_search=False,
+            allow_ascii_ecma_nested_suffix_search=False,
+            allow_ascii_re2_leading_ignorecase=False,
+            allow_ascii_re2_leading_dotall=False,
         )
 
     try:
@@ -176,6 +240,8 @@ def compile_pattern(
                 from regexproof.compiler.java import java_engine_version
 
                 engine_version = java_engine_version()
+            elif dialect == "py_re":
+                engine_version = python_re_engine_version()
 
             cache_key = mirror_cache_key(
                 pattern,
@@ -188,6 +254,7 @@ def compile_pattern(
                 z3.get_version_string(),
                 max_length,
                 engine_version,
+                boolean_search_use,
             )
             artifact = cache.get(cache_key)
             if artifact is not None:
@@ -230,6 +297,11 @@ def compile_pattern(
                     pass
             return result
 
+        # Only the ECMA dialect compiler admits hasIndices, and only for
+        # boolean search. Keep d away from the generic anchor fast paths.
+        if dialect == "ecma" and "d" in flags:
+            return finish(compile_bare(pattern, flags, dialect, call_kind))
+
         # Caret-in-X is more specific than A1B; try it first (#103).
         caret = try_compile_caret_in_x(
             pattern,
@@ -241,6 +313,21 @@ def compile_pattern(
         )
         if caret is not None:
             return finish(caret)
+        # The generic A1B terminal-`|$)` hook rejects a nested start edge
+        # before the ECMA native AST can validate its paired-edge shape.
+        # Admit only a successfully compiled exact ASCII search here; all
+        # other candidates retain the existing A1B outcome below.
+        if (
+            dialect == "ecma" and domain == "ascii" and not flags
+            and call_kind == "search" and pattern.startswith("(?:^|")
+            and pattern.endswith("|$)")
+        ):
+            paired = _compile_dialect(
+                pattern, flags, dialect, call_kind,
+                max_length=max_length, domain=domain,
+            )
+            if paired.mirror_exact is True:
+                return finish(paired)
         special = try_compile_trailing_alt_dollar(
             pattern,
             flags,
@@ -259,6 +346,7 @@ def compile_pattern(
                 call_kind,
                 max_length=max_length,
                 domain=domain,
+                boolean_search_use=boolean_search_use,
             )
         )
     except Unencodable as exc:

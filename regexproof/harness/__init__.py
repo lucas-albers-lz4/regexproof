@@ -8,6 +8,7 @@ from __future__ import annotations
 # Register built-in properties before re-exporting (side effect on REGISTRY).
 import regexproof.harness.properties
 import regexproof.harness.openmed
+import regexproof.harness.pass_culture
 import regexproof.harness.openwrt_packages
 import regexproof.harness.openwrt_luci
 import regexproof.harness.aidevops

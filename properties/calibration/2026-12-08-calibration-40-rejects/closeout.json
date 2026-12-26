@@ -1,0 +1,34 @@
+{
+  "cohort_id": "2026-12-08-calibration-40",
+  "compiler_stop": false,
+  "continue_to_20": false,
+  "continue_to_30": false,
+  "conversion_checkpoint": null,
+  "conversion_checkpoint_supplied": false,
+  "decision": "continue",
+  "failures": [],
+  "families": {
+    "ecma": {
+      "repo_count": 11,
+      "status": "productive"
+    },
+    "go_re": {
+      "repo_count": 10,
+      "status": "productive"
+    },
+    "posix-shell": {
+      "repo_count": 8,
+      "status": "productive"
+    },
+    "py_re": {
+      "repo_count": 11,
+      "status": "productive"
+    }
+  },
+  "ground_truth_replay": null,
+  "manifest_digest": "792f666d952c35fee3ac3551fb1c47835776d526158462650e3e631a076c3b0c",
+  "observation_product_denominator": 0,
+  "product_denominator": 0,
+  "reason": "ecma has not met the strict trailing novelty rule; go_re has not met the strict trailing novelty rule; posix-shell has not met the strict trailing novelty rule; py_re has not met the strict trailing novelty rule; human product-property denominator is below 50; PR4 conversion checkpoint was not supplied",
+  "schema_version": "1"
+}
