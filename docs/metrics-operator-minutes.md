@@ -1,5 +1,7 @@
 # Operator-minutes metric (#575 Wave 6)
 
+See the [#550 measurement checkpoint](550-status.md) for historical timings and missing baseline evidence.
+
 The #550 speed AC is **operator-minutes per human-reviewed survivor**, not
 probes per UTC-day and not batch idle time. This document is the SOP.
 Numbers live in [`properties/generated/operator_minutes.jsonl`](../properties/generated/operator_minutes.jsonl)
