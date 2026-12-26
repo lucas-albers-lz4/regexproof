@@ -31,28 +31,32 @@ until a later newgate wave.
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"   # in a regexproof checkout; or pip install regexproof
 
-# FILE + PATTERN
-.venv/bin/python -m regexproof.newgate path/to/validators.py '^[a-z0-9._-]+$'
-
-# Same thing as one token (longest existing-file prefix before ':')
-.venv/bin/python -m regexproof.newgate path/to/validators.py:^[a-z0-9._-]+$
-
-# After install:
-regexproof newgate --out gates/username --slug username \
+# Use your existing file and pattern. This example creates gates/username.
+.venv/bin/python -m regexproof.newgate --out gates/username --slug username \
   path/to/validators.py '^[a-z0-9._-]+$'
 ```
+
+The installed `.venv/bin/regexproof newgate` command accepts the same arguments.
+You can also pass the file and pattern as one quoted argument,
+`'path/to/validators.py:^[a-z0-9._-]+$'`.
 
 (`--slug` must match `[A-Za-z0-9_]`; when using `--out gates/username`, set
 `--slug username` so the workflow `name:` matches the directory. The CI
 `working-directory` always follows `--out`.)
 
-Then:
+Use the output directory you chose above in each command.
+From the checkout, run the following commands.
 
 ```bash
-python3 gates/<slug>/gate.py --all --require-ground-truth --fail-on-property-failure
-python3 gates/<slug>/gate.py --check-mutation-coverage
-REGEXPROOF_ROOT=/path/to/regexproof python3 gates/<slug>/fuzz.py
+.venv/bin/python gates/username/gate.py --all --require-ground-truth --fail-on-property-failure
+.venv/bin/python gates/username/gate.py --check-mutation-coverage
+REGEXPROOF_ROOT="$PWD" .venv/bin/python gates/username/fuzz.py
 ```
+
+The mutation coverage check can succeed silently. The differential run
+starts a Python helper for each input and can stay quiet for over 45 seconds.
+Wait for the final input count, `0 mismatches` and exit code 0. This checks
+agreement on the tested inputs only.
 
 `REGEXPROOF_ROOT` is required when regexproof is not an editable checkout
 (fuzz locates `scripts/differential-fuzz.py` and the Python match helper).
@@ -123,8 +127,9 @@ soft skip. TIMEOUT / not-proven is never a silent pass.
 ## After the scaffold
 
 1. Read 50–150 lines around the site. Edit the contract (`trust`,
-   `input_source`, `guarantee`). Change `provenance` to `human` if you
-   stand behind the question.
+   `input_source`, `guarantee`). Keep `agent_derived` for agent-authored
+   guarantees and record adoption separately. Reserve `human` for a
+   human-authored guarantee.
 2. Drop injection chars that are *supposed* to match (`--chars` on the
    next scaffold, or edit `FORBIDDEN` in `gate.py`).
 3. Copy `ci.yml` into your workflows and pin actions/python the way

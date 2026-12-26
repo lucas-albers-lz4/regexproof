@@ -29,16 +29,46 @@ inputs.
 
 ## Quickstart
 
+Choose the path that matches your goal.
+
+- **Check one Python regex** with the example below and the [gate guide](docs/NEWGATE.md).
+- **Learn the proof shapes** with the [developer examples](#developer-examples).
+- **Maintain the corpus** with the [operator guide](docs/PIPELINE.md).
+
+From this checkout, install the package and try a disposable Python label
+validator. This example uses Bash and Python `re.fullmatch`.
+
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"             # package + z3-solver==5.0.0 (pinned)
+.venv/bin/python -m pip install -e ".[dev]"
 
+demo=$(mktemp -d)
+printf '%s\n' 'LABEL = r"^[a-z0-9._-]+$"' > "$demo/labels.py"
+.venv/bin/python -m regexproof.newgate --slug label --out "$demo/label" \
+  "$demo/labels.py" '^[a-z0-9._-]+$'
+.venv/bin/python "$demo/label/gate.py" --all --require-ground-truth --fail-on-property-failure
+```
+
+Expect `10/10 passed`. The mutation guard deliberately widens the alphabet,
+so its SAT result shows the check can detect the change. Inspect `FORBIDDEN`
+in the generated `gate.py` to see which characters were checked.
+
+The scaffold uses the pattern you supply. It does not track edits to the
+source file. Before adopting a gate, verify the pattern, flags and call
+kind against the real code, write down the guarantee independently, and
+[review the contract and run differential tests](docs/NEWGATE.md).
+
+## Developer examples
+
+After the quickstart installation, run these from the checkout.
+
+```bash
 # Run the 5 canonical property shapes (alphabet, whitelist, counterexample,
 # per-token image, rule_diff):
 .venv/bin/python scripts/z3-property-template.py
 
 # Run the harness skeleton (property registry + mutation guards + timeout=hard-fail):
-.venv/bin/python scripts/z3-verify.py --all --require-ground-truth
+.venv/bin/python scripts/z3-verify.py --all --require-ground-truth --fail-on-property-failure
 
 # Run the shape-5 rule_diff pilot (gitleaks encodable subset, Phase 3):
 .venv/bin/python scripts/rule-diff-pilot.py --family RD-github-oauth-token --require-ground-truth
@@ -85,20 +115,6 @@ python -m regexproof.probe --help
 
 Daily mine: [`docs/MINE-SETUP.md`](docs/MINE-SETUP.md). Conversion waves:
 [`docs/CLUSTER-CONVERSION.md`](docs/CLUSTER-CONVERSION.md).
-
-## Adopt a gate (consumers)
-
-Point regexproof at **one regex in your repo** and scaffold a CI-ready
-property gate (Z3 shape-1 mirror, Python `re` ground-truth, argv-only
-fuzz, mutation guard):
-
-```bash
-python -m regexproof.newgate path/to/file.py '^[a-z0-9._-]+$'
-# after install: regexproof newgate …
-```
-
-Walkthrough: [`docs/NEWGATE.md`](docs/NEWGATE.md). That is not the corpus
-funnel — operators stay on [`docs/PIPELINE.md`](docs/PIPELINE.md).
 
 ## Layout
 
