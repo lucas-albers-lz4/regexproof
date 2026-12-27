@@ -30,6 +30,8 @@ class ScaffoldContext:
     regexproof_ref: str
     site: str
     source: str
+    source_relative: str
+    source_function: str
     forbidden: list[tuple[str, str]]
     alphabet_chars: str
     mutation_ch: str
@@ -85,9 +87,6 @@ class ScaffoldEmitter:
         head = f'''"""Scaffolded regexproof gate — Wave 12 cookie-cutter.
 
 Dialect: {ctx.dialect} (Python ``re``). Call kind: {ctx.call_kind}.
-Site: {ctx.source}
-Pattern: {ctx.pattern_repr}
-Flags: {ctx.flags_repr}
 
 Shape-1 alphabet-disjointness (template style): query single-char membership
 against the pattern's singleton alphabet, not ``InRe(s, full_mirror) ∧
@@ -101,11 +100,13 @@ Inside regexproof, see docs/CONTRACTS.md for the standing adoption record.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from z3 import InRe, Length, Range, Re, String, StringVal, Union
 
 from regexproof.harness.core import REGISTRY, prop
 from regexproof.newgate.runner import main
+from regexproof.newgate.source import verify_source
 from regexproof.z3_pin import assert_z3_pinned
 
 # ``import regexproof.harness.core`` still runs harness/__init__.py, which
@@ -120,6 +121,8 @@ DIALECT = {ctx.dialect!r}
 CALL_KIND = {ctx.call_kind!r}
 FAMILY = {ctx.family!r}
 SITE = {ctx.site_repr}
+SOURCE = Path(__file__).resolve().parent / {ctx.source_relative!r}
+SOURCE_FUNCTION = {ctx.source_function!r}
 INPUT_DOMAIN = {ctx.input_domain!r}
 # Singleton leaves from the Z3 mirror (charset whitelist). Not the full language.
 ALPHABET_CHARS = {ctx.alphabet_chars_repr}
@@ -224,7 +227,9 @@ def _mutated():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(
+        check_source=lambda: verify_source(SOURCE, SOURCE_FUNCTION, PATTERN, FLAGS, CALL_KIND)
+    ))
 '''
         return head + EMITTED_FLAG_BITS + mid + EMITTED_BUILD_ALPHABET + tail
 
@@ -322,7 +327,7 @@ property gate. It is not the operator corpus funnel (`docs/PIPELINE.md`).
 
 ## Site
 
-- File: `{ctx.source}`
+- Function: `{ctx.source_function}` in `{ctx.source}`
 - Pattern: `{ctx.pattern}`
 - Family: `{ctx.family}`
 - Alphabet chars (scaffold-time): `{ctx.alphabet_chars}`
@@ -334,7 +339,7 @@ singleton char leaves — not the full mirror language. That keeps
 ``^[a-z]{{8,}}$`` from vacuously passing.
 
 Contracts ship as `provenance: agent_derived` proposals because the scaffold
-does not read the surrounding source or establish the trust boundary. After
+checks the regex call and requires a separate review of the trust boundary. After
 that review, follow the host repository's contract-adoption policy and record
 its required evidence without mislabeling agent authorship. Inside regexproof,
 use the standing adoption record in `docs/CONTRACTS.md`; in another repository,
@@ -342,6 +347,12 @@ follow that repository's `AGENTS.md` or equivalent. UNSAT is not product until
 the contract is adopted under the applicable policy.
 
 ## Run
+
+The property run checks the named function's current pattern, flags and call
+kind before reporting a result. Keep the source and generated gate in the same
+relative layout when copying them into CI. After an intentional regex change,
+review the guarantee, regenerate the gate, and reapply the reviewed contract
+edits.
 
 From this directory (regexproof + `z3-solver==5.0.0` installed):
 

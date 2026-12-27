@@ -8,6 +8,7 @@ because ``import regexproof.harness.core`` still executes
 from __future__ import annotations
 
 import sys
+from collections.abc import Callable
 
 from regexproof.harness.core import (
     REGISTRY,
@@ -26,7 +27,9 @@ USAGE = """scaffolded regexproof gate
 """
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None, *, check_source: Callable[[], None] | None = None,
+) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if not args or args[0] in {"-h", "--help"}:
         print(USAGE.strip())
@@ -77,6 +80,14 @@ def main(argv: list[str] | None = None) -> int:
         if missing:
             print(f"unknown properties: {missing}", file=sys.stderr)
             return 2
+
+    if check_source is not None:
+        try:
+            check_source()
+        except ValueError as exc:
+            print(f"source alignment unverified: {exc}", file=sys.stderr)
+            print("Review the source and regenerate the gate after intentional changes.", file=sys.stderr)
+            return 1
 
     coverage_fail = check_mutation_coverage()
     domain_fail = check_domain_coverage(require=require_domain)

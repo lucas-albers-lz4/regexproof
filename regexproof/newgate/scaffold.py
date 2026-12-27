@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,6 +17,7 @@ from regexproof.newgate.mirror_expr import (
     fuzz_alphabet,
     mirror_to_py,
 )
+from regexproof.newgate.source import select_source_function
 from regexproof.z3_pin import assert_z3_pinned
 
 DEFAULT_FORBIDDEN = " \t\n;=|$`&"
@@ -253,7 +255,6 @@ def scaffold(req: ScaffoldRequest) -> ScaffoldResult:
                 f"newgate: refusing to overwrite {clashes} under {out} "
                 "(pass --force)"
             )
-    out.mkdir(parents=True, exist_ok=True)
 
     pin_ref = (req.regexproof_ref or "").strip()
     if not pin_ref:
@@ -263,7 +264,12 @@ def scaffold(req: ScaffoldRequest) -> ScaffoldResult:
     if not re.fullmatch(r"[A-Za-z0-9._/-]+", pin_ref) or ".." in pin_ref:
         raise SystemExit(f"newgate: unsafe --regexproof-ref {pin_ref!r}")
 
-    site = f"{src.as_posix()}:{req.pattern}"
+    try:
+        source_function = select_source_function(src, req.pattern, req.flags, call_kind)
+    except ValueError as exc:
+        raise SystemExit(f"newgate: source alignment unverified for {src}: {exc}") from exc
+
+    site = f"{src.as_posix()}:{source_function}"
     ctx = ScaffoldContext(
         pattern=req.pattern,
         flags=req.flags,
@@ -275,6 +281,8 @@ def scaffold(req: ScaffoldRequest) -> ScaffoldResult:
         regexproof_ref=pin_ref,
         site=site,
         source=src.as_posix(),
+        source_relative=os.path.relpath(src.parent.resolve() / src.name, out.resolve()),
+        source_function=source_function,
         forbidden=forbidden,
         alphabet_chars=alphabet_chars,
         mutation_ch=mutation_ch,
@@ -287,6 +295,7 @@ def scaffold(req: ScaffoldRequest) -> ScaffoldResult:
         # boundary is Unicode-exposed (TRAPS #17).
         input_domain="ascii",
     )
+    out.mkdir(parents=True, exist_ok=True)
     emitter = ScaffoldEmitter()
     atomic_write_text(out / "gate.py", emitter.gate(ctx))
     atomic_write_text(out / "fuzz.py", emitter.fuzz(ctx))

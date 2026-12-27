@@ -28,7 +28,8 @@ USAGE = """regexproof newgate — scaffold a property gate from FILE + PATTERN
   python -m regexproof.newgate path/to/validators.py:^[a-z0-9._-]+$
   regexproof newgate --out gates/username path/to/validators.py '^[a-z]+$'
 
-Dialect for this first cut is Python re (py_re). Consumer adoption walkthrough:
+Use a literal Python re call in a top-level validator function.
+Consumer adoption walkthrough:
 docs/NEWGATE.md. Operator corpus funnel: docs/PIPELINE.md (not this command).
 """
 
@@ -103,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         "--call-kind",
         default="fullmatch",
         dest="call_kind",
-        help="engine usage: fullmatch|match|search|exec",
+        help="engine usage for a source-bound gate: fullmatch|match|search",
     )
     ap.add_argument(
         "--flags",
