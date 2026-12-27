@@ -33,8 +33,8 @@ a count of users.
 
 ## Next experiment
 
-Use three volunteer maintainers with their own Python validators. This is a
-small usability pilot. Before opening the tool, each writes the specific
+Use three volunteer maintainers with their own Python validators. Follow the
+[consumer pilot measurement protocol](NEWGATE-PILOT.md). Before opening the tool, each writes the specific
 guarantee, input source, trust class and domain in their own words.
 
 1. Time from starting installation to the first reviewed gate on the

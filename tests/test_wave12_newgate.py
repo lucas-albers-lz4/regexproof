@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -448,35 +449,88 @@ def test_module_entry_help():
     assert probe.returncode == 0, probe.stderr
 
 
-def test_newgate_runner_exit_2_on_disagreement(monkeypatch):
-    """Scaffolded gate CLI hard-fails on D15 disagreement (§10 exit 2)."""
-    from regexproof.harness import core
+@pytest.mark.parametrize(
+    ("outcome", "status", "verdict", "exit_code", "action"),
+    [
+        ("holds", "Property holds", "unsat", 0, "Review the guarantee"),
+        ("failed", "Property failed", "sat", 1, "Use the replayed witness"),
+        ("mutation", "Mutation control passed", "sat", 0, "admitted the sentinel as expected"),
+        ("unknown", "Not proven", "timeout", 1, "Inspect the solver outcome"),
+        ("disagreement", "Solver disagreement", "unsat", 2, "Review both solver verdicts"),
+    ],
+)
+def test_newgate_human_and_json_report_the_same_facts(
+    monkeypatch, capsys, outcome, status, verdict, exit_code, action,
+):
+    import z3
+
+    from regexproof.harness import core, run_named
     from regexproof.newgate import runner
 
-    def fake_run(names, *, require_gt=False, as_json=False):
-        return [
-            {
-                "name": names[0] if names else "x",
-                "ok": True,
-                "not_proven": False,
-                "disagreement": True,
-            }
-        ]
-
-    monkeypatch.setattr(runner, "run_named_properties", fake_run)
+    name = "NG_fixture"
+    test_string = z3.String("s")
+    kind = "mutation_guard" if outcome == "mutation" else "property"
+    domain = "one-character labels"
+    monkeypatch.setitem(core.REGISTRY, name, {})
+    core.prop(
+        name,
+        domain,
+        expect_unsat=(kind == "property"),
+        input_domain="ascii",
+        ground_truth=lambda witness: witness == {"s": "x"},
+        kind=kind,
+    )(lambda: ([test_string == "x"], test_string == ("x" if verdict == "sat" else "y")))
     monkeypatch.setattr(runner, "check_mutation_coverage", lambda: 0)
-    monkeypatch.setattr(runner, "check_domain_coverage", lambda require=False: 0)
-    monkeypatch.setattr(runner, "check_contract_coverage", lambda require=False: 0)
-    monkeypatch.setattr(runner, "validate_registry", lambda: ([], 0))
-    core.REGISTRY["NG_fixture"] = {
-        "expect_unsat": True,
-        "kind": "property",
-        "family": "NG_fixture",
-    }
-    try:
-        assert runner.main(["NG_fixture"]) == 2
-    finally:
-        core.REGISTRY.pop("NG_fixture", None)
+
+    if outcome == "unknown":
+        solver_factory = core.Solver
+
+        def unknown_solver():
+            solver = solver_factory()
+            solver.check = lambda: z3.unknown
+            return solver
+
+        monkeypatch.setattr(core, "Solver", unknown_solver)
+    if outcome == "disagreement":
+        run_one = run_named.run_one
+
+        def disagreement(*args):
+            result = run_one(*args)
+            result.update(disagreement=True, disagreement_detail="seq UNSAT, alternate SAT")
+            return result
+
+        monkeypatch.setattr(run_named, "run_one", disagreement)
+
+    args = [name, "--skip-registration-gate", "--require-ground-truth"]
+    strict_args = [*args, "--fail-on-property-failure"]
+    assert runner.main(strict_args) == exit_code
+    human = capsys.readouterr().out
+    monkeypatch.setattr(sys, "__stdout__", sys.stdout)
+    assert runner.main([*strict_args, "--json"]) == exit_code
+    record = json.loads(capsys.readouterr().out)
+
+    assert record["name"] == name
+    assert record["kind"] == kind
+    assert record["result"] == verdict
+    assert record["domain"] == domain
+    assert record["input_domain"] == "ascii"
+    assert record["not_proven"] is (outcome == "unknown")
+    assert f"{record['name']}: {status} ({record['result'].upper()})" in human
+    assert f"Declared domain: {record['domain']} (input domain: {record['input_domain']})" in human
+    assert "Next: " in human and action in human
+    assert "(counterexample)" not in human
+    if outcome == "failed":
+        assert record["ground_truth"] == "reproduced"
+        assert repr(record["witness"]) in human
+        assert "Ground-truth replay: reproduced" in human
+        assert runner.main(args) == 0
+    if outcome == "mutation":
+        assert record["ground_truth"] == "mutation-guard-sat-expected"
+        assert "Witness:" not in human
+    if outcome == "disagreement":
+        assert record["disagreement"] is True
+        assert record["disagreement_detail"] in human
+        assert "0/1 passed" in human
 
 
 def test_scaffolded_gate_registry_only_ng_properties(tmp_path: Path):
