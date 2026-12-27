@@ -139,3 +139,13 @@ soft skip. TIMEOUT / not-proven is never a silent pass.
    `scripts/z3-property-template.py` and [`AGENTS.md`](../AGENTS.md).
 
 Pinned solver: `z3-solver==5.0.0` (`regexproof.z3_pin`).
+
+## Reading a property result
+
+Each result shows the declared domain and a next action. **Property holds**
+means the counterexample query was UNSAT in that domain. A **mutation
+control passed** result means the deliberately weakened check admitted
+the sentinel. **Property failed** calls for reviewing and replaying the
+witness. **Not proven** and **solver disagreement** both require
+investigation before relying on the gate. Use `--json` for the same
+underlying facts as NDJSON.

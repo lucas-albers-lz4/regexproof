@@ -85,11 +85,15 @@ def main(argv: list[str] | None = None) -> int:
         names,
         require_gt=require_ground_truth,
         as_json=as_json,
+        quiet=not as_json,
     )
     failures = sum(1 for r in results if not r["ok"])
     not_proven_count = sum(1 for r in results if r.get("not_proven"))
     if not as_json:
-        print(f"\n{len(names) - failures}/{len(names)} passed")
+        for result in results:
+            _print_result(result)
+        passed = sum(r["ok"] and not r.get("disagreement") for r in results)
+        print(f"\n{passed}/{len(names)} passed")
     failures += domain_fail
     failures += contract_fail
     # §10: 0 recorded, 1 not-proven/coverage, 2 D15 disagreement hard fail.
@@ -100,3 +104,42 @@ def main(argv: list[str] | None = None) -> int:
     if fail_on_property_failure and failures:
         return 1
     return 0
+
+
+def _status_and_action(result: dict) -> tuple[str, str]:
+    if result.get("disagreement"):
+        return "Solver disagreement", "Review both solver verdicts and replay the evidence."
+    if result["not_proven"]:
+        return "Not proven", "Inspect the solver outcome and rerun before relying on this gate."
+    if result["kind"] == "mutation_guard":
+        if result["ok"]:
+            return (
+                "Mutation control passed",
+                "Keep the control. The weakened check admitted the sentinel as expected.",
+            )
+        return "Mutation control failed", "Review the mutation and verify that it changes the check."
+    if not result["ok"]:
+        if result["ground_truth"] == "reproduced":
+            return "Property failed", "Use the replayed witness to review the validator and contract."
+        return "Property failed", "Replay the witness against the validator and review the contract."
+    if result["result"] == "unsat":
+        return "Property holds", "Review the guarantee and input domain before relying on this result."
+    return "Expected witness recorded", "Review the witness and its replay status."
+
+
+def _print_result(result: dict) -> None:
+    status, action = _status_and_action(result)
+    print(f"{result['name']}: {status} ({result['result'].upper()})")
+    domain = result["domain"]
+    if result["input_domain"]:
+        domain = f"{domain} (input domain: {result['input_domain']})"
+    print(f"  Declared domain: {domain}")
+    if result.get("disagreement_detail"):
+        print(f"  Solver evidence: {result['disagreement_detail']}")
+    if result["witness"] and result["kind"] != "mutation_guard":
+        print(f"  Witness: {result['witness']!r}")
+    if result["ground_truth"] in {"reproduced", "failed", "refused-no-callback"}:
+        print(f"  Ground-truth replay: {result['ground_truth']}")
+    if status == "Property holds" and not result["product"]:
+        print("  Product evidence requires a reviewed contract and declared domain.")
+    print(f"  Next: {action}")
