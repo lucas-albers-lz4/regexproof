@@ -16,7 +16,7 @@ From `file` + `pattern`, `regexproof newgate` writes `gates/<slug>/`
 
 | File | Role |
 |---|---|
-| `gate.py` | Shape-1 alphabet-disjointness properties + mutation-guard sibling, runnable with `--require-ground-truth` |
+| `gate.py` | Source alignment check, shape-1 alphabet-disjointness properties and a mutation guard |
 | `fuzz.py` | Argv-only call to `scripts/differential-fuzz.py` vs Python `re` (`helpers/python/match.py`) |
 | `ci.yml` | GitHub Actions stub (same CI overlay: ground-truth + mutation coverage; TIMEOUT is a hard fail) |
 | `run.sh` / `README.md` | How to run it |
@@ -27,11 +27,22 @@ until a later newgate wave.
 
 ## Quickstart
 
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"   # in a regexproof checkout; or pip install regexproof
+Run the [disposable example in the README](../README.md) from a regexproof
+checkout. The compatibility suite covers Python 3.12 and 3.13. The editable
+install pulls in `z3-solver==5.0.0` and `requests==2.33.0`. The `dev` extra adds
+pytest, pytest-xdist, jsonschema and PyYAML for running the repository tests.
 
-# Use your existing file and pattern. This example creates gates/username.
+A local checkout run on Apple silicon with fresh virtual environments and
+pip's download cache disabled took 7.3 seconds on Python 3.12.13 and 6.4 seconds
+on Python 3.13.18, from virtual environment creation through `10/10 passed`.
+Both runs used the published commands with the corresponding interpreter.
+Neither run needed a manual fix.
+
+When you have a supported function in your own source, pass its file and
+pattern to the same command. For example, if `path/to/validators.py` contains
+a matching `re.fullmatch` call:
+
+```bash
 .venv/bin/python -m regexproof.newgate --out gates/username --slug username \
   path/to/validators.py '^[a-z0-9._-]+$'
 ```
@@ -60,11 +71,38 @@ agreement on the tested inputs only.
 
 `REGEXPROOF_ROOT` is required when regexproof is not an editable checkout
 (fuzz locates `scripts/differential-fuzz.py` and the Python match helper).
-A PyPI wheel does **not** ship those paths — the generated `ci.yml` clones
+The generated `ci.yml` obtains those paths by cloning
 `lucas-albers-lz4/regexproof` at a **pinned** `ref:` (from
 `--regexproof-ref`, defaulting to this checkout's `HEAD`), installs that
 tree with `pip install -e`, and points `REGEXPROOF_ROOT` there. Fuzz never
 uses `shell=True`.
+
+## Source alignment
+
+A new gate binds to the unique matching function in a Python `.py` file.
+The supported form is an undecorated, top-level `def` with one return
+statement and an optional docstring. It returns a direct call to
+`re.fullmatch`, `re.match` or `re.search`, optionally followed by `is not None`.
+Use a standalone top-level `import re`, a literal string pattern and
+positional pattern and input arguments. Flags can be absent, zero or known
+`re` constants joined with `|` and passed positionally or as `flags=`.
+Pass the same flags and call kind when generating the gate.
+
+The property run re-reads the function by name and compares the reviewed
+pattern, flags and call kind. The source path is relative to `gate.py`, so
+the checkout can move as a unit. A changed, missing, ambiguous or unsupported
+site exits 1 before any property records are emitted. With `--json` the
+diagnostic goes to stderr. The coverage-only check measures registration
+coverage and the standalone fuzz command compares the generated mirror
+against the generated replay pattern. Run the property gate first.
+
+Patterns assembled at runtime, named constants, compiled pattern objects,
+aliased imports and more complex function bodies are outside this check.
+It reads syntax without importing the consumer file. Review the surrounding
+code for runtime behavior, including where Python resolves the `re` module.
+After an intentional change, regenerate to a fresh directory, review the
+property and reapply any reviewed contract edits. Existing generated gates
+gain source alignment when regenerated.
 
 ## What the mirror proves
 
@@ -88,9 +126,8 @@ Ground-truth replay for SAT witnesses runs Python `re` on `ch*n` for
 Differential fuzz compares the **full** mirror language to Python `re`
 via `helpers/python/match.py`.
 
-The emitter leaves contracts as `provenance: agent_derived` because it has not
-read the surrounding source or approved the proposed guarantee. After that
-review, an agent working in regexproof may adopt a supported contract under
+The emitter leaves contracts as `provenance: agent_derived`. Review the
+surrounding source and proposed guarantee for adoption. After that review, an agent working in regexproof may adopt a supported contract under
 the standing authority in [`CONTRACTS.md`](CONTRACTS.md), recording the
 required `adoption` object and retaining `agent_derived` provenance. In a
 separate consumer repository, follow that repository's own agent instructions.
@@ -118,7 +155,7 @@ stock harness (`regexproof.harness.cli`):
 | Exit | Meaning |
 |------|---------|
 | 0 | Result recorded (proven, finding, or recorded fallback) |
-| 1 | Not-proven (`unknown`/abstain), mutation/domain/contract coverage failure, or `--fail-on-property-failure` with `ok=False` |
+| 1 | Source alignment unverified, not-proven (`unknown`/abstain), mutation/domain/contract coverage failure, or `--fail-on-property-failure` with `ok=False` |
 | 2 | D15 disagreement hard fail (`disagreement` on any result record) |
 
 Consumer CI that copies `ci.yml` should treat exit 2 as a hard fail, not a

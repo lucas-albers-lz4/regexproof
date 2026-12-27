@@ -36,14 +36,21 @@ Choose the path that matches your goal.
 - **Maintain the corpus** with the [operator guide](docs/PIPELINE.md).
 
 From this checkout, install the package and try a disposable Python label
-validator. This example uses Bash and Python `re.fullmatch`.
+validator. Use Bash and Python 3.12 or 3.13, the versions exercised by
+the repository's compatibility suite. The install uses the pinned Z3 solver
+and requests, with pytest and related tooling from the `dev` extra.
 
 ```bash
-python3 -m venv .venv
+python3.13 -m venv .venv
 .venv/bin/python -m pip install -e ".[dev]"
 
 demo=$(mktemp -d)
-printf '%s\n' 'LABEL = r"^[a-z0-9._-]+$"' > "$demo/labels.py"
+cat > "$demo/labels.py" <<'PYTHON'
+import re
+
+def valid_label(value):
+    return re.fullmatch(r"^[a-z0-9._-]+$", value) is not None
+PYTHON
 .venv/bin/python -m regexproof.newgate --slug label --out "$demo/label" \
   "$demo/labels.py" '^[a-z0-9._-]+$'
 .venv/bin/python "$demo/label/gate.py" --all --require-ground-truth --fail-on-property-failure
@@ -53,10 +60,9 @@ Expect `10/10 passed`. The mutation guard deliberately widens the alphabet,
 so its SAT result shows the check can detect the change. Inspect `FORBIDDEN`
 in the generated `gate.py` to see which characters were checked.
 
-The scaffold uses the pattern you supply. It does not track edits to the
-source file. Before adopting a gate, verify the pattern, flags and call
-kind against the real code, write down the guarantee independently, and
-[review the contract and run differential tests](docs/NEWGATE.md).
+The gate checks the current source pattern, flags, and call kind before
+running the properties. Before adopting it, write down the guarantee
+independently and [review the contract and run differential tests](docs/NEWGATE.md).
 
 ## Developer examples
 

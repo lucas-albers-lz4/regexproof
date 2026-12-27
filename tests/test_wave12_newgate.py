@@ -19,6 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "regexproof" / "newgate"
 
 
+def _write_validator(src: Path, pattern: str) -> None:
+    src.write_text(
+        f"import re\n\ndef validate(value):\n    return re.fullmatch({pattern!r}, value)\n",
+        encoding="utf-8",
+    )
+
+
 def test_docs_are_consumer_adoption_not_a_third_funnel():
     newgate = (ROOT / "docs" / "NEWGATE.md").read_text(encoding="utf-8")
     pipeline = (ROOT / "docs" / "PIPELINE.md").read_text(encoding="utf-8")
@@ -53,7 +60,7 @@ def test_missing_file_fails_closed():
 
 def test_empty_pattern_fails_closed(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("USERNAME = r'^[a-z]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z]+$')
     with pytest.raises(SystemExit, match="empty pattern"):
         newgate_main([str(src), ""])
 
@@ -76,7 +83,7 @@ def test_non_py_re_dialect_fails_closed(tmp_path: Path):
 
 def test_file_colon_pattern_split(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("USERNAME = r'^[a-z0-9._-]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z0-9._-]+$')
     out = tmp_path / "gate"
     token = f"{src}:^[a-z0-9._-]+$"
     assert newgate_main(["--out", str(out), "--fuzz-runs", "1", token]) == 0
@@ -110,7 +117,7 @@ def test_file_colon_pattern_split(tmp_path: Path):
 
 def test_out_path_drives_ci_workdir(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("USERNAME = r'^[a-z]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z]+$')
     # Absolute --out: CI stub falls back to gates/<slug>.
     out_abs = tmp_path / "gates" / "username"
     assert (
@@ -137,7 +144,7 @@ def test_out_path_drives_ci_workdir(tmp_path: Path):
 def test_relative_out_matches_ci_workdir(tmp_path: Path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     src = Path("validators.py")
-    src.write_text("USERNAME = r'^[a-z]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z]+$')
     assert (
         newgate_main(
             [
@@ -160,7 +167,7 @@ def test_relative_out_matches_ci_workdir(tmp_path: Path, monkeypatch):
 
 def test_bad_slug_fails_closed(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("x = r'[a-z]+'\n", encoding="utf-8")
+    _write_validator(src, '[a-z]+')
     with pytest.raises(SystemExit, match="--slug"):
         newgate_main(
             [
@@ -176,7 +183,7 @@ def test_bad_slug_fails_closed(tmp_path: Path):
 
 def test_exhaust_ge_max_len_fails_closed(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("x = r'[a-z]+'\n", encoding="utf-8")
+    _write_validator(src, '[a-z]+')
     with pytest.raises(SystemExit, match="exhaust-max-len"):
         newgate_main(
             [
@@ -212,7 +219,7 @@ def test_wide_range_fails_closed(tmp_path: Path):
 def test_newline_in_charset_not_false_unsat(tmp_path: Path):
     """Charset that admits ``\\n`` must not emit excludes-newline UNSAT."""
     src = tmp_path / "validators.py"
-    src.write_text("NL = r'^[\\n;]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[\\n;]+$')
     out = tmp_path / "out"
     assert (
         newgate_main(
@@ -259,7 +266,7 @@ def test_inexact_mirror_fails_closed(tmp_path: Path):
 
 def test_mutation_sentinel_outside_star_alphabet(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("GLOB = r'^[a-z*]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z*]+$')
     out = tmp_path / "out"
     assert newgate_main(["--out", str(out), "--fuzz-runs", "1", str(src), r"^[a-z*]+$"]) == 0
     text = (out / "gate.py").read_text(encoding="utf-8")
@@ -270,7 +277,7 @@ def test_mutation_sentinel_outside_star_alphabet(tmp_path: Path):
 def test_min_length_quantifier_uses_alphabet_not_full_mirror(tmp_path: Path):
     """`{{8,}}` must not vacuous-pass via InRe(full_mirror) ∧ Length==1."""
     src = tmp_path / "validators.py"
-    src.write_text("PIN = r'^[0-9]{8,}$'\n", encoding="utf-8")
+    _write_validator(src, '^[0-9]{8,}$')
     out = tmp_path / "gate"
     rc = newgate_main(
         [
@@ -319,7 +326,7 @@ def test_no_singleton_alphabet_fails_closed(tmp_path: Path):
 
 def test_refuse_overwrite_without_force(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("x = r'[a-z]+'\n", encoding="utf-8")
+    _write_validator(src, '[a-z]+')
     out = tmp_path / "gate"
     args = ["--out", str(out), "--fuzz-runs", "1", str(src), r"[a-z]+"]
     assert newgate_main(args) == 0
@@ -366,7 +373,7 @@ def test_mirror_to_py_roundtrip_charset():
 
 def test_scaffold_gate_passes_harness(tmp_path: Path):
     src = tmp_path / "validators.py"
-    src.write_text("USERNAME = r'^[a-z0-9._-]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z0-9._-]+$')
     out = tmp_path / "gates" / "username"
     rc = newgate_main(
         [
@@ -482,7 +489,7 @@ def test_newgate_runner_exit_2_on_disagreement(monkeypatch):
 def test_scaffolded_gate_registry_only_ng_properties(tmp_path: Path):
     """After REGISTRY.clear(), a generated gate must not keep built-in suites."""
     src = tmp_path / "validators.py"
-    src.write_text("USERNAME = r'^[a-z0-9._-]+$'\n", encoding="utf-8")
+    _write_validator(src, '^[a-z0-9._-]+$')
     out = tmp_path / "gate"
     assert (
         newgate_main(
@@ -525,3 +532,102 @@ def test_scaffolded_gate_registry_only_ng_properties(tmp_path: Path):
     assert probe.returncode == 0, probe.stdout + probe.stderr
     assert "NAMES NG_" in probe.stdout
     assert "P1-" not in probe.stdout
+
+
+@pytest.mark.parametrize(
+    ("edit", "reason"),
+    [
+        ("", "reviewed function is missing"),
+        ("duplicate", "binding is ambiguous"),
+        ("pattern", "pattern changed"),
+        ("flags", "flags changed"),
+        ("call kind", "call kind changed"),
+        ("dynamic pattern", "expected a literal string pattern"),
+        ("dynamic flags", "flags must be zero or known re flag constants"),
+        ("shadowed re", "no rebinding of re"),
+        ("deleted file", "could not read Python source"),
+    ],
+)
+def test_source_drift_fails_before_reporting_properties(tmp_path, edit, reason):
+    src = tmp_path / "validators.py"
+    pattern = "^[a-z]+$"
+    _write_validator(src, pattern)
+    original = src.read_text()
+    out = tmp_path / "gates" / "validator"
+    assert newgate_main(["--out", str(out), str(src), pattern]) == 0
+    gate = out / "gate.py"
+    generated = gate.read_bytes()
+    changed = {
+        "": "import re\n",
+        "duplicate": original + original.removeprefix("import re\n"),
+        "pattern": original.replace("a-z", "a-z0-9"),
+        "flags": original.replace("value)", "value, flags=re.ASCII)"),
+        "call kind": original.replace("fullmatch", "search"),
+        "dynamic pattern": original.replace(repr(pattern), "PATTERN"),
+        "dynamic flags": original.replace("value)", "value, flags=FLAGS)"),
+        "shadowed re": original.replace("validate(value)", "validate(value, re)"),
+        "deleted file": None,
+    }[edit]
+    if changed is None:
+        src.unlink()
+    else:
+        src.write_text(changed)
+    result = subprocess.run(
+        [sys.executable, str(gate), "--all", "--json"],
+        cwd=out,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert "source alignment unverified" in result.stderr
+    assert reason in result.stderr
+    assert gate.read_bytes() == generated
+
+
+def test_source_drift_unchanged_site_survives_relocation_and_formatting(tmp_path):
+    src = tmp_path / "validators.py"
+    pattern = "^[a-z]+$"
+    original = (
+        "import re\n"
+        "def label(value):\n"
+        "    return re.fullmatch(r'^[a-z]+$', value, re.A | re.S) is not None\n"
+    )
+    src.write_text(original)
+    out = tmp_path / "gates" / "label"
+    assert newgate_main(["--flags", "as", "--out", str(out), str(src), pattern]) == 0
+    src.write_text(
+        "# unrelated edit\n" + original.replace("re.A | re.S", "flags=re.DOTALL | re.ASCII")
+        + "\nraise RuntimeError('consumer code must never run')\n"
+    )
+    relocated = tmp_path.parent / f"{tmp_path.name}-relocated"
+    tmp_path.rename(relocated)
+    gate = relocated / "gates" / "label" / "gate.py"
+    result = subprocess.run(
+        [sys.executable, str(gate), "--all", "--fail-on-property-failure"],
+        cwd=relocated,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "10/10 passed" in result.stdout
+
+
+@pytest.mark.parametrize("form", ["dynamic", "ambiguous"])
+def test_source_drift_unverified_at_scaffold_time(tmp_path, form):
+    src = tmp_path / "validators.py"
+    pattern = "^[a-z]+$"
+    _write_validator(src, pattern)
+    original = src.read_text()
+    if form == "dynamic":
+        src.write_text(original.replace(repr(pattern), "PATTERN"))
+        reason = "expected a literal string pattern"
+    else:
+        src.write_text(original + original.removeprefix("import re\n").replace("validate", "other"))
+        reason = "multiple functions match"
+    out = tmp_path / "gate"
+    with pytest.raises(SystemExit, match=f"source alignment unverified.*{reason}"):
+        newgate_main(["--out", str(out), str(src), pattern])
+    assert not out.exists()
