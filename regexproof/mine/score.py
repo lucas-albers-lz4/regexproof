@@ -24,6 +24,7 @@ from regexproof.mine.features import (  # noqa: F401
 
 SCORE_VERSION = "v1"
 ALLOCATORS = ("score-v1", "score-v1.5", "score-v2")
+LIVE_DRAIN_ALLOCATOR = "score-v1.5"
 SCORE_V2_WEIGHTS_PATH = Path(__file__).resolve().with_name("score_v2_weights.json")
 
 # Family weights locked in #148 plan.

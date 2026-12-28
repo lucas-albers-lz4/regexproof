@@ -17,6 +17,7 @@ from pathlib import Path
 from regexproof.mine.ledger import empty_ledger, save_ledger
 from regexproof.mine.score import (
     _TREE_OVERLAY_WEIGHTS,
+    LIVE_DRAIN_ALLOCATOR,
     _normalize_allocator,
     _tree_overlay_signals,
     candidate_score,
@@ -164,8 +165,9 @@ def test_rank_and_batch_run_cli_default_is_v15():
     """Operational live-drain default is v1.5; v1 remains an explicit opt-in."""
     rank_src = (ROOT / "scripts" / "rank-mine-candidates.py").read_text(encoding="utf-8")
     batch_src = (ROOT / "scripts" / "batch-run.py").read_text(encoding="utf-8")
-    assert 'default="score-v1.5"' in rank_src
-    assert 'default="score-v1.5"' in batch_src
+    assert LIVE_DRAIN_ALLOCATOR == "score-v1.5"
+    assert "default=LIVE_DRAIN_ALLOCATOR" in rank_src
+    assert "default=LIVE_DRAIN_ALLOCATOR" in batch_src
     assert "--allocator score-v1 still reproduces" in rank_src or "reproduces v1" in rank_src
     assert "reproduces v1" in batch_src
     assert 'args.allocator in ("score-v1.5", "score-v2")' in rank_src

@@ -30,6 +30,8 @@ from regexproof.mine.exclusions import load_admitted_urls, normalize_repo_url  #
 from regexproof.mine.features import query_family  # noqa: E402  # ROOT bootstrap above
 from regexproof.mine.ledger import load_ledger  # noqa: E402  # ROOT bootstrap above
 from regexproof.mine.score import (  # noqa: E402  # ROOT bootstrap above
+    ALLOCATORS,
+    LIVE_DRAIN_ALLOCATOR,
     candidate_score,
     rank_candidates,
     score_version_for_allocator,
@@ -121,9 +123,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--allocator",
-        choices=("score-v1", "score-v1.5", "score-v2"),
-        default="score-v1.5",
-        help="Score allocator (default: score-v1.5 live drain; --allocator score-v1 reproduces v1).",
+        choices=ALLOCATORS,
+        default=LIVE_DRAIN_ALLOCATOR,
+        help="Score allocator (default: %(default)s live drain; --allocator score-v1 reproduces v1).",
     )
     ap.add_argument(
         "--deny-list",

@@ -79,6 +79,26 @@ def test_flip_decision_deterministic(tmp_path: Path):
     assert (GEN / "score_v15_flip_decision.json").is_file()
 
 
+def test_nonflipping_eval_reports_configured_allocator(tmp_path: Path, monkeypatch):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "eval_v15", ROOT / "scripts" / "eval-score-v15.py"
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "_auc_delta_ci", lambda *args, **kwargs: (-0.01, 0.05, "bca"))
+    out = tmp_path / "decision.json"
+
+    assert mod.main(["--out", str(out)]) == 0
+    decision = json.loads(out.read_text(encoding="utf-8"))
+    assert decision["flip_to_v15"] is False
+    assert decision["action"] == "retain score-v1 as the offline recommendation"
+    assert decision["live_drain"].startswith("score-v1.5 ")
+    assert "mine admit remains score-v1" in decision["live_drain"]
+
+
 def test_eval_fails_closed_on_freeze_mismatch(tmp_path: Path):
     """A decision-file mutation must abort the eval (snapshot hash check)."""
     import importlib.util

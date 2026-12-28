@@ -372,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
         sum(a - b for a, b in zip(v15_scores, v1_scores)) / len(v1_scores), 4
     ) if v1_scores else 0.0
 
+    from regexproof.mine.score import LIVE_DRAIN_ALLOCATOR
+
     flips = bool(lo_ci > 0)  # one-sided IMPROVEMENT only — CI above 0
     decision = {
         "schema_version": "1",
@@ -398,19 +400,17 @@ def main(argv: list[str] | None = None) -> int:
         "action": (
             "flip live drain to score-v1.5; --allocator score-v1 still reproduces v1"
             if flips
-            else "keep score-v1 (offline AUC and live drain)"
+            else "retain score-v1 as the offline recommendation"
         ),
         "note": "v2 comparison is label reproduction only, never validation",
         "live_drain": (
-            "score-v1.5 (rank-mine-candidates.py / batch-run.py); "
+            f"{LIVE_DRAIN_ALLOCATOR} (rank-mine-candidates.py / batch-run.py); "
             "mine admit remains score-v1"
-            if flips
-            else "score-v1 (rank-mine-candidates.py / docs/MINE-SETUP.md)"
         ),
         "designed_mismatch": (
             (
                 "Eval flipped to v1.5 (flip_to_v15). Operational probe-stream "
-                "default is now score-v1.5. AUC is a global-health statistic; "
+                f"default is now {LIVE_DRAIN_ALLOCATOR}. AUC is a global-health statistic; "
                 "no second top-K flip rule (freeze is AUC-only). Daily mine "
                 "admit/queue drain stays score-v1 (SCORE_VERSION) until a "
                 "separate cap-raise calibration. --allocator score-v1 still "
@@ -418,8 +418,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             if flips
             else (
-                "Eval kept score-v1 (flip_to_v15 false). Live drain is also "
-                "v1; there is no drain mismatch. No second top-K flip rule "
+                "Eval retained score-v1 (flip_to_v15 false). The configured "
+                f"drain default is {LIVE_DRAIN_ALLOCATOR}. No second top-K flip rule "
                 "(freeze is AUC-only)."
             )
         ),
