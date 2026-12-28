@@ -1,0 +1,204 @@
+{
+  "cohort_id": "2026-12-08-calibration-40",
+  "compiler_fingerprint": "6cd287decc208c0eedff22631f648d560368b220bfec9fcacdaae5f828799cad",
+  "counts": {
+    "compiler_rejected": 625,
+    "exact": 764,
+    "inexact": 592
+  },
+  "inexact_reasons_by_site": {
+    "unicode-decimal": 283,
+    "unicode-dot": 87,
+    "unicode-negated-class": 232,
+    "unicode-word": 22
+  },
+  "inventory_sha256": "fcdf5882674220a4d0fe012bed74b06eb9f7826549547e59aaf0319a5f7cc2da",
+  "manifest_digest": "792f666d952c35fee3ac3551fb1c47835776d526158462650e3e631a076c3b0c",
+  "python_version": "3.12.3",
+  "repositories": [
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 2
+      },
+      "inexact_reason_combinations": {},
+      "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+      "repo_id": "netspooky/inhale"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 41,
+        "exact": 47,
+        "inexact": 27
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 8,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 5,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 10,
+        "unicode-word": 1
+      },
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 166,
+        "exact": 138,
+        "inexact": 131
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 39,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-dot": 8,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-dot + unicode-negated-class + unicode-word": 1,
+        "unicode-negated-class": 77,
+        "unicode-word": 3
+      },
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1
+      },
+      "inexact_reason_combinations": {},
+      "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+      "repo_id": "airbnb/binaryalert"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 5,
+        "exact": 9,
+        "inexact": 26
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 8,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-dot": 9,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 4,
+        "unicode-word": 3
+      },
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 41,
+        "exact": 50,
+        "inexact": 13
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4,
+        "unicode-negated-class": 6,
+        "unicode-word": 1
+      },
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 64,
+        "exact": 37,
+        "inexact": 9
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 6
+      },
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 273,
+        "exact": 437,
+        "inexact": 305
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 153,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-decimal + unicode-negated-class": 2,
+        "unicode-dot": 27,
+        "unicode-dot + unicode-negated-class": 2,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 113,
+        "unicode-word": 5
+      },
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 1,
+        "inexact": 3
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 3
+      },
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 32,
+        "exact": 43,
+        "inexact": 72
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 46,
+        "unicode-decimal + unicode-dot": 7,
+        "unicode-decimal + unicode-dot + unicode-word": 3,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 6,
+        "unicode-negated-class": 8,
+        "unicode-word": 1
+      },
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "counts": {
+        "inexact": 6
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4
+      },
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield"
+    }
+  ],
+  "schema_version": "1",
+  "sole_reason_by_call_kind": {
+    "unicode-decimal": {
+      "fullmatch": 59,
+      "match": 23,
+      "search": 170,
+      "substitution": 11
+    },
+    "unicode-dot": {
+      "match": 4,
+      "search": 50,
+      "substitution": 9
+    },
+    "unicode-negated-class": {
+      "fullmatch": 2,
+      "match": 2,
+      "search": 67,
+      "substitution": 153
+    },
+    "unicode-word": {
+      "fullmatch": 1,
+      "search": 12,
+      "substitution": 1
+    }
+  }
+}

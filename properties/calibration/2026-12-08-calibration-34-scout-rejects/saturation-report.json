@@ -1,0 +1,178 @@
+{
+  "canonicalization_version": "dogfood-singleton-analysis-v1",
+  "cohort_id": "2026-12-08-calibration-34-scout",
+  "cohort_totals": {
+    "dialect_family_count": 4,
+    "new_reject_buckets": [
+      "backref",
+      "embedded-nul",
+      "empty-class",
+      "gnu-extension",
+      "gnu-word-boundary",
+      "inline-flag",
+      "internal-anchor",
+      "lookaround",
+      "m-flag",
+      "negated-class",
+      "negated-shorthand",
+      "parse-error",
+      "pattern-too-long",
+      "per-alternative-anchor",
+      "unclosed-group",
+      "unicode-not-literal",
+      "unsupported-syntax",
+      "word-boundary"
+    ],
+    "novel_sites": 15638,
+    "properties_accepted": 0,
+    "properties_asked": 0,
+    "properties_filed": 0,
+    "properties_ground_truthed": 0,
+    "properties_sat": 0,
+    "repo_count": 34,
+    "sites": 17432
+  },
+  "compiler_stop": false,
+  "families": {
+    "ecma": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "json-editor/json-editor",
+        "magiclabs/magic-js",
+        "grcengineering/gigachad-grc",
+        "xibosignage/xibo-cms",
+        "profbernardoj/everclaw-community-branches",
+        "greydragon888/real-router",
+        "visulima/visulima",
+        "SveltyCMS/SveltyCMS"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [
+            "internal-anchor"
+          ],
+          "novel_sites": 2274,
+          "novelty_rate": "0.891065830721",
+          "repo_id": "visulima/visulima",
+          "sites": 2552
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 1628,
+          "novelty_rate": "0.746104491292",
+          "repo_id": "SveltyCMS/SveltyCMS",
+          "sites": 2182
+        }
+      ],
+      "trailing_two_novelty_rate": "0.824250105619"
+    },
+    "go_re": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "h0tak88r/AutoAR",
+        "chainguard-dev/malcontent",
+        "open-horizon/anax",
+        "snyk/snyk-ls",
+        "Mininglamp-OSS/octo-server",
+        "stateset/stateset-icommerce",
+        "kubilitics/kubilitics",
+        "praetorian-inc/titus"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 14,
+          "novelty_rate": "1",
+          "repo_id": "kubilitics/kubilitics",
+          "sites": 14
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 92,
+          "novelty_rate": "0.958333333333",
+          "repo_id": "praetorian-inc/titus",
+          "sites": 96
+        }
+      ],
+      "trailing_two_novelty_rate": "0.963636363636"
+    },
+    "posix-shell": {
+      "compiler_stop": false,
+      "repo_count": 8,
+      "repo_ids": [
+        "mycelium0/mycelium",
+        "melodic-software/claude-code-plugins",
+        "marcusquinn/aidevops",
+        "Leviticus-Triage/llm-honeypot-intelligence",
+        "prakashgbid/caia",
+        "deslicer/mcp-for-splunk",
+        "Bike4Mind/bike4mind",
+        "openwrt/packages"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 46,
+          "novelty_rate": "0.80701754386",
+          "repo_id": "Bike4Mind/bike4mind",
+          "sites": 57
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 605,
+          "novelty_rate": "0.837950138504",
+          "repo_id": "openwrt/packages",
+          "sites": 722
+        }
+      ],
+      "trailing_two_novelty_rate": "0.83568677792"
+    },
+    "py_re": {
+      "compiler_stop": false,
+      "repo_count": 10,
+      "repo_ids": [
+        "netspooky/inhale",
+        "TracecatHQ/tracecat",
+        "Agenticstiger/forge-cli",
+        "airbnb/binaryalert",
+        "panther-labs/panther-analysis",
+        "fu351/Doberman-Core",
+        "MahdiHedhli/vedetta",
+        "maziyarpanahi/openmed",
+        "BakeLens/crust",
+        "ajohnsonnow/vet-rate-org"
+      ],
+      "trailing_two": [
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 5,
+          "novelty_rate": "1",
+          "repo_id": "BakeLens/crust",
+          "sites": 5
+        },
+        {
+          "new_reject_buckets": [],
+          "novel_sites": 130,
+          "novelty_rate": "0.884353741497",
+          "repo_id": "ajohnsonnow/vet-rate-org",
+          "sites": 147
+        }
+      ],
+      "trailing_two_novelty_rate": "0.888157894737"
+    }
+  },
+  "manifest_digest": "6412229d1b1b96a16511cf3981978e3d5d4462ada5f25198c2e6390d2cfd56b8",
+  "product_denominator": 0,
+  "product_denominator_met": false,
+  "schema_version": "1",
+  "target_denominator": 0,
+  "target_denominator_met": false,
+  "thresholds": {
+    "compiler_novelty_rate_strictly_below": "0.03",
+    "product_denominator": 50,
+    "target_denominator": 100,
+    "trailing_repos": 2
+  }
+}

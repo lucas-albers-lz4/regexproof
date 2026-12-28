@@ -6,6 +6,9 @@ Never constructs z3.Re(pattern_string) as a pattern parse.
 from __future__ import annotations
 
 import re
+import sys
+import unicodedata
+from functools import lru_cache
 from typing import Any
 
 # Prefer re._parser (3.11+); fall back to deprecated sre_* for older minors.
@@ -23,6 +26,7 @@ from regexproof.compiler.base import (
     Unencodable,
     add_compiler_meta,
     any_char,
+    composite_meta,
     python_trailing_dollar,
     repeat_z3,
     wrap_call_kind,
@@ -32,9 +36,19 @@ from regexproof.compiler.fold import python_fold_closure
 
 # Pattern length limit — never truncate (unencodable instead).
 DEFAULT_MAX_LENGTH = 256
+_Z3_ALPHABET_MAX = 0x2FFFF
 
 # Python `.` fails only on `\n` unless DOTALL.
 _PY_LINE_TERMINATORS = frozenset("\n")
+
+_ASCII_WHITESPACE = " \t\n\r\f\v"
+# CPython Unicode whitespace includes the C0 information separators, which
+# are outside the Unicode White_Space property and Python's ASCII mode.
+_UNICODE_WHITESPACE = (
+    _ASCII_WHITESPACE + "\x1c\x1d\x1e\x1f\x85\xa0\u1680"
+    + "".join(chr(code) for code in range(0x2000, 0x200B))
+    + "\u2028\u2029\u202f\u205f\u3000"
+)
 
 
 def _flags_from_string(flags: str) -> int:
@@ -58,18 +72,207 @@ def _normalize_flags(flags: str) -> str:
     return "".join(sorted(set(flags.lower())))
 
 
+def _contains_anchor(parsed: sre_parse.SubPattern | list) -> bool:
+    for op, value in parsed:
+        if op is sc.AT:
+            return True
+        if op is sc.SUBPATTERN and _contains_anchor(value[-1]):
+            return True
+        if op is sc.BRANCH and any(_contains_anchor(arm) for arm in value[1]):
+            return True
+        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _contains_anchor(value[2]):
+            return True
+    return False
+
+
+def python_re_engine_version() -> str:
+    """Version Python parser and Unicode database inputs to a cached mirror."""
+    minor = f"{sys.version_info.major}.{sys.version_info.minor}"
+    return f"{sys.implementation.name}-{minor}/ucd-{unicodedata.unidata_version}"
+
+
+def _decimal_fullmatch_body(pattern: sre_parse.SubPattern, ignorecase: bool = False) -> bool:
+    """Recognize positive bodies whose accepted strings fit the Z3 alphabet."""
+    def bounded_literal(code: int) -> bool:
+        if code > _Z3_ALPHABET_MAX:
+            return False
+        if not ignorecase:
+            return True
+        # The current fold helper omits CPython's extra I/K/S closures.
+        # Permit only audited ASCII atoms until that helper is repaired.
+        return code < 128 and chr(code).lower() not in "iks" and all(
+            ord(ch) <= _Z3_ALPHABET_MAX for ch in python_fold_closure(chr(code))
+        )
+
+    for op, value in pattern:
+        if op is sc.LITERAL and bounded_literal(value):
+            continue
+        if op is sc.CATEGORY and value in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE):
+            continue
+        if op is sc.IN and all(
+            (member is sc.LITERAL and bounded_literal(arg))
+            or (member is sc.RANGE and arg[1] <= _Z3_ALPHABET_MAX
+                and (not ignorecase or all(bounded_literal(code) for code in range(arg[0], arg[1] + 1))))
+            or (member is sc.CATEGORY and arg in (sc.CATEGORY_DIGIT, sc.CATEGORY_SPACE))
+            for member, arg in value
+        ):
+            continue
+        if op in (sc.MAX_REPEAT, sc.MIN_REPEAT) and _decimal_fullmatch_body(value[2], ignorecase):
+            continue
+        if op is sc.BRANCH and all(_decimal_fullmatch_body(branch, ignorecase) for branch in value[1]):
+            continue
+        if (
+            op is sc.SUBPATTERN
+            and len(value) == 4
+            and not (value[1] or value[2])
+            and _decimal_fullmatch_body(value[3], ignorecase)
+        ):
+            continue
+        return False
+    return True
+
+
+def _decimal_closed_body(pattern: sre_parse.SubPattern, call_kind: str, ignorecase: bool = False) -> bool:
+    """Require a positive body without a wrapper over unrestricted text."""
+    starts_at_input = bool(pattern) and pattern[0] in (
+        (sc.AT, sc.AT_BEGINNING), (sc.AT, sc.AT_BEGINNING_STRING)
+    )
+    ends_at_input = bool(pattern) and pattern[-1] in (
+        (sc.AT, sc.AT_END), (sc.AT, sc.AT_END_STRING)
+    )
+    if call_kind != "fullmatch" and (
+        call_kind not in ("search", "match") or not (starts_at_input and ends_at_input)
+    ):
+        return False
+    # Fullmatch already requires both input edges. Strip only the
+    # redundant outer anchors for the positive-atom eligibility check.
+    body = pattern[int(starts_at_input) : len(pattern) - int(ends_at_input)]
+    return _decimal_fullmatch_body(body, ignorecase)
+
+
+def _simple_root_alternatives(pattern: str) -> tuple[str, str] | None:
+    """Find two source-level anchored arms without relying on parser factoring.
+
+    CPython's parser can hoist a shared ``^`` and character class across arms.
+    This deliberately small source gate excludes groups, inline flags and
+    complex escapes. The original expression and each arm are parsed again
+    by CPython before any mirror is certified.
+    """
+    if any(ch in pattern for ch in "()"):
+        return None
+    in_class = False
+    escaped = False
+    separators: list[int] = []
+    for index, char in enumerate(pattern):
+        if escaped:
+            if char not in r"[]\.^$-+?{}|":
+                return None
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == "[" and not in_class:
+            in_class = True
+        elif char == "]" and in_class:
+            in_class = False
+        elif char == "|" and not in_class:
+            separators.append(index)
+    if escaped or in_class or len(separators) != 1:
+        return None
+    left, right = pattern[: separators[0]], pattern[separators[0] + 1 :]
+    if not all(arm.startswith("^") and arm.endswith("$") and len(arm) > 2
+               for arm in (left, right)):
+        return None
+    # Internal source anchors remain on the existing rejection path. An
+    # escaped anchor or a class member is already handled by the arm parser.
+    for arm in (left, right):
+        in_class = escaped = False
+        for index, char in enumerate(arm):
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == "[" and not in_class:
+                in_class = True
+            elif char == "]" and in_class:
+                in_class = False
+            elif not in_class and char in "^$" and index not in (0, len(arm) - 1):
+                return None
+    return left, right
+
+
+def _literal_capture_body(pattern: sre_parse.SubPattern) -> bool:
+    """Allow captures and alternation of literals, with no body assertions."""
+    for op, value in pattern:
+        if op is sc.LITERAL:
+            continue
+        if op is sc.SUBPATTERN:
+            group, add_flags, del_flags, body = value
+            if group is None or add_flags or del_flags or not _literal_capture_body(body):
+                return False
+            continue
+        if op is sc.BRANCH:
+            if not all(_literal_capture_body(branch) for branch in value[1]):
+                return False
+            continue
+        return False
+    return True
+
+
+def _start_or_delimiter_body(
+    pattern: str, parsed: sre_parse.SubPattern,
+) -> tuple[str, str] | None:
+    """Recognize source-level ``(^|D)body$`` for literal D `/` or `_`.
+
+    Check the original parsed shape, since factoring another source expression
+    can produce a similar AST. Body captures are ignored for Boolean search;
+    only literal and grouped-literal alternatives are eligible.
+    """
+    if not pattern.endswith("$"):
+        return None
+    delimiter = next((d for d in "/_" if pattern.startswith(f"(^|{d})")), None)
+    if delimiter is None:
+        return None
+    prefix = f"(^|{delimiter})"
+    body = pattern[len(prefix):-1]
+    if not body or "(?" in body:
+        return None
+    if len(parsed) < 3:
+        return None
+    first_op, first_arg = parsed[0]
+    if first_op is not sc.SUBPATTERN or len(first_arg) != 4:
+        return None
+    group, add_flags, del_flags, group_body = first_arg
+    if (group, add_flags, del_flags) != (1, 0, 0):
+        return None
+    if len(group_body) != 1 or group_body[0][0] is not sc.BRANCH:
+        return None
+    _, branches = group_body[0][1]
+    if [list(branch) for branch in branches] != [
+        [(sc.AT, sc.AT_BEGINNING)],
+        [(sc.LITERAL, ord(delimiter))],
+    ]:
+        return None
+    if parsed[-1] != (sc.AT, sc.AT_END):
+        return None
+    if not _literal_capture_body(parsed[1:-1]):
+        return None
+    return delimiter, body
+
+
 def compile_py_re(
     pattern: str,
     flags: str = "",
     call_kind: str = "search",
     *,
     max_length: int = DEFAULT_MAX_LENGTH,
+    allow_exact_unicode_decimal: bool = True,
+    boolean_search_use: bool = False,
 ) -> CompileResult:
     flags = _normalize_flags(flags)
     try:
         if len(pattern) > max_length:
             raise Unencodable("pattern-too-long")
-        if "m" in flags:
+        if "m" in flags and not boolean_search_use:
             raise Unencodable("m-flag")
         flag_bits = _flags_from_string(flags)
         # VERBOSE: let sre_parse preprocess whitespace/comments.
@@ -78,20 +281,98 @@ def compile_py_re(
         state.flags = flag_bits
         parsed = sre_parse.parse(pattern, flag_bits, state=state)
         effective = int(getattr(state, "flags", flag_bits) or flag_bits)
+        if effective & re.MULTILINE:
+            if (
+                flags == "m" and boolean_search_use and call_kind == "search"
+                and pattern.startswith("^") and parsed
+                and parsed[0] == (sc.AT, sc.AT_BEGINNING)
+                and not _contains_anchor(parsed[1:])
+            ):
+                child = compile_py_re(
+                    pattern[1:], "", "fullmatch", max_length=max_length,
+                    allow_exact_unicode_decimal=False,
+                )
+                if child.mirror_exact is True and child.declared_domain == "unicode":
+                    prefix = Union(Re(""), Concat(Star(any_char()), Re("\n")))
+                    return CompileResult(
+                        mirror=Concat(prefix, child.mirror, Star(any_char())),
+                        unencodable_reason=None, dialect="py_re", call_kind=call_kind,
+                        flags=flags, pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=False, trailing_dollar=False,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True, components=(child.meta or {},),
+                        ),
+                    )
+            raise Unencodable("m-flag")
+        if not flags and call_kind == "search":
+            arms = _simple_root_alternatives(pattern)
+            if arms is not None:
+                children = tuple(
+                    compile_py_re(arm, "", "search", max_length=max_length,
+                                  allow_exact_unicode_decimal=False)
+                    for arm in arms
+                )
+                if all(child.mirror_exact is True and child.declared_domain == "unicode"
+                       and child.leading_caret is True and child.trailing_dollar is True
+                       for child in children):
+                    return CompileResult(
+                        mirror=Union(*(child.mirror for child in children)),
+                        unencodable_reason=None,
+                        dialect="py_re", call_kind=call_kind, flags=flags,
+                        pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=True, trailing_dollar=True,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True,
+                            components=tuple(child.meta or {} for child in children),
+                        ),
+                    )
+            prefix_body = _start_or_delimiter_body(pattern, parsed)
+            if prefix_body is not None:
+                delimiter, body_source = prefix_body
+                child = compile_py_re(
+                    body_source, "", "fullmatch", max_length=max_length,
+                    allow_exact_unicode_decimal=False,
+                )
+                if child.mirror_exact is True and child.declared_domain == "unicode":
+                    final_lf = python_trailing_dollar(child.mirror)
+                    mirror = Union(
+                        final_lf,
+                        Concat(Star(any_char()), Re(delimiter), final_lf),
+                    )
+                    return CompileResult(
+                        mirror=mirror, unencodable_reason=None,
+                        dialect="py_re", call_kind=call_kind, flags=flags,
+                        pattern=pattern, declared_domain="unicode",
+                        meta=composite_meta(
+                            leading_caret=False, trailing_dollar=True,
+                            word_boundary_wrap=False, wrap_kind="search",
+                            mirror_exact=True, components=(child.meta or {},),
+                        ),
+                    )
         ascii_only = bool(effective & re.ASCII)
         ignorecase = bool(effective & re.IGNORECASE)
         dotall = bool(effective & re.DOTALL)
         ctx = _Ctx(
             ascii_only=ascii_only,
+            input_ascii=ascii_only,
             ignorecase=ignorecase,
             dotall=dotall,
             call_kind=call_kind,
+            exact_unicode_decimal=(
+                allow_exact_unicode_decimal
+                and sys.implementation.name == "cpython"
+                and not ascii_only
+                and _decimal_closed_body(parsed, call_kind, ignorecase)
+            ),
         )
         body, meta = _translate(parsed, ctx)
         if meta.get("has_internal_anchor"):
             raise Unencodable("internal-anchor")
-        # Trailing $ → Python newline-tolerant end.
-        if meta.get("trailing_dollar"):
+        # Search and match may stop before a final LF at $. Fullmatch
+        # must consume the entire input, and \Z always requires strict EOF.
+        if meta.pop("trailing_line_end", False) and call_kind != "fullmatch":
             body = python_trailing_dollar(body)
         # Leading/trailing anchors already stripped into meta; apply call_kind.
         if meta.get("leading_caret") and call_kind == "search":
@@ -102,10 +383,12 @@ def compile_py_re(
         # `_apply_wrappers` actually returned (bare body == whole-string).
         meta["fullmatch_shaped"] = mirror is body
         meta["wrap_kind"] = wrap_kind_for_call(call_kind)
-        # Unicode-default \w/\d/\s are expanded "lightly" (py_re.py _word/
-        # _digit/_space) — the mirror is not a faithful encoding of the
-        # engine language there, so mirror_exact is False (fail-closed).
-        add_compiler_meta(meta, mirror_exact=not ctx.light_unicode_expansion)
+        # Context tracks approximations that prevent exactness certification.
+        add_compiler_meta(meta, mirror_exact=not ctx.inexact_reasons)
+        if ctx.inexact_reasons:
+            meta["inexact_reasons"] = sorted(ctx.inexact_reasons)
+        if ctx.exact_unicode_decimal_used:
+            meta["unicode_decimal_alphabet_max"] = _Z3_ALPHABET_MAX
         domain = "ascii" if ascii_only else "unicode"
         return CompileResult(
             mirror=mirror,
@@ -140,14 +423,17 @@ def compile_py_re(
 
 
 class _Ctx:
-    def __init__(self, ascii_only, ignorecase, dotall, call_kind):
+    def __init__(
+        self, ascii_only, ignorecase, dotall, call_kind, *, input_ascii, exact_unicode_decimal=False
+    ):
         self.ascii_only = ascii_only
+        self.input_ascii = input_ascii
         self.ignorecase = ignorecase
         self.dotall = dotall
         self.call_kind = call_kind
-        # Set when a unicode-default \w/\d/\s is expanded "lightly" — the
-        # mirror is then not a faithful encoding of the engine language.
-        self.light_unicode_expansion = False
+        self.inexact_reasons: set[str] = set()
+        self.exact_unicode_decimal = exact_unicode_decimal
+        self.exact_unicode_decimal_used = False
 
 
 def _apply_wrappers(body, call_kind: str, meta: dict):
@@ -202,6 +488,7 @@ def _translate(pattern: sre_parse.SubPattern, ctx: _Ctx):
             if av in (sc.AT_END, sc.AT_END_STRING):
                 if is_last:
                     meta["trailing_dollar"] = True
+                    meta["trailing_line_end"] = av == sc.AT_END
                 else:
                     meta["has_internal_anchor"] = True
                 continue
@@ -253,27 +540,26 @@ def _translate(pattern: sre_parse.SubPattern, ctx: _Ctx):
             child_ascii = ctx.ascii_only
             if add_flags & re.ASCII:
                 child_ascii = True
-            if del_flags & re.ASCII:
+            if (del_flags & re.ASCII) or (add_flags & re.UNICODE):
                 child_ascii = False
             # Reject scoped flags we do not model (m/x).
             if (add_flags | del_flags) & (re.MULTILINE | re.VERBOSE):
                 raise Unencodable("inline-flag")
             child_ctx = _Ctx(
                 ascii_only=child_ascii,
+                input_ascii=ctx.input_ascii,
                 ignorecase=child_ignore,
                 dotall=child_dotall,
                 call_kind=ctx.call_kind,
+                exact_unicode_decimal=ctx.exact_unicode_decimal,
             )
+            if ctx.input_ascii and not child_ascii and child_ignore:
+                child_ctx.inexact_reasons.add("unicode-fold")
             sub_body, sub_meta = _translate(sub, child_ctx)
             if sub_meta.get("has_internal_anchor"):
                 meta["has_internal_anchor"] = True
-            # C1 (issue #426): a Unicode-default \w/\d/\s shorthand inside a
-            # scoped-flag group sets the CHILD context's expansion flag — the
-            # root mirror_exact check reads the root ctx, so propagate the
-            # child's flag upward or a nested (?i:\w) / (\d) wrongly reports
-            # mirror_exact=True.
-            if child_ctx.light_unicode_expansion:
-                ctx.light_unicode_expansion = True
+            ctx.inexact_reasons.update(child_ctx.inexact_reasons)
+            ctx.exact_unicode_decimal_used |= child_ctx.exact_unicode_decimal_used
             parts.append(sub_body)
         elif op is sc.MAX_REPEAT or op is sc.MIN_REPEAT:
             # greedy/non-greedy — same language
@@ -316,64 +602,26 @@ def _lit(ch: str, ctx: _Ctx):
 
 
 def _not_literal(ch: str, ctx: _Ctx):
-    # Approximate: any_char minus this char — use Union of ranges around it
-    # for ASCII when ascii_only; otherwise reject over-broad Unicode complement.
-    if not ctx.ascii_only:
+    from regexproof.compiler.lower import ranges_excluding
+
+    if not ctx.input_ascii and not ctx.ascii_only:
         raise Unencodable("unicode-not-literal")
-    excluded = python_fold_closure(ch, ascii_only=True) if ctx.ignorecase else {ch}
-    parts = []
-    for code in range(1, 128):  # skip NUL in declared ASCII domain often
-        c = chr(code)
-        if c in excluded:
-            continue
-        parts.append(Re(c))
-    if not parts:
-        raise Unencodable("empty-not-literal")
-    return Union(*parts)
+    excluded = python_fold_closure(ch, ascii_only=ctx.ascii_only) if ctx.ignorecase else {ch}
+    if not ctx.input_ascii:
+        ctx.inexact_reasons.add("unicode-negated-class")
+    return ranges_excluding({ord(c) for c in excluded}, hi=127 if ctx.input_ascii else 0xFFFF)
 
 
 def _dot(ctx: _Ctx):
-    # C1 fold (luna re-gate 3): unicode `.` mirrors (dotall AllChar or the
-    # BMP-bounded line-terminator exclusion) are approximations of the
-    # engine's dot — fail closed on exactness.
-    if not ctx.ascii_only:
-        ctx.light_unicode_expansion = True
+    from regexproof.compiler.lower import ranges_excluding
+
+    if not ctx.input_ascii:
+        ctx.inexact_reasons.add("unicode-dot")
     if ctx.dotall:
         return any_char()
-    # Alphabet minus line terminators — for membership we use Union of
-    # complementary encoding: any char then constrain — Z3 AllChar including
-    # \n would over-accept. Build ASCII-ish: prefer Range unions excluding \n.
-    # Practical encoding: Union of [\0-\t], [\v-\U0010ffff] approx via
-    # complement of \n at single-char level using Star of (not \n) is hard.
-    # Use: Concat of single-char class = all unicode except \n via
-    # z3 doesn't have easy char complement; use AllChar with a note that
-    # differential fuzz catches \n over-accept if we used AllChar wrongly.
-    # Correct approach for py: Intersect is unavailable; build as
-    # Union(Range(\x00,\t), Range(\x0b,\ud7ff), ...) — too large.
-    # Stock approach in plan: declared alphabet minus terminators.
-    # For solver: use Star-ready single char = Union of common ranges +
-    # fallback AllChar only when domain is unicode and we add Not(Contains).
-    # Simpler faithful encoding used here:
-    return _char_class_excluding(_PY_LINE_TERMINATORS, ctx)
-
-
-def _char_class_excluding(excluded: frozenset[str], ctx: _Ctx):
-    """Single-char class: ASCII printable-ish union when ascii_only, else
-    AllChar with documented limitation that fuzz must cover terminators.
-    """
-    if ctx.ascii_only:
-        parts = [Re(chr(c)) for c in range(128) if chr(c) not in excluded]
-        return Union(*parts)
-    # Unicode: encode as AllChar for non-excluded via complement of Re(term)
-    # at Length==1 — callers use as one char. For `.` body we need one char.
-    # Use Union(Range) over BMP excluding \n — still huge. Practical: AllChar
-    # and rely on membership queries; for `.` *pattern* we use:
-
-    # Actually Complement(Re('\n')) is language complement — trap #1.
-    # Safe for Length==1 contexts. Our Concat uses it as one atom — Z3
-    # treats Re atoms as single-char languages when built from Range/Re(char).
-    # Build: Union of Range('\x00','\t'), Range('\x0b','\uffff') as approximation.
-    return Union(Range(chr(0), "\t"), Range("\x0b", "\uffff"))
+    return ranges_excluding(
+        {ord(char) for char in _PY_LINE_TERMINATORS}, hi=127 if ctx.input_ascii else 0xFFFF
+    )
 
 
 def _in_class(items, ctx: _Ctx):
@@ -407,16 +655,6 @@ def _in_class(items, ctx: _Ctx):
                     forbidden.update(ord(c) for c in chars if len(c) == 1)
             elif op is sc.CATEGORY:
                 forbidden |= _category_codes(av, ctx)
-                # C1 fold (luna re-gate): a negated Unicode shorthand
-                # ([^\d] / [^\s] / [^\w]) excludes only the approximate
-                # subset, so the complement mirror is not a faithful
-                # encoding — mirror_exact must be False.
-                if not ctx.ascii_only and av in (
-                    sc.CATEGORY_DIGIT,
-                    sc.CATEGORY_SPACE,
-                    sc.CATEGORY_WORD,
-                ):
-                    ctx.light_unicode_expansion = True
             else:
                 raise Unencodable(f"class-op:{op}")
             continue
@@ -435,9 +673,9 @@ def _in_class(items, ctx: _Ctx):
         # C1 fold (luna re-gate 3): a unicode negated class excludes only the
         # BMP subset of the forbidden chars — the complement mirror is
         # approximate, so mirror_exact must be False.
-        if not ctx.ascii_only:
-            ctx.light_unicode_expansion = True
-        hi = 127 if ctx.ascii_only else 0xFFFF
+        if not ctx.input_ascii:
+            ctx.inexact_reasons.add("unicode-negated-class")
+        hi = 127 if ctx.input_ascii else 0xFFFF
         return ranges_excluding(forbidden, hi=hi)
     if not options:
         raise Unencodable("empty-class")
@@ -453,8 +691,7 @@ def _category_codes(av, ctx: _Ctx) -> set[int]:
     if av in (sc.CATEGORY_NOT_DIGIT,):
         raise Unencodable("negated-shorthand")
     if av in (sc.CATEGORY_SPACE,):
-        chars = " \t\n\r\f\v" if ctx.ascii_only else " \t\n\r\f\v\u00a0\u3000"
-        return {ord(c) for c in chars}
+        return {ord(c) for c in _space_chars(ctx)}
     if av in (sc.CATEGORY_NOT_SPACE,):
         raise Unencodable("negated-shorthand")
     if av in (sc.CATEGORY_WORD,):
@@ -502,28 +739,40 @@ def _category(av, ctx: _Ctx):
     raise Unencodable(f"category:{av}")
 
 
+@lru_cache(maxsize=1)
+def _unicode_decimal_codes() -> tuple[int, ...]:
+    return tuple(code for code in range(sys.maxunicode + 1) if chr(code).isdecimal())
+
+
 def _digit(ctx: _Ctx):
     if ctx.ascii_only:
         return Range("0", "9")
-    ctx.light_unicode_expansion = True
+    if ctx.exact_unicode_decimal:
+        from regexproof.compiler.lower import _codes_to_union
+
+        codes = _unicode_decimal_codes()
+        if codes and codes[-1] <= _Z3_ALPHABET_MAX:
+            ctx.exact_unicode_decimal_used = True
+            return _codes_to_union(list(codes))
+    ctx.inexact_reasons.add("unicode-decimal")
     # Unicode decimal digits — include ASCII + a distinguishing probe char.
     # Full Nd category is large; encode ASCII + common extras and document
     # that golden probes cover \\u0660.
     return Union(Range("0", "9"), Re("\u0660"))
 
 
+def _space_chars(ctx: _Ctx) -> str:
+    return _ASCII_WHITESPACE if ctx.ascii_only else _UNICODE_WHITESPACE
+
+
 def _space(ctx: _Ctx):
-    if ctx.ascii_only:
-        return Union(*[Re(c) for c in " \t\n\r\f\v"])
-    ctx.light_unicode_expansion = True
-    # Unicode whitespace incl NBSP
-    return Union(*[Re(c) for c in " \t\n\r\f\v\u00a0\u3000"])
+    return Union(*[Re(char) for char in _space_chars(ctx)])
 
 
 def _word(ctx: _Ctx):
     if ctx.ascii_only:
         return Union(Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_"))
-    ctx.light_unicode_expansion = True
+    ctx.inexact_reasons.add("unicode-word")
     # Unicode word — ASCII + note; full \\w is huge. Include ASCII alnum + _
     # and rely on ascii flag for precise; for unicode default, expand lightly.
     base = Union(Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_"))

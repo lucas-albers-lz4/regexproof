@@ -1,0 +1,2379 @@
+{
+  "cohort_id": "2026-12-08-calibration-41-unicode-scout",
+  "compiler_fingerprint": "b6a829af722901affeacfb33a0567e13426d1a1a1f51c00c1cbe05398aebfffc",
+  "counts": {
+    "compiler_rejected": 1032,
+    "exact": 1201,
+    "inexact": 774
+  },
+  "inexact_reasons_by_site": {
+    "unicode-decimal": 274,
+    "unicode-dot": 156,
+    "unicode-negated-class": 308,
+    "unicode-word": 96
+  },
+  "inventory_sha256": "c2cf7ae65e86d16279d264b9413c664e9a2fe20cbf35f2f01421d2eed5ad0cc5",
+  "manifest_digest": "647ab03104a4e75424d446eb0d1ab2b9beb0f56f66013accd08abec417052bd5",
+  "python_version": "3.12.3",
+  "repositories": [
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 2
+      },
+      "inexact_reason_combinations": {},
+      "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+      "repo_id": "netspooky/inhale"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 41,
+        "exact": 48,
+        "inexact": 26
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 7,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 5,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 10,
+        "unicode-word": 1
+      },
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 166,
+        "exact": 155,
+        "inexact": 114
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 22,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-dot": 8,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-dot + unicode-negated-class + unicode-word": 1,
+        "unicode-negated-class": 77,
+        "unicode-word": 3
+      },
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1
+      },
+      "inexact_reason_combinations": {},
+      "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+      "repo_id": "airbnb/binaryalert"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 5,
+        "exact": 13,
+        "inexact": 22
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 4,
+        "unicode-decimal + unicode-dot": 1,
+        "unicode-dot": 9,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 4,
+        "unicode-word": 3
+      },
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 42,
+        "exact": 50,
+        "inexact": 12
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4,
+        "unicode-negated-class": 5,
+        "unicode-word": 1
+      },
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 64,
+        "exact": 38,
+        "inexact": 8
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 1,
+        "unicode-dot + unicode-negated-class": 1,
+        "unicode-negated-class": 6
+      },
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 278,
+        "exact": 532,
+        "inexact": 205
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 54,
+        "unicode-decimal + unicode-dot": 2,
+        "unicode-decimal + unicode-negated-class": 2,
+        "unicode-dot": 26,
+        "unicode-dot + unicode-negated-class": 2,
+        "unicode-dot + unicode-word": 1,
+        "unicode-negated-class": 113,
+        "unicode-word": 5
+      },
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 1,
+        "exact": 1,
+        "inexact": 3
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 3
+      },
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 32,
+        "exact": 43,
+        "inexact": 72
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 46,
+        "unicode-decimal + unicode-dot": 7,
+        "unicode-decimal + unicode-dot + unicode-word": 3,
+        "unicode-decimal + unicode-word": 1,
+        "unicode-dot": 6,
+        "unicode-negated-class": 8,
+        "unicode-word": 1
+      },
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "counts": {
+        "inexact": 6
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 2,
+        "unicode-dot": 4
+      },
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield"
+    },
+    {
+      "counts": {
+        "compiler_rejected": 401,
+        "exact": 319,
+        "inexact": 306
+      },
+      "inexact_reason_combinations": {
+        "unicode-decimal": 98,
+        "unicode-decimal + unicode-dot": 5,
+        "unicode-decimal + unicode-dot + unicode-negated-class": 1,
+        "unicode-decimal + unicode-negated-class": 3,
+        "unicode-decimal + unicode-word": 6,
+        "unicode-dot": 53,
+        "unicode-dot + unicode-negated-class": 3,
+        "unicode-dot + unicode-word": 8,
+        "unicode-negated-class": 69,
+        "unicode-negated-class + unicode-word": 1,
+        "unicode-word": 59
+      },
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    }
+  ],
+  "schema_version": "1",
+  "site_reason": "unicode-decimal",
+  "sites_with_sole_reason": [
+    {
+      "call_kind": "substitution",
+      "column": 22,
+      "file": "packages/tracecat-benchmark/tracecat_benchmark/collector.py",
+      "inventory_index": 20,
+      "line": 696,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 22,
+      "file": "packages/tracecat-benchmark/tracecat_benchmark/collector.py",
+      "inventory_index": 21,
+      "line": 661,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "packages/tracecat-benchmark/tracecat_benchmark/collector.py",
+      "inventory_index": 22,
+      "line": 662,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "tests/unit/test_storage_collection.py",
+      "inventory_index": 57,
+      "line": 291,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 33,
+      "file": "tracecat/agent/sandbox/llm_proxy.py",
+      "inventory_index": 64,
+      "line": 40,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "tracecat/cases/service.py",
+      "inventory_index": 66,
+      "line": 187,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "tracecat/editor/router.py",
+      "inventory_index": 67,
+      "line": 262,
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "fluid_build/build_runners/_cost.py",
+      "inventory_index": 5,
+      "line": 29,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "fluid_build/build_runners/soda/runner.py",
+      "inventory_index": 24,
+      "line": 37,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "fluid_build/build_runners/soda/runner.py",
+      "inventory_index": 25,
+      "line": 41,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "match",
+      "column": 17,
+      "file": "fluid_build/cli/forge_banner.py",
+      "inventory_index": 42,
+      "line": 69,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "match",
+      "column": 16,
+      "file": "fluid_build/cli/generate_speed_transformation.py",
+      "inventory_index": 88,
+      "line": 687,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "fluid_build/cli/import_workflow/dbt.py",
+      "inventory_index": 89,
+      "line": 61,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "fluid_build/cli/memory_cmd.py",
+      "inventory_index": 99,
+      "line": 39,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "match",
+      "column": 8,
+      "file": "fluid_build/cli/plan.py",
+      "inventory_index": 100,
+      "line": 59,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "fluid_build/engines/dbt/_test_mapping.py",
+      "inventory_index": 147,
+      "line": 257,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "fluid_build/engines/dbt/_test_mapping.py",
+      "inventory_index": 148,
+      "line": 258,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "fluid_build/iac/providers/snowflake.py",
+      "inventory_index": 181,
+      "line": 550,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "fluid_build/iac/runner.py",
+      "inventory_index": 184,
+      "line": 97,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "fluid_build/providers/opds/opds.py",
+      "inventory_index": 309,
+      "line": 876,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "fluid_build/providers/quality_engine.py",
+      "inventory_index": 311,
+      "line": 192,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 39,
+      "file": "tests/run_tests.py",
+      "inventory_index": 410,
+      "line": 429,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 39,
+      "file": "tests/run_tests.py",
+      "inventory_index": 411,
+      "line": 430,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 39,
+      "file": "tests/run_tests.py",
+      "inventory_index": 412,
+      "line": 837,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 39,
+      "file": "tests/run_tests.py",
+      "inventory_index": 413,
+      "line": 838,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "tests/test_prompt_overlays.py",
+      "inventory_index": 423,
+      "line": 274,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "tests/test_prompt_per_tenant_override.py",
+      "inventory_index": 424,
+      "line": 195,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "tests/test_prompt_profiles.py",
+      "inventory_index": 425,
+      "line": 220,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "tests/test_workflow_scenarios.py",
+      "inventory_index": 431,
+      "line": 69,
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 27,
+      "file": "global_helpers/panther_base_helpers.py",
+      "inventory_index": 1,
+      "line": 165,
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 26,
+      "file": "global_helpers/panther_base_helpers.py",
+      "inventory_index": 2,
+      "line": 177,
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "call_kind": "search",
+      "column": 26,
+      "file": "global_helpers/panther_base_helpers.py",
+      "inventory_index": 5,
+      "line": 163,
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "global_helpers/panther_base_helpers.py",
+      "inventory_index": 6,
+      "line": 175,
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/doberman/cli/doctor.py",
+      "inventory_index": 10,
+      "line": 123,
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core"
+    },
+    {
+      "call_kind": "match",
+      "column": 16,
+      "file": "src/doberman/proxy/normalize.py",
+      "inventory_index": 62,
+      "line": 289,
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "scripts/check_repo_sanitization.py",
+      "inventory_index": 25,
+      "line": 382,
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta"
+    },
+    {
+      "call_kind": "search",
+      "column": 8,
+      "file": "examples/privacy_filter_book/app.py",
+      "inventory_index": 12,
+      "line": 258,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 9,
+      "file": "openmed/clinical/cancer_staging.py",
+      "inventory_index": 25,
+      "line": 113,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "openmed/clinical/discharge_summary.py",
+      "inventory_index": 43,
+      "line": 151,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "openmed/clinical/exporters/dhis2.py",
+      "inventory_index": 77,
+      "line": 1023,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 11,
+      "file": "openmed/clinical/exporters/dhis2.py",
+      "inventory_index": 78,
+      "line": 1035,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "openmed/clinical/exporters/fhir/privacy.py",
+      "inventory_index": 81,
+      "line": 20,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 28,
+      "file": "openmed/clinical/medication_sig.py",
+      "inventory_index": 141,
+      "line": 240,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 203,
+      "line": 92,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 204,
+      "line": 97,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 205,
+      "line": 113,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 206,
+      "line": 116,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 207,
+      "line": 117,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 208,
+      "line": 121,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "openmed/clinical/temporal_normalizer.py",
+      "inventory_index": 210,
+      "line": 913,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "openmed/clinical/terminology/conflicts.py",
+      "inventory_index": 214,
+      "line": 63,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 7,
+      "file": "openmed/core/anonymizer/format_preserve.py",
+      "inventory_index": 254,
+      "line": 94,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 4,
+      "file": "openmed/core/clinical_protect.py",
+      "inventory_index": 305,
+      "line": 50,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "openmed/core/decoding/spans.py",
+      "inventory_index": 310,
+      "line": 555,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "openmed/core/manifest.py",
+      "inventory_index": 331,
+      "line": 31,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 28,
+      "file": "openmed/core/manifest_diff.py",
+      "inventory_index": 332,
+      "line": 283,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 30,
+      "file": "openmed/core/manifest_diff.py",
+      "inventory_index": 333,
+      "line": 289,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "openmed/core/manifest_schema.py",
+      "inventory_index": 336,
+      "line": 159,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "openmed/core/model_registry.py",
+      "inventory_index": 341,
+      "line": 283,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "openmed/core/model_registry.py",
+      "inventory_index": 342,
+      "line": 284,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 7,
+      "file": "openmed/core/pii.py",
+      "inventory_index": 345,
+      "line": 3497,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 7,
+      "file": "openmed/core/pii.py",
+      "inventory_index": 346,
+      "line": 3501,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 7,
+      "file": "openmed/core/pii.py",
+      "inventory_index": 347,
+      "line": 3505,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 7,
+      "file": "openmed/core/pii.py",
+      "inventory_index": 348,
+      "line": 3514,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 8,
+      "file": "openmed/eval/directid_release.py",
+      "inventory_index": 478,
+      "line": 69,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 13,
+      "file": "openmed/eval/hard_negative_mining.py",
+      "inventory_index": 510,
+      "line": 61,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 7,
+      "file": "openmed/interop/fhir/bulk.py",
+      "inventory_index": 563,
+      "line": 1226,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "openmed/interop/fhir/sdc_privacy.py",
+      "inventory_index": 575,
+      "line": 48,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "openmed/interop/fhir/sdc_privacy.py",
+      "inventory_index": 576,
+      "line": 49,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 7,
+      "file": "openmed/mlx/inference.py",
+      "inventory_index": 598,
+      "line": 1235,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 19,
+      "file": "openmed/multimodal/documents_markdown.py",
+      "inventory_index": 608,
+      "line": 227,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 18,
+      "file": "openmed/multimodal/documents_markdown.py",
+      "inventory_index": 614,
+      "line": 529,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "match",
+      "column": 12,
+      "file": "openmed/risk/kanon.py",
+      "inventory_index": 665,
+      "line": 1331,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "openmed/service/keep_alive.py",
+      "inventory_index": 687,
+      "line": 8,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "openmed/service/warm_pool.py",
+      "inventory_index": 697,
+      "line": 22,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "openmed/structured/column_semantics.py",
+      "inventory_index": 704,
+      "line": 229,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "openmed/structured/key_value.py",
+      "inventory_index": 718,
+      "line": 69,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "openmed/structured/tables.py",
+      "inventory_index": 740,
+      "line": 36,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 11,
+      "file": "scripts/generate_grpc_stubs.py",
+      "inventory_index": 819,
+      "line": 116,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 11,
+      "file": "scripts/generate_grpc_stubs.py",
+      "inventory_index": 820,
+      "line": 121,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "scripts/manifest/enrich_manifest.py",
+      "inventory_index": 825,
+      "line": 48,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 11,
+      "file": "tests/unit/core/test_format_preserve_action.py",
+      "inventory_index": 870,
+      "line": 117,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 46,
+      "file": "tests/unit/core/test_format_preserve_action.py",
+      "inventory_index": 871,
+      "line": 117,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "tests/unit/core/test_zh_address_deidentification.py",
+      "inventory_index": 893,
+      "line": 177,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "tests/unit/multimodal/test_contacts_calendar.py",
+      "inventory_index": 918,
+      "line": 125,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "tests/unit/processing/test_zh_normalize.py",
+      "inventory_index": 924,
+      "line": 76,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "tests/unit/processing/test_zh_segmentation_docs.py",
+      "inventory_index": 926,
+      "line": 571,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 17,
+      "file": "tests/unit/processing/test_zh_segmentation_docs.py",
+      "inventory_index": 927,
+      "line": 574,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "tests/unit/service/test_openapi_spec.py",
+      "inventory_index": 946,
+      "line": 45,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "tests/unit/test_publish_workflow_version.py",
+      "inventory_index": 992,
+      "line": 432,
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 11,
+      "file": "scripts/update-cve-tracker.py",
+      "inventory_index": 0,
+      "line": 388,
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 14,
+      "file": "scripts/update-cve-tracker.py",
+      "inventory_index": 2,
+      "line": 519,
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "scripts/update-cve-tracker.py",
+      "inventory_index": 4,
+      "line": 474,
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "llm-compiler/scrapers/real_sources/additional_sources_scraper.py",
+      "inventory_index": 2,
+      "line": 56,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "llm-compiler/scrapers/real_sources/additional_sources_scraper.py",
+      "inventory_index": 3,
+      "line": 57,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "llm-compiler/scrapers/real_sources/additional_sources_scraper.py",
+      "inventory_index": 4,
+      "line": 126,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "llm-compiler/scrapers/real_sources/additional_sources_scraper.py",
+      "inventory_index": 5,
+      "line": 145,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "llm-compiler/scrapers/real_sources/bva_batch_scraper.py",
+      "inventory_index": 6,
+      "line": 62,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "llm-compiler/scrapers/real_sources/bva_batch_scraper.py",
+      "inventory_index": 7,
+      "line": 63,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "llm-compiler/scrapers/real_sources/bva_batch_scraper.py",
+      "inventory_index": 9,
+      "line": 156,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "llm-compiler/scrapers/real_sources/bva_batch_scraper.py",
+      "inventory_index": 10,
+      "line": 164,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "llm-compiler/scrapers/real_sources/bva_batch_scraper.py",
+      "inventory_index": 11,
+      "line": 169,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "llm-compiler/scrapers/real_sources/bva_scraper.py",
+      "inventory_index": 18,
+      "line": 123,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "llm-compiler/scrapers/real_sources/bva_scraper.py",
+      "inventory_index": 19,
+      "line": 124,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "llm-compiler/scrapers/real_sources/bva_scraper.py",
+      "inventory_index": 20,
+      "line": 254,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "llm-compiler/scrapers/real_sources/bva_scraper.py",
+      "inventory_index": 21,
+      "line": 263,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 27,
+      "file": "llm-compiler/scrapers/real_sources/bva_scraper.py",
+      "inventory_index": 22,
+      "line": 268,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "llm-compiler/scrapers/real_sources/cavc_case_downloader_2007_2023.py",
+      "inventory_index": 27,
+      "line": 130,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 51,
+      "file": "llm-compiler/scrapers/real_sources/cavc_case_downloader_2007_2023.py",
+      "inventory_index": 30,
+      "line": 125,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "llm-compiler/scrapers/real_sources/cavc_pagination_scraper.py",
+      "inventory_index": 33,
+      "line": 116,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "llm-compiler/scrapers/real_sources/cavc_pagination_scraper.py",
+      "inventory_index": 34,
+      "line": 63,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 43,
+      "file": "llm-compiler/scrapers/real_sources/cavc_pagination_scraper.py",
+      "inventory_index": 37,
+      "line": 60,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 51,
+      "file": "llm-compiler/scrapers/real_sources/cavc_pagination_scraper.py",
+      "inventory_index": 39,
+      "line": 111,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "llm-compiler/scrapers/real_sources/cavc_scraper.py",
+      "inventory_index": 40,
+      "line": 207,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "llm-compiler/scrapers/real_sources/cavc_scraper.py",
+      "inventory_index": 41,
+      "line": 227,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 33,
+      "file": "llm-compiler/scrapers/real_sources/cavc_scraper.py",
+      "inventory_index": 44,
+      "line": 160,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 37,
+      "file": "llm-compiler/scrapers/real_sources/cavc_scraper.py",
+      "inventory_index": 45,
+      "line": 162,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 37,
+      "file": "llm-compiler/scrapers/real_sources/cavc_scraper.py",
+      "inventory_index": 47,
+      "line": 175,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "llm-compiler/scrapers/real_sources/cavc_search_scraper_2007_2023.py",
+      "inventory_index": 49,
+      "line": 68,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 41,
+      "file": "llm-compiler/scrapers/real_sources/cavc_search_scraper_2007_2023.py",
+      "inventory_index": 51,
+      "line": 66,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 49,
+      "file": "llm-compiler/scrapers/real_sources/cavc_search_scraper_2007_2023.py",
+      "inventory_index": 52,
+      "line": 101,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "match",
+      "column": 23,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_complete_parser.py",
+      "inventory_index": 55,
+      "line": 196,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "match",
+      "column": 35,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_complete_parser.py",
+      "inventory_index": 59,
+      "line": 115,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 48,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_complete_parser.py",
+      "inventory_index": 61,
+      "line": 131,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_fresh_scraper.py",
+      "inventory_index": 67,
+      "line": 175,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 22,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_gap_filler.py",
+      "inventory_index": 76,
+      "line": 127,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "llm-compiler/scrapers/real_sources/ecfr_gap_filler.py",
+      "inventory_index": 77,
+      "line": 253,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "llm-compiler/scrapers/real_sources/kb_cleaner.py",
+      "inventory_index": 97,
+      "line": 53,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "llm-compiler/scrapers/real_sources/kb_cleaner.py",
+      "inventory_index": 98,
+      "line": 57,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "llm-compiler/scrapers/real_sources/ogc_full_scraper.py",
+      "inventory_index": 102,
+      "line": 77,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 28,
+      "file": "llm-compiler/scrapers/real_sources/ogc_full_scraper.py",
+      "inventory_index": 103,
+      "line": 79,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "llm-compiler/scrapers/real_sources/parse_cavc_pdfs.py",
+      "inventory_index": 105,
+      "line": 101,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "match",
+      "column": 21,
+      "file": "llm-compiler/scrapers/real_sources/parse_cavc_pdfs.py",
+      "inventory_index": 108,
+      "line": 137,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 57,
+      "file": "llm-compiler/scrapers/va_knowledge_scraper.py",
+      "inventory_index": 112,
+      "line": 206,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "scripts/scrapers/bva_decision_scraper.py",
+      "inventory_index": 126,
+      "line": 198,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "scripts/scrapers/bva_decision_scraper.py",
+      "inventory_index": 130,
+      "line": 182,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "scripts/scrapers/va_workload_scraper.py",
+      "inventory_index": 135,
+      "line": 136,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 29,
+      "file": "scripts/scrapers/va_workload_scraper.py",
+      "inventory_index": 136,
+      "line": 270,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/utils/vetrate_auto.py",
+      "inventory_index": 144,
+      "line": 174,
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "SentryPython/cert_in_parser.py",
+      "inventory_index": 0,
+      "line": 69,
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "SentryPython/cert_in_parser.py",
+      "inventory_index": 1,
+      "line": 72,
+      "pin": "4f43015c80fde0cb1bd3f001a7551c40eed2682c",
+      "repo_id": "Rizzy1857/SentryShield"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "scripts/check_data_freshness.py",
+      "inventory_index": 15,
+      "line": 54,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "scripts/format_release_notes.py",
+      "inventory_index": 23,
+      "line": 45,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "scripts/format_release_notes.py",
+      "inventory_index": 24,
+      "line": 50,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "scripts/format_release_notes.py",
+      "inventory_index": 25,
+      "line": 53,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 13,
+      "file": "scripts/render_tui_snapshot.py",
+      "inventory_index": 32,
+      "line": 74,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "scripts/render_tui_snapshot.py",
+      "inventory_index": 34,
+      "line": 340,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 10,
+      "file": "scripts/review_bot_ack.py",
+      "inventory_index": 41,
+      "line": 569,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 8,
+      "file": "src/bernstein/adapters/ci/github_actions.py",
+      "inventory_index": 63,
+      "line": 278,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/cli/commands/doctor_cmd.py",
+      "inventory_index": 83,
+      "line": 109,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 4,
+      "file": "src/bernstein/cli/dashboard_polling.py",
+      "inventory_index": 99,
+      "line": 339,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 4,
+      "file": "src/bernstein/cli/dashboard_polling.py",
+      "inventory_index": 100,
+      "line": 340,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 27,
+      "file": "src/bernstein/core/agents/claude_message_normalizer.py",
+      "inventory_index": 124,
+      "line": 77,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 22,
+      "file": "src/bernstein/core/agents/spawner_core.py",
+      "inventory_index": 128,
+      "line": 303,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "src/bernstein/core/cost/claude_cost_tracking.py",
+      "inventory_index": 137,
+      "line": 22,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 21,
+      "file": "src/bernstein/core/cost/completion_budget.py",
+      "inventory_index": 139,
+      "line": 145,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 21,
+      "file": "src/bernstein/core/cost/completion_budget.py",
+      "inventory_index": 140,
+      "line": 146,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 21,
+      "file": "src/bernstein/core/cost/completion_budget.py",
+      "inventory_index": 142,
+      "line": 148,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 17,
+      "file": "src/bernstein/core/git/git_context.py",
+      "inventory_index": 161,
+      "line": 438,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 12,
+      "file": "src/bernstein/core/git/github.py",
+      "inventory_index": 163,
+      "line": 943,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 16,
+      "file": "src/bernstein/core/git/github.py",
+      "inventory_index": 164,
+      "line": 922,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 12,
+      "file": "src/bernstein/core/git/jira_sync.py",
+      "inventory_index": 167,
+      "line": 112,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 17,
+      "file": "src/bernstein/core/integrations/tickets/__init__.py",
+      "inventory_index": 179,
+      "line": 53,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "src/bernstein/core/integrations/tickets/__init__.py",
+      "inventory_index": 181,
+      "line": 58,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 13,
+      "file": "src/bernstein/core/integrations/tickets/jira.py",
+      "inventory_index": 183,
+      "line": 32,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 10,
+      "file": "src/bernstein/core/integrations/tickets/linear.py",
+      "inventory_index": 184,
+      "line": 27,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 50,
+      "file": "src/bernstein/core/observability/behavior_anomaly.py",
+      "inventory_index": 230,
+      "line": 164,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/bernstein/core/observability/log_search.py",
+      "inventory_index": 244,
+      "line": 36,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/observability/log_search.py",
+      "inventory_index": 245,
+      "line": 37,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/observability/log_search.py",
+      "inventory_index": 246,
+      "line": 80,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/bernstein/core/observability/traces.py",
+      "inventory_index": 251,
+      "line": 870,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 38,
+      "file": "src/bernstein/core/orchestration/issue_to_pr.py",
+      "inventory_index": 257,
+      "line": 71,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "src/bernstein/core/orchestration/orchestrator.py",
+      "inventory_index": 260,
+      "line": 5081,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "src/bernstein/core/orchestration/orchestrator.py",
+      "inventory_index": 261,
+      "line": 5083,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "src/bernstein/core/orchestration/orchestrator.py",
+      "inventory_index": 262,
+      "line": 5085,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 11,
+      "file": "src/bernstein/core/persistence/sync.py",
+      "inventory_index": 293,
+      "line": 128,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 4,
+      "file": "src/bernstein/core/preview/port_capture.py",
+      "inventory_index": 324,
+      "line": 36,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 45,
+      "file": "src/bernstein/core/quality/ci_fix.py",
+      "inventory_index": 346,
+      "line": 77,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 36,
+      "file": "src/bernstein/core/quality/citation_verifier.py",
+      "inventory_index": 351,
+      "line": 48,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 46,
+      "file": "src/bernstein/core/quality/citation_verifier.py",
+      "inventory_index": 352,
+      "line": 58,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 46,
+      "file": "src/bernstein/core/quality/citation_verifier.py",
+      "inventory_index": 353,
+      "line": 59,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/quality/collaboration_miner.py",
+      "inventory_index": 358,
+      "line": 42,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 16,
+      "file": "src/bernstein/core/quality/effectiveness.py",
+      "inventory_index": 381,
+      "line": 308,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "src/bernstein/core/quality/janitor.py",
+      "inventory_index": 395,
+      "line": 63,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "src/bernstein/core/quality/readme_reminder.py",
+      "inventory_index": 414,
+      "line": 52,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "src/bernstein/core/routes/task_detail.py",
+      "inventory_index": 437,
+      "line": 345,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/bernstein/core/security/approval.py",
+      "inventory_index": 465,
+      "line": 567,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/bernstein/core/security/approval.py",
+      "inventory_index": 466,
+      "line": 569,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "src/bernstein/core/security/approval.py",
+      "inventory_index": 467,
+      "line": 571,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 8,
+      "file": "src/bernstein/core/security/compliance.py",
+      "inventory_index": 481,
+      "line": 481,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner.py",
+      "inventory_index": 494,
+      "line": 221,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner.py",
+      "inventory_index": 497,
+      "line": 254,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner.py",
+      "inventory_index": 499,
+      "line": 274,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner.py",
+      "inventory_index": 501,
+      "line": 294,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner.py",
+      "inventory_index": 504,
+      "line": 334,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/security/dlp_scanner_v2.py",
+      "inventory_index": 523,
+      "line": 343,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 530,
+      "line": 245,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 26,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 531,
+      "line": 246,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 25,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 543,
+      "line": 262,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 545,
+      "line": 264,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 26,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 550,
+      "line": 285,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 24,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 552,
+      "line": 288,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 26,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 553,
+      "line": 289,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "src/bernstein/core/security/guardrails.py",
+      "inventory_index": 556,
+      "line": 295,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 8,
+      "file": "src/bernstein/core/security/pii_output_gate.py",
+      "inventory_index": 602,
+      "line": 75,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "src/bernstein/core/security/post_tool_enforcement.py",
+      "inventory_index": 621,
+      "line": 33,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 5,
+      "file": "src/bernstein/core/security/sensitive_file_detector.py",
+      "inventory_index": 677,
+      "line": 152,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 5,
+      "file": "src/bernstein/core/security/sensitive_file_detector.py",
+      "inventory_index": 679,
+      "line": 154,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "src/bernstein/core/skills/catalog/revocation.py",
+      "inventory_index": 690,
+      "line": 52,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 35,
+      "file": "src/bernstein/core/skills/lint.py",
+      "inventory_index": 699,
+      "line": 115,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "src/bernstein/core/tasks/backlog_parser.py",
+      "inventory_index": 722,
+      "line": 289,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 22,
+      "file": "src/bernstein/core/tasks/task_lifecycle.py",
+      "inventory_index": 731,
+      "line": 1239,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 22,
+      "file": "src/bernstein/core/tasks/task_spawn_bridge.py",
+      "inventory_index": 735,
+      "line": 66,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 13,
+      "file": "src/bernstein/core/tunnels/drivers/bore.py",
+      "inventory_index": 788,
+      "line": 13,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 39,
+      "file": "src/bernstein/eval/calibration.py",
+      "inventory_index": 794,
+      "line": 64,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 21,
+      "file": "src/bernstein/eval/vcr_fixture.py",
+      "inventory_index": 812,
+      "line": 50,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 15,
+      "file": "src/bernstein/eval/vcr_fixture.py",
+      "inventory_index": 816,
+      "line": 354,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 17,
+      "file": "src/bernstein/eval/vcr_fixture.py",
+      "inventory_index": 817,
+      "line": 369,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "substitution",
+      "column": 15,
+      "file": "src/bernstein/eval/vcr_fixture.py",
+      "inventory_index": 818,
+      "line": 380,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 20,
+      "file": "src/bernstein/evolution/creative.py",
+      "inventory_index": 820,
+      "line": 558,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 20,
+      "file": "src/bernstein/evolution/detector.py",
+      "inventory_index": 825,
+      "line": 669,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 31,
+      "file": "src/bernstein/evolution/sandbox.py",
+      "inventory_index": 827,
+      "line": 344,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 31,
+      "file": "src/bernstein/evolution/sandbox.py",
+      "inventory_index": 828,
+      "line": 345,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 8,
+      "file": "src/bernstein/plugins/security_review.py",
+      "inventory_index": 858,
+      "line": 69,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 13,
+      "file": "src/bernstein/sdd/spec_pipeline/draft.py",
+      "inventory_index": 876,
+      "line": 51,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "src/bernstein/tui/log_viewer.py",
+      "inventory_index": 891,
+      "line": 147,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 16,
+      "file": "tests/integration/test_lifecycle.py",
+      "inventory_index": 904,
+      "line": 232,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "match",
+      "column": 15,
+      "file": "tests/unit/test_auth_middleware_task_scope_indirect.py",
+      "inventory_index": 929,
+      "line": 492,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 20,
+      "file": "tests/unit/test_auth_middleware_task_scope_routes.py",
+      "inventory_index": 930,
+      "line": 42,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 14,
+      "file": "tests/unit/test_chaos_doc_code_pointers.py",
+      "inventory_index": 947,
+      "line": 28,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "tests/unit/test_gui_pwa.py",
+      "inventory_index": 963,
+      "line": 140,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 11,
+      "file": "tests/unit/test_publish_workflow_yaml.py",
+      "inventory_index": 988,
+      "line": 231,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "tests/unit/test_readme_adapter_counts.py",
+      "inventory_index": 990,
+      "line": 31,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 18,
+      "file": "tests/unit/test_readme_adapter_counts.py",
+      "inventory_index": 991,
+      "line": 33,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "tests/unit/test_readme_adapter_counts.py",
+      "inventory_index": 992,
+      "line": 35,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 19,
+      "file": "tests/unit/test_retry_consolidation.py",
+      "inventory_index": 1003,
+      "line": 27,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 12,
+      "file": "tests/unit/test_startup_task_count_consistency.py",
+      "inventory_index": 1012,
+      "line": 35,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 15,
+      "file": "tests/unit/test_tui_render_freshness.py",
+      "inventory_index": 1015,
+      "line": 62,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    },
+    {
+      "call_kind": "search",
+      "column": 23,
+      "file": "tests/unit/test_workflow_uv_installers_yaml.py",
+      "inventory_index": 1022,
+      "line": 20,
+      "pin": "be3b073da9bb44e4c4bb35faed634380d5a9936f",
+      "repo_id": "sipyourdrink-ltd/bernstein"
+    }
+  ],
+  "sole_reason_by_call_kind": {
+    "unicode-decimal": {
+      "match": 25,
+      "search": 195,
+      "substitution": 19
+    },
+    "unicode-dot": {
+      "match": 4,
+      "search": 103,
+      "substitution": 8
+    },
+    "unicode-negated-class": {
+      "fullmatch": 2,
+      "match": 2,
+      "search": 113,
+      "substitution": 175
+    },
+    "unicode-word": {
+      "fullmatch": 1,
+      "search": 69,
+      "substitution": 3
+    }
+  }
+}

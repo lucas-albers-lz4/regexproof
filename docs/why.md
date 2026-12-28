@@ -2,6 +2,8 @@
 
 > **Last updated:** 2026-08-15 · **Next review:** 2026-11-15 — the point-in-time stats in "Where it stands" and the conversion ledger age fast; make sure that they are current before quoting.
 
+See the [December 2026 project review](project-review-2026-12.md) for updated evidence and a proposed consumer pilot.
+
 ## What regexproof is
 
 **regexproof is a Z3-based verification toolkit.** It turns "I think this regex is safe" into "no string in the declared domain can violate this property — machine-checked." It is a playbook and an installable toolkit that coding agents can consume directly (Hermes, Claude Code, Codex). It also comes with a corpus-scale measurement pipeline. That pipeline quantifies how much of the real-world regex surface the toolkit can prove.

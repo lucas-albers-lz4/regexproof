@@ -1,0 +1,936 @@
+{
+  "cohort_id": "2026-12-08-calibration-34-scout",
+  "complete": true,
+  "families": {
+    "ecma": {
+      "first_seen": {
+        "backref": {
+          "manifest_position": 1,
+          "repo_id": "json-editor/json-editor",
+          "segment": "prefix"
+        },
+        "embedded-nul": {
+          "manifest_position": 20,
+          "repo_id": "greydragon888/real-router",
+          "segment": "prefix"
+        },
+        "empty-class": {
+          "manifest_position": 20,
+          "repo_id": "greydragon888/real-router",
+          "segment": "prefix"
+        },
+        "internal-anchor": {
+          "manifest_position": 21,
+          "repo_id": "visulima/visulima",
+          "segment": "prefix"
+        },
+        "lookaround": {
+          "manifest_position": 1,
+          "repo_id": "json-editor/json-editor",
+          "segment": "prefix"
+        },
+        "m-flag": {
+          "manifest_position": 11,
+          "repo_id": "profbernardoj/everclaw-community-branches",
+          "segment": "prefix"
+        },
+        "negated-shorthand": {
+          "manifest_position": 5,
+          "repo_id": "grcengineering/gigachad-grc",
+          "segment": "prefix"
+        },
+        "pattern-too-long": {
+          "manifest_position": 1,
+          "repo_id": "json-editor/json-editor",
+          "segment": "prefix"
+        },
+        "per-alternative-anchor": {
+          "manifest_position": 1,
+          "repo_id": "json-editor/json-editor",
+          "segment": "prefix"
+        },
+        "unclosed-group": {
+          "manifest_position": 20,
+          "repo_id": "greydragon888/real-router",
+          "segment": "prefix"
+        },
+        "unsupported-syntax": {
+          "manifest_position": 5,
+          "repo_id": "grcengineering/gigachad-grc",
+          "segment": "prefix"
+        },
+        "word-boundary": {
+          "manifest_position": 5,
+          "repo_id": "grcengineering/gigachad-grc",
+          "segment": "prefix"
+        }
+      },
+      "repos": 8,
+      "sites": 11090
+    },
+    "go_re": {
+      "first_seen": {
+        "inline-flag": {
+          "manifest_position": 12,
+          "repo_id": "h0tak88r/AutoAR",
+          "segment": "prefix"
+        },
+        "pattern-too-long": {
+          "manifest_position": 12,
+          "repo_id": "h0tak88r/AutoAR",
+          "segment": "prefix"
+        },
+        "per-alternative-anchor": {
+          "manifest_position": 23,
+          "repo_id": "Mininglamp-OSS/octo-server",
+          "segment": "prefix"
+        }
+      },
+      "repos": 8,
+      "sites": 368
+    },
+    "posix-shell": {
+      "first_seen": {
+        "backref": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "empty-class": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "gnu-extension": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "gnu-word-boundary": {
+          "manifest_position": 6,
+          "repo_id": "melodic-software/claude-code-plugins",
+          "segment": "prefix"
+        },
+        "internal-anchor": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "parse-error": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "per-alternative-anchor": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        },
+        "unclosed-group": {
+          "manifest_position": 2,
+          "repo_id": "mycelium0/mycelium",
+          "segment": "prefix"
+        }
+      },
+      "repos": 8,
+      "sites": 3999
+    },
+    "py_re": {
+      "first_seen": {
+        "backref": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "lookaround": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "m-flag": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "negated-class": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "negated-shorthand": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "pattern-too-long": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "per-alternative-anchor": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        },
+        "unicode-not-literal": {
+          "manifest_position": 3,
+          "repo_id": "netspooky/inhale",
+          "segment": "prefix"
+        },
+        "word-boundary": {
+          "manifest_position": 7,
+          "repo_id": "TracecatHQ/tracecat",
+          "segment": "prefix"
+        }
+      },
+      "repos": 10,
+      "sites": 1975
+    }
+  },
+  "inventory_sha256": "b76ab2f664fdc79dacd7632ce3654f9ed5840a8e9e6113c821d137be7abd22da",
+  "manifest_digest": "6412229d1b1b96a16511cf3981978e3d5d4462ada5f25198c2e6390d2cfd56b8",
+  "prefix_repositories": 30,
+  "repositories": [
+    {
+      "compiler_rejections": {
+        "backref": 1,
+        "lookaround": 3,
+        "pattern-too-long": 3,
+        "per-alternative-anchor": 3
+      },
+      "dialect_family": "ecma",
+      "encodable": 58,
+      "extractor_pre_rejections": {
+        "stateful": 27,
+        "u-flag": 1
+      },
+      "mirror_certification": {
+        "exact": 58
+      },
+      "new_reject_buckets": [
+        "backref",
+        "lookaround",
+        "pattern-too-long",
+        "per-alternative-anchor"
+      ],
+      "operational_failures": {},
+      "pin": "b31ddabecf4ed3209d37a2f5b29956120cd8f9ce",
+      "repo_id": "json-editor/json-editor",
+      "sites": 96
+    },
+    {
+      "compiler_rejections": {
+        "backref": 1,
+        "empty-class": 1,
+        "gnu-extension": 46,
+        "internal-anchor": 1,
+        "parse-error": 1,
+        "per-alternative-anchor": 37,
+        "unclosed-group": 1
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 836,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 103
+      },
+      "mirror_certification": {
+        "exact": 836
+      },
+      "new_reject_buckets": [
+        "backref",
+        "empty-class",
+        "gnu-extension",
+        "internal-anchor",
+        "parse-error",
+        "per-alternative-anchor",
+        "unclosed-group"
+      ],
+      "operational_failures": {},
+      "pin": "d4f01ba6202d50909d1977810d322259482e0b82",
+      "repo_id": "mycelium0/mycelium",
+      "sites": 1027
+    },
+    {
+      "compiler_rejections": {
+        "unicode-not-literal": 1
+      },
+      "dialect_family": "py_re",
+      "encodable": 2,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 2
+      },
+      "new_reject_buckets": [
+        "unicode-not-literal"
+      ],
+      "operational_failures": {},
+      "pin": "889bbe2ab4a40a85c7ccd8399b2fd3cfddf539e8",
+      "repo_id": "netspooky/inhale",
+      "sites": 3
+    },
+    {
+      "compiler_rejections": {},
+      "dialect_family": "ecma",
+      "encodable": 34,
+      "extractor_pre_rejections": {
+        "stateful": 41
+      },
+      "mirror_certification": {
+        "exact": 34
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "e9fb233763160316989863b4739c4656133d45b0",
+      "repo_id": "magiclabs/magic-js",
+      "sites": 75
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 5,
+        "negated-shorthand": 6,
+        "per-alternative-anchor": 2,
+        "unsupported-syntax": 1,
+        "word-boundary": 5
+      },
+      "dialect_family": "ecma",
+      "encodable": 545,
+      "extractor_pre_rejections": {
+        "stateful": 297
+      },
+      "mirror_certification": {
+        "exact": 545
+      },
+      "new_reject_buckets": [
+        "negated-shorthand",
+        "unsupported-syntax",
+        "word-boundary"
+      ],
+      "operational_failures": {},
+      "pin": "d4a39726cad8d8e27e4c0502d1843c3b4180ffbc",
+      "repo_id": "grcengineering/gigachad-grc",
+      "sites": 861
+    },
+    {
+      "compiler_rejections": {
+        "empty-class": 3,
+        "gnu-extension": 8,
+        "gnu-word-boundary": 1,
+        "internal-anchor": 3,
+        "parse-error": 10,
+        "per-alternative-anchor": 35,
+        "unclosed-group": 1
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 978,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 177
+      },
+      "mirror_certification": {
+        "exact": 978
+      },
+      "new_reject_buckets": [
+        "gnu-word-boundary"
+      ],
+      "operational_failures": {},
+      "pin": "cea68022f477680f4bb502396c705fe14b3c412f",
+      "repo_id": "melodic-software/claude-code-plugins",
+      "sites": 1216
+    },
+    {
+      "compiler_rejections": {
+        "backref": 1,
+        "lookaround": 2,
+        "m-flag": 2,
+        "negated-class": 1,
+        "negated-shorthand": 4,
+        "pattern-too-long": 2,
+        "per-alternative-anchor": 3,
+        "unicode-not-literal": 7,
+        "word-boundary": 19
+      },
+      "dialect_family": "py_re",
+      "encodable": 74,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 47,
+        "inexact": 27
+      },
+      "new_reject_buckets": [
+        "backref",
+        "lookaround",
+        "m-flag",
+        "negated-class",
+        "negated-shorthand",
+        "pattern-too-long",
+        "per-alternative-anchor",
+        "word-boundary"
+      ],
+      "operational_failures": {},
+      "pin": "c84d52528a489821f355fc63976fbc7783ae0ad5",
+      "repo_id": "TracecatHQ/tracecat",
+      "sites": 115
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 3,
+        "m-flag": 9,
+        "negated-class": 1,
+        "negated-shorthand": 5,
+        "pattern-too-long": 2,
+        "per-alternative-anchor": 25,
+        "unicode-not-literal": 60,
+        "word-boundary": 61
+      },
+      "dialect_family": "py_re",
+      "encodable": 269,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 138,
+        "inexact": 131
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "efcf8e4c0087def553a737dc1c4eebda5d8a90cd",
+      "repo_id": "Agenticstiger/forge-cli",
+      "sites": 435
+    },
+    {
+      "compiler_rejections": {
+        "m-flag": 1
+      },
+      "dialect_family": "py_re",
+      "encodable": 0,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {},
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "a9c0f06affc35e1f8e45bb77f835b92350c68a0b",
+      "repo_id": "airbnb/binaryalert",
+      "sites": 1
+    },
+    {
+      "compiler_rejections": {
+        "backref": 3,
+        "lookaround": 2,
+        "negated-shorthand": 2,
+        "per-alternative-anchor": 3
+      },
+      "dialect_family": "ecma",
+      "encodable": 1961,
+      "extractor_pre_rejections": {
+        "stateful": 60
+      },
+      "mirror_certification": {
+        "exact": 1961
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "978def55c8e68cab3a50a7ee4725039da753f0a1",
+      "repo_id": "xibosignage/xibo-cms",
+      "sites": 2031
+    },
+    {
+      "compiler_rejections": {
+        "backref": 1,
+        "m-flag": 7,
+        "negated-shorthand": 13,
+        "pattern-too-long": 1,
+        "per-alternative-anchor": 3,
+        "word-boundary": 1
+      },
+      "dialect_family": "ecma",
+      "encodable": 236,
+      "extractor_pre_rejections": {
+        "stateful": 200,
+        "u-flag": 2
+      },
+      "mirror_certification": {
+        "exact": 232,
+        "inexact": 4
+      },
+      "new_reject_buckets": [
+        "m-flag"
+      ],
+      "operational_failures": {},
+      "pin": "7ea3b445ee7d2ef8004d5ee77dab7544e1b8ef88",
+      "repo_id": "profbernardoj/everclaw-community-branches",
+      "sites": 464
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 5,
+        "pattern-too-long": 1
+      },
+      "dialect_family": "go_re",
+      "encodable": 27,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 27
+      },
+      "new_reject_buckets": [
+        "inline-flag",
+        "pattern-too-long"
+      ],
+      "operational_failures": {},
+      "pin": "01cd447ad3b1acfed7e0680596c2c74458a4cf06",
+      "repo_id": "h0tak88r/AutoAR",
+      "sites": 33
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 2
+      },
+      "dialect_family": "go_re",
+      "encodable": 13,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 13
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "ea3e83e24676a1678a9522141da29b636c9451ab",
+      "repo_id": "chainguard-dev/malcontent",
+      "sites": 15
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 2
+      },
+      "dialect_family": "go_re",
+      "encodable": 22,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 22
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "2f3fa5a506d6565fa68858b7963450567ddda114",
+      "repo_id": "open-horizon/anax",
+      "sites": 24
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 14
+      },
+      "dialect_family": "go_re",
+      "encodable": 21,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 21
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "1cf40fcabd330a1fe4e8eb9493b15a99a392e17f",
+      "repo_id": "snyk/snyk-ls",
+      "sites": 35
+    },
+    {
+      "compiler_rejections": {
+        "gnu-extension": 6,
+        "internal-anchor": 7
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 775,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 33
+      },
+      "mirror_certification": {
+        "exact": 775
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "8666b6c6c52472b5535aa295f2df593918152cb1",
+      "repo_id": "marcusquinn/aidevops",
+      "sites": 821
+    },
+    {
+      "compiler_rejections": {
+        "per-alternative-anchor": 1
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 10,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 5
+      },
+      "mirror_certification": {
+        "exact": 10
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "65624396e263074bb8cb2e049f9a9ec6215ea5c1",
+      "repo_id": "Leviticus-Triage/llm-honeypot-intelligence",
+      "sites": 16
+    },
+    {
+      "compiler_rejections": {
+        "negated-shorthand": 1,
+        "unicode-not-literal": 4
+      },
+      "dialect_family": "py_re",
+      "encodable": 35,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 9,
+        "inexact": 26
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "0cd0f5bd33469c9f03b578fe0104a4ebf23d9f4a",
+      "repo_id": "panther-labs/panther-analysis",
+      "sites": 40
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 3,
+        "m-flag": 2,
+        "pattern-too-long": 5,
+        "per-alternative-anchor": 6,
+        "unicode-not-literal": 3,
+        "word-boundary": 22
+      },
+      "dialect_family": "py_re",
+      "encodable": 63,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 50,
+        "inexact": 13
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "53ae43c5298a2426c6696147fdd75e2a4aef10e2",
+      "repo_id": "fu351/Doberman-Core",
+      "sites": 104
+    },
+    {
+      "compiler_rejections": {
+        "embedded-nul": 1,
+        "empty-class": 4,
+        "lookaround": 8,
+        "m-flag": 1,
+        "negated-shorthand": 4,
+        "per-alternative-anchor": 12,
+        "unclosed-group": 7,
+        "unsupported-syntax": 4
+      },
+      "dialect_family": "ecma",
+      "encodable": 2693,
+      "extractor_pre_rejections": {
+        "stateful": 54,
+        "u-flag": 41
+      },
+      "mirror_certification": {
+        "exact": 2693
+      },
+      "new_reject_buckets": [
+        "embedded-nul",
+        "empty-class",
+        "unclosed-group"
+      ],
+      "operational_failures": {},
+      "pin": "55aa7ef43a9c129beba90823cd8a4db10bb01211",
+      "repo_id": "greydragon888/real-router",
+      "sites": 2829
+    },
+    {
+      "compiler_rejections": {
+        "backref": 12,
+        "internal-anchor": 3,
+        "lookaround": 16,
+        "m-flag": 52,
+        "negated-shorthand": 17,
+        "pattern-too-long": 1,
+        "per-alternative-anchor": 33,
+        "unclosed-group": 3,
+        "unsupported-syntax": 1,
+        "word-boundary": 4
+      },
+      "dialect_family": "ecma",
+      "encodable": 1764,
+      "extractor_pre_rejections": {
+        "stateful": 455,
+        "u-flag": 188,
+        "v-flag": 3
+      },
+      "mirror_certification": {
+        "exact": 1761,
+        "inexact": 3
+      },
+      "new_reject_buckets": [
+        "internal-anchor"
+      ],
+      "operational_failures": {},
+      "pin": "50ce4889c75d82b4d7ad5f54a0fdf5142b06c710",
+      "repo_id": "visulima/visulima",
+      "sites": 2552
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 16,
+        "m-flag": 15,
+        "negated-shorthand": 13,
+        "pattern-too-long": 2,
+        "per-alternative-anchor": 18,
+        "word-boundary": 12
+      },
+      "dialect_family": "ecma",
+      "encodable": 1457,
+      "extractor_pre_rejections": {
+        "stateful": 639,
+        "u-flag": 10
+      },
+      "mirror_certification": {
+        "exact": 1443,
+        "inexact": 14
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "c48326afe2a9d429f105af9aa786738d970af848",
+      "repo_id": "SveltyCMS/SveltyCMS",
+      "sites": 2182
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 34,
+        "per-alternative-anchor": 2
+      },
+      "dialect_family": "go_re",
+      "encodable": 111,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 108,
+        "inexact": 3
+      },
+      "new_reject_buckets": [
+        "per-alternative-anchor"
+      ],
+      "operational_failures": {},
+      "pin": "d3daa912a04d17f78df2d0c059a111cafff75534",
+      "repo_id": "Mininglamp-OSS/octo-server",
+      "sites": 147
+    },
+    {
+      "compiler_rejections": {},
+      "dialect_family": "go_re",
+      "encodable": 4,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 4
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "06a61c4fa83b902f9f436daa29289323011d99cd",
+      "repo_id": "stateset/stateset-icommerce",
+      "sites": 4
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 2
+      },
+      "dialect_family": "go_re",
+      "encodable": 12,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 12
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "788d4d0760dfaec214bd1fd4b363391ac6c5a7a7",
+      "repo_id": "kubilitics/kubilitics",
+      "sites": 14
+    },
+    {
+      "compiler_rejections": {
+        "inline-flag": 60
+      },
+      "dialect_family": "go_re",
+      "encodable": 36,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 36
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "57b733f5ed04a59b03514f229c3052ace7473d50",
+      "repo_id": "praetorian-inc/titus",
+      "sites": 96
+    },
+    {
+      "compiler_rejections": {
+        "gnu-extension": 5
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 60,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 31
+      },
+      "mirror_certification": {
+        "exact": 60
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "95e3ba012416cfd7c92c6689ba9fc399e06cbc20",
+      "repo_id": "prakashgbid/caia",
+      "sites": 96
+    },
+    {
+      "compiler_rejections": {},
+      "dialect_family": "posix-shell",
+      "encodable": 42,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 2
+      },
+      "mirror_certification": {
+        "exact": 42
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "697f92649f5f1c9f77958d874e5ce2de1b43bd90",
+      "repo_id": "deslicer/mcp-for-splunk",
+      "sites": 44
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 20,
+        "negated-shorthand": 1,
+        "pattern-too-long": 1,
+        "per-alternative-anchor": 3,
+        "unicode-not-literal": 2,
+        "word-boundary": 37
+      },
+      "dialect_family": "py_re",
+      "encodable": 46,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 37,
+        "inexact": 9
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "cec6a1caef7a576c036e6d07eabd482fe0a6b059",
+      "repo_id": "MahdiHedhli/vedetta",
+      "sites": 110
+    },
+    {
+      "compiler_rejections": {
+        "backref": 9,
+        "lookaround": 38,
+        "m-flag": 11,
+        "negated-class": 7,
+        "negated-shorthand": 29,
+        "pattern-too-long": 3,
+        "per-alternative-anchor": 7,
+        "unicode-not-literal": 38,
+        "word-boundary": 131
+      },
+      "dialect_family": "py_re",
+      "encodable": 742,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 437,
+        "inexact": 305
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "353c81a6ef996b4b52eff555560efd2ac86922bf",
+      "repo_id": "maziyarpanahi/openmed",
+      "sites": 1015
+    },
+    {
+      "compiler_rejections": {
+        "per-alternative-anchor": 1
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 49,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 7
+      },
+      "mirror_certification": {
+        "exact": 49
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "391c37a5d7de13c9296667ceb65b3148bc276f82",
+      "repo_id": "Bike4Mind/bike4mind",
+      "sites": 57
+    },
+    {
+      "compiler_rejections": {
+        "unicode-not-literal": 1
+      },
+      "dialect_family": "py_re",
+      "encodable": 4,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 1,
+        "inexact": 3
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "f4a47e2cf2822196275075ab9a2e258b6fa9be8b",
+      "repo_id": "BakeLens/crust",
+      "sites": 5
+    },
+    {
+      "compiler_rejections": {
+        "empty-class": 1,
+        "gnu-extension": 17,
+        "parse-error": 4,
+        "per-alternative-anchor": 7
+      },
+      "dialect_family": "posix-shell",
+      "encodable": 476,
+      "extractor_pre_rejections": {
+        "dynamic-shell-expansion": 217
+      },
+      "mirror_certification": {
+        "exact": 476
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "e99adbc49f7a11d0377c8135fe706c7757b9e68c",
+      "repo_id": "openwrt/packages",
+      "sites": 722
+    },
+    {
+      "compiler_rejections": {
+        "lookaround": 9,
+        "m-flag": 6,
+        "negated-class": 5,
+        "negated-shorthand": 1,
+        "unicode-not-literal": 7,
+        "word-boundary": 4
+      },
+      "dialect_family": "py_re",
+      "encodable": 115,
+      "extractor_pre_rejections": {},
+      "mirror_certification": {
+        "exact": 43,
+        "inexact": 72
+      },
+      "new_reject_buckets": [],
+      "operational_failures": {},
+      "pin": "1e9b252ca541f7a6b7f9eff7f82a99a4a055b8a7",
+      "repo_id": "ajohnsonnow/vet-rate-org",
+      "sites": 147
+    }
+  ],
+  "schema_version": "1",
+  "settings": {
+    "default_domain": "ascii",
+    "inline_flag_lift": false,
+    "max_length": 256,
+    "operational_attempts": 2
+  },
+  "toolchain": {
+    "compiler_fingerprint": "06eab057176a957f22337ca75b73d3f84edbfe62713b37e09cfe0bca016fa650",
+    "go_helper_build": "go1.27.4",
+    "go_helper_sha256": "ff87cbd7c10798a935b0efa29854c28bad47e9c7ba4245bb0cbae4a57734a205",
+    "node": "v26.14.0",
+    "python": "3.12.3",
+    "regexpp": "3.2.0",
+    "revision": "9998b8beaa84ef8f548bc00e0376e948b1e6a04e",
+    "runner_sha256": "2df79dee70ab6a1181b07e0da08422aaebad521a1894db8128613905289001d2",
+    "z3": "5.0.0",
+    "z3_package": "5.0.0.0"
+  }
+}

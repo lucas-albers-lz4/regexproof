@@ -183,7 +183,8 @@ TRAPS = [
     ("re2", r"^[a-z]$", "i", "fullmatch", ["A"], ["\u0130"], "re2-fold-i"),
     ("re2", r".", "", "fullmatch", ["a", "\r"], ["\n"], "dot-terminator"),
     ("pcre", r"abc$", "", "fullmatch", ["abc", "abc\n"], ["abc\nx"], "dollar-nl"),
-    ("py_re", r"abc$", "", "fullmatch", ["abc", "abc\n"], ["ab"], "dollar-nl"),
+    ("py_re", r"abc$", "", "match", ["abc", "abc\n"], ["ab"], "dollar-nl"),
+    ("py_re", r"abc$", "", "fullmatch", ["abc"], ["abc\n", "ab"], "dollar-fullmatch"),
     ("py_re", r"\Z", "", "search", [], [], "z-eos"),  # may unencodable or end
 ]
 for row in TRAPS:
@@ -219,16 +220,18 @@ _TRAILING_ALT = [
 for dialect in ("py_re", "ecma", "re2", "pcre"):
     for pat, ck, acc, rej in _TRAILING_ALT:
         _add(dialect, pat, "", ck, acc, rej)
-    _add(
-        dialect,
-        r"^a|b",
-        "",
-        "search",
-        [],
-        [],
-        category="reject",
-        expect_unencodable="per-alternative-anchor",
-    )
+    if dialect != "ecma":
+        _add(
+            dialect,
+            r"^a|b",
+            "",
+            "search",
+            [],
+            [],
+            category="reject",
+            expect_unencodable="per-alternative-anchor",
+        )
+_add("ecma", r"^a|b", "", "search", ["ax", "xb"], ["", "xa"])
 
 # --- caret-in-X ^X(?:R|$) (#103) ---
 _CARET_IN_X = [

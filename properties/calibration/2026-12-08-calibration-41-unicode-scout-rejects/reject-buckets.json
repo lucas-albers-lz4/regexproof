@@ -1,0 +1,84 @@
+{
+  "Agenticstiger/forge-cli": [],
+  "BakeLens/crust": [],
+  "Bike4Mind/bike4mind": [],
+  "Leviticus-Triage/llm-honeypot-intelligence": [],
+  "MahdiHedhli/vedetta": [],
+  "Mininglamp-OSS/octo-server": [],
+  "Rizzy1857/SentryShield": [],
+  "SveltyCMS/SveltyCMS": [],
+  "TracecatHQ/tracecat": [
+    "backref",
+    "lookaround",
+    "m-flag",
+    "negated-class",
+    "negated-shorthand",
+    "pattern-too-long",
+    "per-alternative-anchor",
+    "word-boundary"
+  ],
+  "WangWilly/OctopusBeak": [],
+  "airbnb/binaryalert": [],
+  "ajohnsonnow/vet-rate-org": [],
+  "chainguard-dev/malcontent": [],
+  "deslicer/mcp-for-splunk": [],
+  "fu351/Doberman-Core": [],
+  "grcengineering/gigachad-grc": [
+    "negated-shorthand",
+    "unsupported-syntax",
+    "word-boundary"
+  ],
+  "greydragon888/real-router": [
+    "embedded-nul",
+    "empty-class",
+    "unclosed-group"
+  ],
+  "h0tak88r/AutoAR": [
+    "inline-flag",
+    "pattern-too-long"
+  ],
+  "json-editor/json-editor": [
+    "backref",
+    "lookaround",
+    "pattern-too-long",
+    "per-alternative-anchor"
+  ],
+  "kubilitics/kubilitics": [],
+  "l3montree-dev/devguard": [],
+  "lintendo/Axhub-Make": [],
+  "magiclabs/magic-js": [],
+  "marcusquinn/aidevops": [],
+  "maziyarpanahi/openmed": [],
+  "melodic-software/claude-code-plugins": [
+    "gnu-word-boundary"
+  ],
+  "mole-ids/mole": [],
+  "mycelium0/mycelium": [
+    "backref",
+    "empty-class",
+    "gnu-extension",
+    "internal-anchor",
+    "parse-error",
+    "per-alternative-anchor",
+    "unclosed-group"
+  ],
+  "netspooky/inhale": [
+    "unicode-not-literal"
+  ],
+  "open-horizon/anax": [],
+  "openwrt/packages": [],
+  "panther-labs/panther-analysis": [],
+  "pass-culture/pass-culture-main": [],
+  "praetorian-inc/titus": [],
+  "prakashgbid/caia": [],
+  "profbernardoj/everclaw-community-branches": [
+    "m-flag"
+  ],
+  "sipyourdrink-ltd/bernstein": [],
+  "snyk/snyk-ls": [],
+  "stateset/stateset-icommerce": [],
+  "visulima/visulima": [
+    "internal-anchor"
+  ],
+  "xibosignage/xibo-cms": []
+}

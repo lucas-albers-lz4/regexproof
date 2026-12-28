@@ -134,6 +134,7 @@ def composite_meta(
     word_boundary_wrap: bool,
     wrap_kind: str,
     mirror_exact: bool,
+    components: tuple[dict, ...] = (),
 ) -> dict:
     """Synthesize the C1 metadata contract for composite fast-path lowerings.
 
@@ -141,7 +142,7 @@ def composite_meta(
     ``_meta`` dict; they build Union/composite mirrors that are never the bare
     lowered body, so ``fullmatch_shaped`` is always False for them.
     """
-    return {
+    meta = {
         "leading_caret": bool(leading_caret),
         "trailing_dollar": bool(trailing_dollar),
         "has_internal_anchor": False,
@@ -151,6 +152,11 @@ def composite_meta(
         "alphabet_certified": None,
         "mirror_exact": bool(mirror_exact),
     }
+    reasons = sorted({reason for component in components
+                      for reason in component.get("inexact_reasons", ())})
+    if reasons:
+        meta["inexact_reasons"] = reasons
+    return meta
 
 
 def any_char():
@@ -223,6 +229,7 @@ class DialectSpec:
     space_chars: str = " \t\n\r\f\v"
     trailing_dollar_nl: bool = False
     allow_ascii_word_boundary: bool = True
+    allow_ascii_complemented_classes: bool = False
     # Optional callables — set by dialect modules
     strip_fn: Any = None  # (pattern) -> str
     local_reject_fn: Any = None  # (pattern) -> str|None reason
@@ -300,7 +307,7 @@ def compile_dialect_template(
                 Range("a", "z"), Range("A", "Z"), Range("0", "9"), Re("_")
             )
         )
-        terminators = spec.terminators or frozenset(["\n"])
+        terminators = spec.terminators if spec.terminators is not None else frozenset(["\n"])
         mirror, meta = lower(
             ast,
             fold=fold,
@@ -313,6 +320,7 @@ def compile_dialect_template(
             call_kind=call_kind,
             allow_ascii_word_boundary=spec.allow_ascii_word_boundary,
             space_codes=space_codes_from_chars(spec.space_chars),
+            allow_ascii_complemented_classes=spec.allow_ascii_complemented_classes,
         )
         # C1 (issue #426): template dialects lower over an ASCII-exact
         # word/digit/space closure — mirror_exact True for the ascii domain.
