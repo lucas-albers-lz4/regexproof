@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from regexproof.mine import batch_manifest, batch_state  # noqa: E402
+from regexproof.mine.score import ALLOCATORS, LIVE_DRAIN_ALLOCATOR  # noqa: E402
 
 
 def _rank_ndjson(argv: list[str]) -> str:
@@ -129,9 +130,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument(
         "--allocator",
-        choices=("score-v1", "score-v1.5", "score-v2"),
-        default="score-v1",
-        help="Live drain allocator (default score-v1; eval flip is offline-only)",
+        choices=ALLOCATORS,
+        default=LIVE_DRAIN_ALLOCATOR,
+        help="Live drain allocator (default %(default)s; --allocator score-v1 reproduces v1)",
     )
     ap.add_argument("--manifest", type=pathlib.Path, default=None)
     ap.add_argument(

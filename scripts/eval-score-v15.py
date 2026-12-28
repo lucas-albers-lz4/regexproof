@@ -372,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
         sum(a - b for a, b in zip(v15_scores, v1_scores)) / len(v1_scores), 4
     ) if v1_scores else 0.0
 
+    from regexproof.mine.score import LIVE_DRAIN_ALLOCATOR
+
     flips = bool(lo_ci > 0)  # one-sided IMPROVEMENT only — CI above 0
     decision = {
         "schema_version": "1",
@@ -396,24 +398,28 @@ def main(argv: list[str] | None = None) -> int:
         "one-sided, AUC-only, no OR alternative",
         "flip_to_v15": flips,
         "action": (
-            "record offline AUC flip to score-v1.5; live drain unchanged"
+            "flip live drain to score-v1.5; --allocator score-v1 still reproduces v1"
             if flips
-            else "keep score-v1 (offline AUC and live drain)"
+            else "retain score-v1 as the offline recommendation"
         ),
         "note": "v2 comparison is label reproduction only, never validation",
-        "live_drain": "score-v1 (rank-mine-candidates.py / docs/MINE-SETUP.md)",
+        "live_drain": (
+            f"{LIVE_DRAIN_ALLOCATOR} (rank-mine-candidates.py / batch-run.py); "
+            "mine admit remains score-v1"
+        ),
         "designed_mismatch": (
             (
-                "Eval already flipped to v1.5 (flip_to_v15). Live drain is still "
-                "v1. AUC is a global-health statistic; the operational flip of "
-                "the probe stream is a separate, currently unowned decision. A "
-                "firing escape while v1.5 sits unflipped on live drain is a "
-                "designed outcome. No second top-K flip rule (freeze is AUC-only)."
+                "Eval flipped to v1.5 (flip_to_v15). Operational probe-stream "
+                f"default is now {LIVE_DRAIN_ALLOCATOR}. AUC is a global-health statistic; "
+                "no second top-K flip rule (freeze is AUC-only). Daily mine "
+                "admit/queue drain stays score-v1 (SCORE_VERSION) until a "
+                "separate cap-raise calibration. --allocator score-v1 still "
+                "reproduces historical v1 totals."
             )
             if flips
             else (
-                "Eval kept score-v1 (flip_to_v15 false). Live drain is also "
-                "v1; there is no drain mismatch. No second top-K flip rule "
+                "Eval retained score-v1 (flip_to_v15 false). The configured "
+                f"drain default is {LIVE_DRAIN_ALLOCATOR}. No second top-K flip rule "
                 "(freeze is AUC-only)."
             )
         ),
